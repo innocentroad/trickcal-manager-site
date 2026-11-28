@@ -305,10 +305,16 @@
     const ristyCounter = skill.skillId === 'Risty_favorite_1' && actionKey === 'enhancedAttack'
       ? effects.find(effect => effect.effectId === 'Risty_favorite_1_e03'
         && effect.triggerType === 'n回ごと' && Number(effect.triggerValue) > 0) : null;
+    const enhancedInterval = actionKey === 'enhancedAttack' ? effects.find(effect => (
+      effect.valueKind === '強化攻撃間隔' && effect.valueClass === '回数'
+      && effect.effectType === 'スキル変更' && Number.isInteger(Number(effect.fixedValue))
+      && Number(effect.fixedValue) > 0
+    )) : null;
     return {
       ...JSON.parse(JSON.stringify(skill || {})),
       ...metadata,
       ...(ristyCounter ? {triggerType: ristyCounter.triggerType, triggerValue: Number(ristyCounter.triggerValue)} : {}),
+      ...(enhancedInterval ? { triggerType: 'n回ごと', triggerValue: Number(enhancedInterval.fixedValue) } : {}),
       effects,
       dpsActionKey: actionKey,
       dpsReplacesBase: true,
@@ -2133,6 +2139,8 @@
     }
 
     rows.forEach((row, rowIndex) => {
+      if ((row.effectId === 'Polan_aside_2_e01' || row.effectId === 'Polan_aside_2_e05')
+        && !(timingContext.asideRank >= 2)) return;
       const declared = String(row.effectKind || '');
       const sourceEffect = resolveApostleEffect(apostle, skill,
         row.effectId || resolveImplicitTimedSpEffectId(skill, row));

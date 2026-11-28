@@ -8128,8 +8128,11 @@ body.dashboard-page.is-booting::after {
       rgba(255, 255, 255, 0.78));
 }
 
-.formation-picker-option[class*="personality-"]:not(.is-resonance-option) .formation-picker-option-image-wrap {
+.formation-picker-option[class*="personality-"] .formation-picker-option-image-wrap {
   border-radius: 13px;
+}
+
+.formation-picker-option[class*="personality-"]:not(.is-resonance-option) .formation-picker-option-image-wrap {
   background: color-mix(in srgb, var(--formation-picker-personality-color) 24%, white);
 }
 

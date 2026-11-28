@@ -951,6 +951,15 @@
       syncMobileSideUi();
     }));
     el.targetPreview?.addEventListener('click', () => toggleFormationPicker());
+    document.getElementById('fdc-target-placement-required')?.addEventListener('click', event => {
+      event.stopPropagation();
+      const context = buildContext();
+      if (!context.targetPlacementRequired) return;
+      view.pendingTempMemberId = context.target.id;
+      view.pickerMode = 'formation';
+      toggleFormationPicker(true);
+      el.formationPicker?.querySelector('[data-fdc-temp-member-slot]:not(:disabled)')?.focus();
+    });
     el.floatingTarget?.addEventListener('click', () => toggleFormationPicker(true));
     el.formationPicker?.addEventListener('click', event => event.stopPropagation());
     window.addEventListener('scroll', updateFloatingTargetVisibility, { passive: true });
@@ -5558,6 +5567,8 @@
 
   function renderTarget(context) {
     const target = context.target;
+    const placementNotice = document.getElementById('fdc-target-placement-required');
+    if (placementNotice) placementNotice.hidden = !context.targetPlacementRequired;
     if (!target) {
       el.targetPreview.className = 'fdc-target-preview';
       el.targetPreview.style.removeProperty('--personality-options-bg');
@@ -5582,7 +5593,6 @@
         ${renderApostleBadges(target)}
         <span class="fdc-target-grade-icons" title="${escapeAttr(formatGradeLabel(target))}">${renderGradeIcons(target.grade)}</span>
       </span>
-      ${context.targetPlacementRequired ? '<span class="fdc-target-placement-required">配置先を選択してください</span>' : ''}
     `;
     syncTargetResonancePersonalityTrigger(target, context);
     renderFloatingTarget(target, context);
@@ -7345,6 +7355,7 @@
         effect = resolveFdcSherumAreaBuff(apostle, effect);
         effect = resolveFdcRollettAsideSkillScope(apostle, effect);
         effect = resolveFdcKyarotImpactBuff(apostle, effect);
+        effect = resolveFdcPolanTiming(apostle, effect);
         effect = resolveFdcHildeRecoveryBuff(apostle, effect);
         effect = resolveFdcHaleyAsideAttackBuff(apostle, effect);
         effect = resolveFdcRimAsideEffect(apostle, effect);
@@ -7670,6 +7681,7 @@
     effect = resolveFdcSherumAreaBuff(member, effect);
     effect = resolveFdcRollettAsideSkillScope(member, effect);
     effect = resolveFdcKyarotImpactBuff(member, effect);
+    effect = resolveFdcPolanTiming(member, effect);
     effect = resolveFdcHildeRecoveryBuff(member, effect);
     effect = resolveFdcHaleyAsideAttackBuff(member, effect);
     effect = resolveFdcSistAsideBuff(member, effect);
@@ -8126,6 +8138,20 @@
       effectTarget:'自身と周囲の味方'};
   }
 
+  function resolveFdcPolanTiming(apostle, effect) {
+    if (String(apostle?.id || '').toLowerCase() !== 'polan') return effect;
+    if (effect?.effectId === 'Polan_low_e02') {
+      return { ...effect, triggerType: '低学年スキル効果発生時', triggerSourceId: effect.effectId };
+    }
+    if (effect?.effectId === 'Polan_aside_2_e01') {
+      return { ...effect, triggerType: '強化攻撃効果発生時', triggerSourceId: effect.effectId };
+    }
+    if (effect?.effectId === 'Polan_aside_2_e05') {
+      return { ...effect, triggerType: '高学年スキル効果発生時', triggerSourceId: effect.effectId };
+    }
+    return effect;
+  }
+
   function resolveFdcKyarotImpactBuff(apostle, effect) {
     if (String(apostle?.id || '').toLowerCase() !== 'kyarot') return effect;
     const source = {
@@ -8241,6 +8267,9 @@
     const body = [text, conditionText].filter(Boolean).join(' ');
     const result = (applies, defaultEnabled, reason = '') => ({ applies, defaultEnabled, reason });
     if (!text) return result(false, false);
+    if (effect?.effectId === 'Polan_aside_2_e05' && text === '砲撃が命中した味方') {
+      return result(true, false, '砲撃が命中した味方 / 対象候補のため手動ON');
+    }
     if (String(sourceMember?.id || '').toLowerCase() === 'sist'
       && effect?.sistLowLevelSource && ['Sist_aside_2_e02','Sist_aside_2_e04'].includes(effect.effectId)) {
       return result(true, false, '対象候補 / 計算対象へ適用する場合は手動ON');
@@ -8260,6 +8289,9 @@
       return result(false, false, '本人は対象外');
     }
     if (/敵/.test(text)) {
+      if (effect?.effectId === 'Polan_aside_2_e01' && text === '命中した敵') {
+        return result(true, true, 'ポランの強化攻撃が命中した敵（固定単体の比較）');
+      }
       if (effect?.valueKind === '攻撃力減少' && effect.effectType === 'デバフ'
         && effect.conditionType !== 'ランダム分岐') {
         return result(true, false, '選択した敵に付与済みの場合にON');
@@ -16656,6 +16688,13 @@
           ...createDpsFavoriteTimingBranches(apostle, dpsSkillOverrides, dpsTiming)
         }
       : {};
+    if (apostle?.id === 'polan') {
+      const recipientPosition = options.polanLowRecipientPosition || target.position || apostle.basic?.position;
+      if (normalizeFdcArray(dpsTiming?.actions?.lowSkill?.timingEvents).some(row =>
+        row.effectId === 'Polan_low_e02' && row.branch === recipientPosition)) {
+        dpsTimingBranches.lowSkill = recipientPosition;
+      }
+    }
     const timingEffectBindings = createDpsTimingEffectBindings(dpsTiming, dpsTimingBranches, apostle, dpsSkillOverrides);
     const runtimeManagedEffects = target
       ? getDpsRuntimeManagedSkillEffects(target, context, selectedSkillOptions, {
@@ -16778,6 +16817,12 @@
       || (candidate.ownerId === 'Kyarot' && candidate.type === '低学年スキル効果発生時'
         && ['Kyarot_low_e01','Kyarot_low_e03','Kyarot_favorite_1_e02',
           'Kyarot_favorite_1_e04','Kyarot_favorite_1_e06'].includes(candidate.triggerSourceId))
+      || (String(candidate.ownerId).toLowerCase() === 'polan' && POSITIONS.includes(context.target?.position)
+        && candidate.type === '低学年スキル効果発生時' && candidate.triggerSourceId === 'Polan_low_e02')
+      || (String(candidate.ownerId).toLowerCase() === 'polan' && candidate.type === '強化攻撃効果発生時'
+        && candidate.triggerSourceId === 'Polan_aside_2_e01')
+      || (String(candidate.ownerId).toLowerCase() === 'polan' && candidate.type === '高学年スキル効果発生時'
+        && candidate.triggerSourceId === 'Polan_aside_2_e05')
       || (candidate.ownerId === 'Hilde' && candidate.type === '強化攻撃効果発生時'
         && candidate.triggerSourceId === 'Hilde_enhanced_e01'
         && candidate.effectIds?.includes('Hilde_aside_2_e01'))
@@ -16799,7 +16844,10 @@
       try {
         const actorContext = buildContext({targetId: ownerId, sourceContext: context, isolatedActor: true, detached: true,
           forceSelfAttack: true, excludeNormalCalculationOnlyEffects: true});
-        input = createDpsEvaluationInput(actorContext, {includeFormationClocks: false});
+        input = createDpsEvaluationInput(actorContext, {
+          includeFormationClocks: false,
+          polanLowRecipientPosition: context.target?.position
+        });
         const timing = typeof DPS_TIMING_DATA === 'undefined' ? null
           : DPS_TIMING_DATA.apostles?.[String(ownerId).toLowerCase()];
         if (!input.apostle || !input.target?.stats || !timing?.actions
@@ -17436,6 +17484,9 @@
         };
         if (row.label && !group.effectLabels.includes(row.label)) group.effectLabels.push(row.label);
         if (row.effectId && !group.effectIds.includes(row.effectId)) group.effectIds.push(row.effectId);
+        if (row.effectId === 'Polan_aside_2_e05' && row.targetSelectionConfirmed) {
+          group.supportRecipientOptIn = true;
+        }
         group.triggerActionKeys = unique([
           ...(group.triggerActionKeys || []),
           ...triggerActionKeys

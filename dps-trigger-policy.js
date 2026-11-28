@@ -674,7 +674,7 @@
     const explicitMode = getDpsFormationCandidateExplicitMode(candidate, options);
     if (explicitMode === 'off' || explicitMode === 'fixed') return false;
     if (explicitMode === 'auto') return !isFormationCandidateManuallyScheduled(candidate, events);
-    if (isHighSkillFormationCandidate(candidate)
+    if (isHighSkillFormationCandidate(candidate) && candidate.supportRecipientOptIn !== true
       && valueText(options.formationHighSkillMode || 'disabled') !== 'auto') return false;
     if (valueText(options.formationTimelineMode || 'supportEstimate') !== 'supportEstimate') return false;
     return !isFormationCandidateManuallyScheduled(candidate, events);

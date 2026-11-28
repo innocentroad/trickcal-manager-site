@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "purpose": "P5b local public-site delivery ownership ledger",
-  "candidateId": "fd56aba10711d362",
-  "sourceCommit": "bd48ab302a139c150b8e723ff3aafb2b957d12a1",
+  "candidateId": "0518dea475bcfcc0",
+  "sourceCommit": "8999872a37529c4d20d7d9f8c81aca7b234e95de",
   "profile": "new",
-  "contentDigest": "f7bd9ebac91801f3a38e87198ad67054075dc9006033c428decf59b707a4dfe7",
-  "outputDigest": "ead473c91b9e9277",
+  "contentDigest": "6ce076400c2f4c2bb5ba90e43ca5ca9f917228cc84c75adafc49d585263987d9",
+  "outputDigest": "a0744f4c3279fbb7",
   "identityPath": "public-site-deployment.json",
   "ownedFiles": [
     {
@@ -46,11 +46,11 @@
     },
     {
       "path": "calc/dps/index.html",
-      "sha256": "2e286f9f3534544b65b9039d755c73e13bad12ccd085d22b6609eb25e139a69a"
+      "sha256": "43592de192815adf6814ecc0cc6b695a103575b7d7b105158a3865b6cd4d9b48"
     },
     {
       "path": "calc/index.html",
-      "sha256": "2061cdeb4ff70fb656dc8ed6b2df8da3df91f8d6b34674791221632926eb70ff"
+      "sha256": "00d0db98583d069c443f90898a428b2c26cc1650073ce762d080d493c4fa1c4e"
     },
     {
       "path": "cards.js",
@@ -62,23 +62,23 @@
     },
     {
       "path": "data/apostles/index.html",
-      "sha256": "f3081d9e1702ad3554e9349c8b0121ea8227ea49075e49d9a794d5ff4812476d"
+      "sha256": "92786a71aebcdfbd1fd0b792e52064aac423b92db79d964229fb3a0b928ee08a"
     },
     {
       "path": "data/boards/index.html",
-      "sha256": "891b331b01a25e1df8ec3e86d0ca46d45b41c03f1ce78232442184a857262736"
+      "sha256": "87c770c8c486b6c83a8a0684b73aa98dd045d7dbdb7735885908378bb5eca09d"
     },
     {
       "path": "data/enemies/index.html",
-      "sha256": "f1d946914430ebc6f9ab8a16b5e3d815d4399cac53e23d12ce040e453929fec3"
+      "sha256": "c57e38e24f158b36535df95aeb1f778df6e64c53ff316db7512d902c4e669593"
     },
     {
       "path": "data/index.html",
-      "sha256": "21404862736b0a1a948a6e01789333be0b02d8185469255a6fe86e489917c352"
+      "sha256": "fc16061bf7af28d63857aceb18788d82c7d9c3e28df64951827ffcc32531f2a3"
     },
     {
       "path": "data/life-jobs/index.html",
-      "sha256": "9686f56e3a993a949de15a4432ac62728d3ff9b83e6820a669b05ffbf1484e47"
+      "sha256": "c783202aa231ef87f678eb7d5ea04b54d805ffa2adb315103f30a255d3793c53"
     },
     {
       "path": "dps-simulator-worker.js",
@@ -86,7 +86,7 @@
     },
     {
       "path": "dps-simulator.js",
-      "sha256": "5ed6a3d734f50df1c1004f2abd54416353d4f474f38bfcf059c00df90f4a6d7f"
+      "sha256": "af488a79459a309844d0114fc165ef18a1471d6820d302de14a7c80f920b914a"
     },
     {
       "path": "dps-support-registry.js",
@@ -94,11 +94,11 @@
     },
     {
       "path": "dps-timing-data.js",
-      "sha256": "03b464257e2d73953b5fab728dd99d805f3f7cc348d02c383bffb1ecb5c17328"
+      "sha256": "b594d8c2324a8f2ed2d933f933c44fe3ded5fcdbb1f2d3ee2d84c25234d0f49b"
     },
     {
       "path": "dps-trigger-policy.js",
-      "sha256": "a5188844ff0dfeddaaa0aafbb09e7a2236f9a6a515bc7a3b1c4d9e3858cdaf9f"
+      "sha256": "5590570c66bc4b2b37623cddd0f006692f577533252cc8201cc6064d92b6f03d"
     },
     {
       "path": "enemy-presets.js",
@@ -118,7 +118,7 @@
     },
     {
       "path": "formation-damage-calc.css",
-      "sha256": "8ba6a224eb5659a616deb9b0c5b16ce222763d00f25763aca3f0f2fc7e0b5417"
+      "sha256": "3a5853f031b5f9520462ee0e09288c68e34f6dda6c3d4dc7d69c3460dbb0e925"
     },
     {
       "path": "formation-damage-calc.html",
@@ -126,7 +126,7 @@
     },
     {
       "path": "formation-damage-calc.js",
-      "sha256": "302b56ff49691a4da57f69c5b6540e6c9199b9a527524ee3a4136a08d308ea2a"
+      "sha256": "3b34ecb01d8c359dde81df7fdb5e5d83bd7b0955e7c0cd09f44b47a296438097"
     },
     {
       "path": "formation-damage-dps-prototype.css",
@@ -5306,7 +5306,7 @@
     },
     {
       "path": "manager/index.html",
-      "sha256": "5df5919b0ce0016ab1d850a5ea85fa69084a74590c385fec344f243c5e14c32d"
+      "sha256": "f2e422f6bf5f6b7ae7b71fffca5761cd7faf5081636151f509344f74d844f9c6"
     },
     {
       "path": "public-release-config.js",
@@ -5314,7 +5314,7 @@
     },
     {
       "path": "public-site-deployment.json",
-      "sha256": "622d78516dc202ac7580e57122ca82255e48f74a9ff44a698f5c621e3d2bc2f8"
+      "sha256": "455ef4658ec789eac6e457681a9a3ecb822a896697ade9f1172c040ed2f16090"
     },
     {
       "path": "public-site-runtime.js",
@@ -5406,7 +5406,7 @@
     },
     {
       "path": "recovery/index.html",
-      "sha256": "959f5324e25c3e88d805edf60bb45678b2089fc9f2d1971096167f63ceb7d365"
+      "sha256": "f831e61f954c34b1da619580f157a2bd8a81cd8acdd6653d48f9baba5f8e9923"
     },
     {
       "path": "research-progress.js",
@@ -5418,11 +5418,11 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "98f2498c71d2f080311c049eebf81f20d2e7aaa44d3c2b595b0877654d0d0483"
+      "sha256": "8554c08eb80ef5a8d85396b6e9ee53c524ba5d9fb95f4328f5905647418734dd"
     },
     {
       "path": "share/index.html",
-      "sha256": "5a86bb706573b8ba6a35f19141db25ef123ac51c548960cee16d775375cd9829"
+      "sha256": "15b918264dbd1a5ee543a963a950e5afab4b4c7f1efc629159c57f946f037259"
     },
     {
       "path": "shared-topbar.css",
@@ -5458,7 +5458,7 @@
     },
     {
       "path": "stat-dashboard.css",
-      "sha256": "a1145fb178090b02d7816d36a1c81053c03c8788c90a1551536de22b7441b4e4"
+      "sha256": "889d1c2231775cfa506112cc3c9f97081dbac2a54f159a1816435d8dc2eae7eb"
     },
     {
       "path": "stat-dashboard.html",
@@ -5534,23 +5534,23 @@
     },
     {
       "path": "tool/bingo/index.html",
-      "sha256": "1002982efd4397b50860f491764ab7310033da7879df6cd66b969056b5737a53"
+      "sha256": "6f916c171277e8a5af3fc6d30c889251fcf85c39922fba324ef886ba466a07af"
     },
     {
       "path": "tool/critical/index.html",
-      "sha256": "5bb839b7e73759dacd2c6b2b946fb979d012850bd014adaf096f31d20d5e3523"
+      "sha256": "778e519cad85bcba83e1e50931a24c5c74f4c4bb2bcf504b87f0070042b3ca51"
     },
     {
       "path": "tool/growth-cost/index.html",
-      "sha256": "c6b4533b36ce22a3de3a1673619e0a0cefdcea8c089316f5d901e407c4a2e2d5"
+      "sha256": "8a04229a2179049f5bee1b73b0df34e15f4b1653d887fc5222869ac7c53555ce"
     },
     {
       "path": "tool/pvp/index.html",
-      "sha256": "13f80517cb7620cb7f4e532bd1cd2da903a817a57c267f4d90a83c7779a541a8"
+      "sha256": "d4541103bf4822a32b1a4721b56775508928891338bbe7239e451df1f451bbf4"
     },
     {
       "path": "transfer/index.html",
-      "sha256": "f4c9e38d29c8ef90cea5db199972f08b482ff371cd4938d5613ea9dfeee668aa"
+      "sha256": "404fcf0dd8ca206bec49448c5cc5221eb8e7d158334ce193a3e4da14f1dca4d3"
     }
   ]
 }
