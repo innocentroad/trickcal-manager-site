@@ -211,6 +211,11 @@
     "low": "img/Chara/Skill/Skill_F_Levi.webp",
     "passive": "img/Chara/Skill/Skill_P_Levi.webp"
   },
+  "Lion": {
+    "high": "img/Chara/Skill/Skill_S_Lion.webp",
+    "low": "img/Chara/Skill/Skill_F_Lion.webp",
+    "passive": "img/Chara/Skill/Skill_P_Lion.webp"
+  },
   "MaestroMK2": {
     "high": "img/Chara/Skill/Skill_S_MaestroMK2.webp",
     "low": "img/Chara/Skill/Skill_F_MaestroMK2.webp",

@@ -601,7 +601,7 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "personality": "憂鬱",
       "position": "前列",
       "role": "守備",
-      "imagePath": "img/Chara/Lion.webp"
+      "imagePath": "img/Chara/Lion.webp?v=7a2fce3d972e83bd"
     }
   },
   "artifacts": {
@@ -1047,7 +1047,7 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "signature": true,
       "favoriteCharacter": "リオン",
       "kind": "artifact",
-      "imagePath": "img/Card/Artifact/リオンのスフィンクスハンマー.webp"
+      "imagePath": "img/Card/Artifact/リオンのスフィンクスハンマー.webp?v=82f1bb76087c2fcc"
     }
   },
   "spells": {

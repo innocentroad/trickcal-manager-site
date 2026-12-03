@@ -21,7 +21,7 @@
   const imageApi = window.TRICKCAL_FORMATION_SHARE_IMAGE;
   const imageController = imageApi?.createController?.();
                                             
-  const SHARE_PAGE_CACHE_VERSION = '6273df989cf67df5';
+  const SHARE_PAGE_CACHE_VERSION = '94e9d95c72825072';
   const SHARE_PREVIEW_CACHE_VERSION = '20260912b';
 
   if (!dialog || !openButton || !codec) return;
