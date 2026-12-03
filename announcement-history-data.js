@@ -11,6 +11,8 @@
     schemaVersion: 1,
     source: 'user-provided-discord-announcements',
     entries: [
+      { id: '20261203-game-data-lion', date: '2026-12-03', category: 'game-data', title: 'リオンと専用遺物を追加', items: ['リオンの育成・装備・ボード・スキル・アサイド・アルバイトと、専用遺物「リオンのスフィンクスハンマー」を追加しました。'] },
+      { id: '20261203-fix-bond-stats', date: '2026-12-03', category: 'fix', title: '好感度によるステータス上昇の反映を修正', items: ['好感度Lv2以上で、一部の好感度によるステータス上昇が反映されない不具合を修正しました。'] },
       {
         id: '20261121-feature-manager-formation-upper-board',
         date: '2026-11-21',

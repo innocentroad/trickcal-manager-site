@@ -3703,6 +3703,77 @@ const CARD_LIBRARY = {
                     ]
                 }
             ]
+        },
+        {
+            "id": "artifact_lion_sphinx_hammer",
+            "kind": "artifact",
+            "rarity": "伝説",
+            "name": "リオンのスフィンクスハンマー",
+            "signature": true,
+            "favoriteCharacter": "リオン",
+            "cost": 19,
+            "bonusesByStar": [
+                {
+                    "defP": 14.9,
+                    "critResP": 9
+                },
+                {
+                    "defP": 18.7,
+                    "critResP": 11.2
+                },
+                {
+                    "defP": 22.4,
+                    "critResP": 13.4
+                },
+                {
+                    "defP": 26.1,
+                    "critResP": 15.7
+                },
+                {
+                    "defP": 29.8,
+                    "critResP": 17.9
+                }
+            ],
+            "conditionalEffects": [
+                {
+                    "id": "artifact_lion_sphinx_hammer_e01",
+                    "type": "toggle",
+                    "label": "高学年スキル使用時 シールド付与",
+                    "triggerType": "高学年スキル使用時",
+                    "effectType": "バフ",
+                    "effectStack": false,
+                    "condition": "高学年スキル使用時",
+                    "shortLabel": "シールド付与",
+                    "valueClass": "倍率",
+                    "duration": "5",
+                    "nonStackingSameEffect": true,
+                    "description": "自身 / 持続:5 / 参照:自身の最大HP / 倍率",
+                    "descriptionByStar": [
+                        "シールド付与40% (高学年スキル使用時 / 自身)",
+                        "シールド付与48% (高学年スキル使用時 / 自身)",
+                        "シールド付与56% (高学年スキル使用時 / 自身)",
+                        "シールド付与64% (高学年スキル使用時 / 自身)",
+                        "シールド付与72% (高学年スキル使用時 / 自身)"
+                    ],
+                    "bonusesByStar": [
+                        {
+                            "shieldP": 40
+                        },
+                        {
+                            "shieldP": 48
+                        },
+                        {
+                            "shieldP": 56
+                        },
+                        {
+                            "shieldP": 64
+                        },
+                        {
+                            "shieldP": 72
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "spells": [
@@ -6504,6 +6575,16 @@ const CARD_SOLDER_DATA = {
         "2": {
             "atkP": 11,
             "critRateP": 11
+        }
+    },
+    "artifact_lion_sphinx_hammer": {
+        "1": {
+            "defP": 3.8,
+            "critResP": 2.3
+        },
+        "2": {
+            "defP": 7.5,
+            "critResP": 4.5
         }
     }
 };

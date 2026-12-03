@@ -10,6 +10,22 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261203-game-data-lion',
+      date: '2026-12-03',
+      autoUntil: '2026-12-09',
+      title: 'リオンと専用遺物を追加・好感度の反映を修正',
+      barTitle: 'リオン追加・好感度の反映を修正',
+      summary: 'リオンと専用遺物「リオンのスフィンクスハンマー」を追加しました。',
+      body: Object.freeze([
+        'リオンの育成・装備・ボード・スキル・アサイド・アルバイトのデータを追加しました。',
+        '好感度Lv2以上で、一部の好感度によるステータス上昇が反映されない不具合を修正しました。'
+      ]),
+      category: 'game-data',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261121-feature-pvp-guidance',
       archived: true,
       autoUntil: '2026-11-27',

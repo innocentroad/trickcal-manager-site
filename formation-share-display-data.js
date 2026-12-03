@@ -595,6 +595,13 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "position": "後列",
       "role": "攻撃",
       "imagePath": "img/Chara/SpeakiMaid.webp?v=188b41962e3ac72e"
+    },
+    "Lion": {
+      "name": "リオン",
+      "personality": "憂鬱",
+      "position": "前列",
+      "role": "守備",
+      "imagePath": "img/Chara/Lion.webp"
     }
   },
   "artifacts": {
@@ -1032,6 +1039,15 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "favoriteCharacter": "スピッキー(メイド)",
       "kind": "artifact",
       "imagePath": "img/Card/Artifact/クレープの壊れた掃除機.webp?v=3ec39a67c25c3712"
+    },
+    "artifact_lion_sphinx_hammer": {
+      "name": "リオンのスフィンクスハンマー",
+      "rarity": "伝説",
+      "cost": 19,
+      "signature": true,
+      "favoriteCharacter": "リオン",
+      "kind": "artifact",
+      "imagePath": "img/Card/Artifact/リオンのスフィンクスハンマー.webp"
     }
   },
   "spells": {
@@ -1372,8 +1388,8 @@ const FORMATION_SHARE_DISPLAY_DATA = {
     "img/SP回復.webp": "img/SP回復.webp?v=04761ffeb11bd275"
   },
   "sourceCounts": {
-    "apostles": 84,
-    "artifacts": 55,
+    "apostles": 85,
+    "artifacts": 56,
     "spells": 36,
     "masterPowers": 6
   }

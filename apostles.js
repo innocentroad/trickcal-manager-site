@@ -33749,6 +33749,744 @@ const APOSTLE_LIBRARY = [
       }
     },
     "board": null
+  },
+  {
+    "id": "lion",
+    "name": "リオン",
+    "basic": {
+      "rarity": 3.0,
+      "personality": "憂鬱",
+      "race": "獣人",
+      "role": "守備",
+      "position": "前列",
+      "attackType": "物理",
+      "initialSp": 210.0,
+      "spRecoveryPerSecond": 30.0,
+      "baseAttackSpeed": 100.0,
+      "combatPowerCorrection": 0.25,
+      "combatPowerLowSkillCoefficient": 0.02,
+      "combatPowerHighSkillCoefficient": 0.02,
+      "combatPowerPassiveCoefficient": 0.02,
+      "combatPowerAsideCoefficient": 0.7
+    },
+    "statTypes": {
+      "hp": 5.0,
+      "atkP": 2.0,
+      "atkM": 0.0,
+      "defP": 5.0,
+      "defM": 5.0,
+      "crit": 3.0,
+      "critDmg": 3.0,
+      "critRes": 4.0,
+      "critDmgRes": 4.0
+    },
+    "skills": [
+      {
+        "effects": [
+          {
+            "effectId": "Lion_basic_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "敵",
+            "fixedValue": 80.0
+          },
+          {
+            "effectId": "Lion_basic_e02",
+            "valueKind": "ハンコの物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "conditionType": "対象状態スタック",
+            "conditionValue": "Lion_judgement>=3",
+            "condition": "対象の審判が3スタック",
+            "effectTarget": "敵",
+            "fixedValue": 160.0
+          }
+        ],
+        "skillId": "Lion_basic",
+        "skillType": "普通攻撃_基本",
+        "skillName": "基本攻撃",
+        "description": "裁きの槌を振り回し、敵に物理ダメージを与える。審判を3スタック所持している敵を攻撃すると、ハンコを落として物理ダメージを与える。\n審判：対象がリオンに与えるダメージ量が減少する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_enhanced_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 120.0
+          },
+          {
+            "effectId": "Lion_enhanced_e02",
+            "processGroupId": "Lion_enhanced_judgement",
+            "processOrder": 1.0,
+            "valueKind": "審判",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "effectStack": true,
+            "maxStack": 3.0,
+            "triggerType": "強化攻撃命中時",
+            "triggerSourceId": "Lion_enhanced_e01",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "命中した敵",
+            "reference": "Lion_judgement",
+            "fixedValue": 1.0
+          },
+          {
+            "effectId": "Lion_enhanced_e03",
+            "processGroupId": "Lion_enhanced_judgement",
+            "processOrder": 2.0,
+            "valueKind": "審判",
+            "valueClass": "持続時間",
+            "effectType": "固有状態",
+            "triggerType": "強化攻撃命中時",
+            "triggerSourceId": "Lion_enhanced_e01",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "命中した敵",
+            "fixedValue": 15.0
+          }
+        ],
+        "skillId": "Lion_enhanced",
+        "skillType": "普通攻撃_強化",
+        "skillName": "基本攻撃",
+        "description": "3回目の攻撃ごとに裁きの槌を大きく振り下ろす。裁きの槌が命中した敵に範囲物理ダメージを与え、審判を付与する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_low_e01",
+            "processGroupId": "Lion_low_judgement",
+            "processOrder": 1.0,
+            "valueKind": "審判",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "effectStack": true,
+            "maxStack": 3.0,
+            "triggerType": "低学年スキル発動時",
+            "condition": "最大3スタック",
+            "effectTarget": "命中した敵",
+            "reference": "Lion_judgement",
+            "fixedValue": 1.0
+          },
+          {
+            "effectId": "Lion_low_e02",
+            "processGroupId": "Lion_low_judgement",
+            "processOrder": 2.0,
+            "valueKind": "審判",
+            "valueClass": "持続時間",
+            "effectType": "固有状態",
+            "triggerType": "低学年スキル発動時",
+            "condition": "最大3スタック",
+            "effectTarget": "命中した敵",
+            "fixedValue": 15.0
+          },
+          {
+            "effectId": "Lion_low_e03",
+            "processGroupId": "Lion_low_taunt",
+            "processOrder": 2.0,
+            "valueKind": "挑発",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "triggerType": "低学年スキル発動時",
+            "effectTarget": "前方の敵",
+            "levels": {
+              "1": 4.0,
+              "2": 4.1,
+              "3": 4.2,
+              "4": 4.3,
+              "5": 4.4,
+              "6": 4.5,
+              "7": 4.6,
+              "8": 4.7,
+              "9": 4.8,
+              "10": 4.9,
+              "11": 5.0,
+              "12": 5.1,
+              "13": 5.2,
+              "14": 5.3,
+              "15": 5.4
+            }
+          },
+          {
+            "effectId": "Lion_low_e04",
+            "processGroupId": "Lion_low_taunt",
+            "processOrder": 1.0,
+            "valueKind": "挑発",
+            "valueClass": "状態付与",
+            "effectType": "デバフ",
+            "triggerType": "低学年スキル発動時",
+            "effectTarget": "前方の敵"
+          }
+        ],
+        "skillId": "Lion_low",
+        "skillType": "低学年",
+        "skillName": "有罪宣言",
+        "description": "前方の敵を叱りつけ、審判を付与して挑発する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。\n挑発：挑発した対象を基本攻撃で攻撃する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_high_e01",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 1.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 200.0,
+              "2": 220.0,
+              "3": 240.0,
+              "4": 260.0,
+              "5": 280.0,
+              "6": 300.0,
+              "7": 320.0,
+              "8": 340.0,
+              "9": 360.0,
+              "10": 380.0,
+              "11": 400.0,
+              "12": 420.0,
+              "13": 440.0,
+              "14": 460.0,
+              "15": 480.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e02",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 2.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 200.0,
+              "2": 220.0,
+              "3": 240.0,
+              "4": 260.0,
+              "5": 280.0,
+              "6": 300.0,
+              "7": 320.0,
+              "8": 340.0,
+              "9": 360.0,
+              "10": 380.0,
+              "11": 400.0,
+              "12": 420.0,
+              "13": 440.0,
+              "14": 460.0,
+              "15": 480.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e03",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 3.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 300.0,
+              "2": 330.0,
+              "3": 360.0,
+              "4": 390.0,
+              "5": 420.0,
+              "6": 450.0,
+              "7": 480.0,
+              "8": 510.0,
+              "9": 540.0,
+              "10": 570.0,
+              "11": 600.0,
+              "12": 630.0,
+              "13": 660.0,
+              "14": 690.0,
+              "15": 720.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e04",
+            "valueKind": "シールド解除",
+            "valueClass": "解除",
+            "effectType": "デバフ",
+            "triggerType": "高学年スキル命中時",
+            "triggerSourceId": "Lion_high_e03",
+            "condition": "最後の一撃が命中した時",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 1.0
+          }
+        ],
+        "skillId": "Lion_high",
+        "skillType": "高学年",
+        "skillName": "即決審判",
+        "description": "裁きの槌を振り回し、敵に範囲物理ダメージを3回与える。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。",
+        "cooldownSeconds": 26.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_passive_e01",
+            "processGroupId": "Lion_passive_invincibility",
+            "processOrder": 2.0,
+            "valueKind": "無敵",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "triggerType": "ウェーブ開始時",
+            "condition": "ウェーブ開始時",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 3.0,
+              "2": 3.3,
+              "3": 3.6,
+              "4": 3.9,
+              "5": 4.2,
+              "6": 4.5,
+              "7": 4.8,
+              "8": 5.1,
+              "9": 5.4,
+              "10": 5.7,
+              "11": 6.0,
+              "12": 6.3,
+              "13": 6.6,
+              "14": 6.9,
+              "15": 7.2
+            }
+          },
+          {
+            "effectId": "Lion_passive_e02",
+            "processGroupId": "Lion_passive_invincibility",
+            "processOrder": 1.0,
+            "valueKind": "無敵",
+            "valueClass": "状態付与",
+            "effectType": "バフ",
+            "triggerType": "ウェーブ開始時",
+            "effectTarget": "自身"
+          }
+        ],
+        "skillId": "Lion_passive",
+        "skillType": "パッシブ",
+        "skillName": "パッシブスキル",
+        "description": "ウェーブ開始時、一定時間自身に無敵を付与する。\n無敵：全てのダメージ及びデバフの免疫を得る。"
+      }
+    ],
+    "uniqueStates": [
+      {
+        "stateId": "Lion_judgement",
+        "name": "審判",
+        "category": "固有状態",
+        "valueType": "整数",
+        "scope": "対象単位",
+        "initialValue": 0.0,
+        "minValue": 0.0,
+        "maxValue": 3.0,
+        "step": 1.0,
+        "capBehavior": "上限で打ち止め",
+        "retention": "15秒",
+        "changeEventBasis": "対象への審判付与時",
+        "calculationSupportLevel": "未対応",
+        "notes": "1スタックにつき、対象がリオンに与えるダメージ量が15%減少する。強化攻撃・低学年・A2・愛用高学年で同じ対象のスタックを共有する。",
+        "ownerId": "lion"
+      }
+    ],
+    "favoriteCard": {
+      "name": "リオンのスフィンクスハンマー",
+      "kind": "遺物",
+      "levels": {
+        "1": [
+          {
+            "effects": [
+              {
+                "effectId": "Lion_favorite_1_e01",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 400.0,
+                  "2": 440.0,
+                  "3": 480.0,
+                  "4": 520.0,
+                  "5": 560.0,
+                  "6": 600.0,
+                  "7": 640.0,
+                  "8": 680.0,
+                  "9": 720.0,
+                  "10": 760.0,
+                  "11": 800.0,
+                  "12": 840.0,
+                  "13": 880.0,
+                  "14": 920.0,
+                  "15": 960.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e02",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 400.0,
+                  "2": 440.0,
+                  "3": 480.0,
+                  "4": 520.0,
+                  "5": 560.0,
+                  "6": 600.0,
+                  "7": 640.0,
+                  "8": 680.0,
+                  "9": 720.0,
+                  "10": 760.0,
+                  "11": 800.0,
+                  "12": 840.0,
+                  "13": 880.0,
+                  "14": 920.0,
+                  "15": 960.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e03",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 3.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 500.0,
+                  "2": 550.0,
+                  "3": 600.0,
+                  "4": 650.0,
+                  "5": 700.0,
+                  "6": 750.0,
+                  "7": 800.0,
+                  "8": 850.0,
+                  "9": 900.0,
+                  "10": 950.0,
+                  "11": 1000.0,
+                  "12": 1050.0,
+                  "13": 1100.0,
+                  "14": 1150.0,
+                  "15": 1200.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e04",
+                "processGroupId": "Lion_favorite_1_judgement",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "審判",
+                "valueClass": "状態付与",
+                "effectType": "固有状態",
+                "effectStack": true,
+                "maxStack": 3.0,
+                "triggerType": "高学年スキル命中時",
+                "condition": "各攻撃命中時",
+                "effectTarget": "命中した敵",
+                "reference": "Lion_judgement",
+                "fixedValue": 1.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e05",
+                "processGroupId": "Lion_favorite_1_judgement",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "審判",
+                "valueClass": "持続時間",
+                "effectType": "固有状態",
+                "triggerType": "高学年スキル命中時",
+                "condition": "各攻撃命中時",
+                "effectTarget": "命中した敵",
+                "fixedValue": 15.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e06",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "ミニハンコの物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 1500.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e07",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "被ダメージ量増加",
+                "valueClass": "倍率",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 50.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e08",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 3.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "被ダメージ量増加",
+                "valueClass": "持続時間",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 6.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e09",
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "シールド解除",
+                "valueClass": "解除",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "condition": "最後の一撃が命中した時",
+                "effectTarget": "範囲内の敵",
+                "fixedValue": 1.0
+              }
+            ],
+            "skillId": "Lion_favorite_1",
+            "skillName": "愛用Lv1",
+            "description": "愛用遺物高学年スキル：即決審カン\n裁きの槌を振り回し、敵に範囲物理ダメージを3回与え、命中するたびに審判を付与する。\n審判は最大3つまでスタックする。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。最後の一撃が命中した敵が、その攻撃で付与された審判を含めて3スタック所持している場合、ミニハンコを落として物理ダメージを与え、被ダメージ量を増加させる。\n審判：対象がリオンに与えるダメージ量が減少する。"
+          }
+        ],
+        "3": [
+          {
+            "effects": [
+              {
+                "effectId": "Lion_favorite_3_e01",
+                "targetSkill": "高学年",
+                "valueKind": "クールタイム減少",
+                "valueClass": "クールタイム",
+                "effectType": "クールタイム",
+                "effectTarget": "自身",
+                "fixedValue": 5.0
+              }
+            ],
+            "skillId": "Lion_favorite_3",
+            "skillName": "愛用Lv3",
+            "description": "リオンの高学年スキルのクールタイムが5秒減少する。"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "name": "ライオンシグナル",
+      "levels": {
+        "1": {
+          "name": "審判の時間",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e02",
+              "valueKind": "物理防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e03",
+              "valueKind": "魔法防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e04",
+              "valueKind": "会心抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e05",
+              "valueKind": "会心ダメージ抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "戦闘時ステータス増加"
+        },
+        "2": {
+          "name": "ヒーローの正義ステッキ",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e01",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 1.0,
+              "valueKind": "HP回復",
+              "valueClass": "倍率",
+              "effectType": "回復",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "自身",
+              "reference": "自身の最大HP",
+              "fixedValue": 30.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e02",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 2.0,
+              "valueKind": "審判のハンマーの物理ダメージ",
+              "valueClass": "倍率",
+              "effectType": "攻撃",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "シールドが付与された敵",
+              "fixedValue": 666.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e03",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 3.0,
+              "valueKind": "シールド解除",
+              "valueClass": "解除",
+              "effectType": "デバフ",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "シールドが付与された敵",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e04",
+              "processGroupId": "Lion_aside_2_judgement",
+              "processOrder": 1.0,
+              "valueKind": "審判",
+              "valueClass": "状態付与",
+              "effectType": "固有状態",
+              "effectStack": true,
+              "maxStack": 3.0,
+              "triggerType": "直接攻撃命中時",
+              "triggerSourceId": "Lion_aside_2_e02",
+              "condition": "審判のハンマー命中時",
+              "effectTarget": "命中した敵",
+              "reference": "Lion_judgement",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e05",
+              "processGroupId": "Lion_aside_2_judgement",
+              "processOrder": 2.0,
+              "valueKind": "審判",
+              "valueClass": "持続時間",
+              "effectType": "固有状態",
+              "triggerType": "直接攻撃命中時",
+              "triggerSourceId": "Lion_aside_2_e02",
+              "condition": "審判のハンマー命中時",
+              "effectTarget": "命中した敵",
+              "fixedValue": 15.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e06",
+              "valueKind": "審判のハンマー",
+              "valueClass": "クールタイム",
+              "effectType": "クールタイム",
+              "triggerType": "敵がシールドを付与した時",
+              "effectTarget": "自身",
+              "fixedValue": 10.0
+            }
+          ],
+          "description": "敵がシールドを付与すると自身のHPを回復し、シールドが付与された敵に審判のハンマーを振り下ろしてシールドを1個解除する。審判のハンマーは敵に物理ダメージを与え、審判を付与する。\n審判：対象がリオンに与えるダメージ量が減少する。"
+        },
+        "3": {
+          "name": "ヒーローのホープ",
+          "stats": [
+            {
+              "skillId": "Lion_aside_3_global",
+              "effectId": "Lion_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "HP",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Lion_aside_3_global",
+              "effectId": "Lion_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "物理防御力",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Lion_aside_3_battle",
+              "effectId": "Lion_aside_3_battle_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 7.2
+            },
+            {
+              "skillId": "Lion_aside_3_battle",
+              "effectId": "Lion_aside_3_battle_e02",
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 4.5
+            }
+          ],
+          "description": "味方全員の最大HPを増加させ、味方全員の敵からの被ダメージ量を減少させる。"
+        }
+      }
+    },
+    "board": null
   }
 ];
 
