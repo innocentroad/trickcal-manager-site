@@ -10,6 +10,25 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261205-feature-dps-expansion',
+      date: '2026-12-05',
+      autoUntil: '2026-12-10',
+      title: 'DPSβ対応の拡充',
+      barTitle: 'DPSβ対応の拡充',
+      summary: 'グウィン・ポラン・リオンの単体DPSβに暫定対応し、編成効果も追加しました。',
+      body: Object.freeze([
+        '前回のお知らせ以降、グウィン・ポラン・リオンの単体DPSβに暫定対応しました。',
+        'リオンは審判のスタックとハンコの追撃を計算します。編成にいる場合も、愛用遺物のミニハンコ命中後に敵の被ダメージ量増加を反映します。',
+        'スピッキー（メイド）は編成効果を拡充しました。愛用遺物による味方の物理・魔法攻撃力増加と、キャンディによる敵の被ダメージ量増加を、命中に合わせて反映します。',
+        'DPSβの編成効果設定を整理し、範囲や受取条件を指定できる効果を追加しました。一部の支援効果は、支援役のスキル発動時刻を自動で推定します。',
+        '一部の命中時刻や状態の持続は暫定です。リオンのA2反撃など、未対応の効果もあります。'
+      ]),
+      category: 'feature',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261203-game-data-lion',
       date: '2026-12-03',
       autoUntil: '2026-12-09',

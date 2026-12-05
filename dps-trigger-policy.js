@@ -348,7 +348,8 @@
                                     
                                     
                          
-    const defaultMode = unsupported || (highSkillOnly && !selfPerformanceAutomatic) ? 'off' : 'auto';
+    const defaultMode = unsupported || effect.recipientOptIn === true
+      || (highSkillOnly && !selfPerformanceAutomatic) ? 'off' : 'auto';
     const triggerType = normalizeTriggerType(effect.triggerType);
     const triggerDomain = externalCondition
       ? 'external'
@@ -625,7 +626,7 @@
     const actionKeys = Array.isArray(candidate.triggerActionKeys)
       ? candidate.triggerActionKeys.map(valueText)
       : [];
-    if (actionKeys.includes('highSkill')) return true;
+    if (actionKeys.includes('highSkill')) return !actionKeys.includes('lowSkill');
     return /^(?:高学年スキル|高学年)(?:使用|発動|終了|命中|効果発生|最終ヒット命中)時?$/.test(
       normalizeTriggerType(candidate.triggerType)
     );
@@ -681,6 +682,7 @@
   }
   function getDpsFormationBindingModes(runtimeEffects = {}) {
     const modes = {};
+    const recipientBindings = new Map();
     [
       'attackSpeedEffects',
       'accelerationEffects',
@@ -696,9 +698,14 @@
         const rawMode = valueText(effect.runtimeOverrideMode);
         const mode = ['auto', 'fixed', 'off'].includes(rawMode) ? rawMode : '';
         if (!mode) return;
-        if (bindingKey) modes[bindingKey] = mode;
+        if (bindingKey && effect.recipientOptIn === true) {
+          recipientBindings.set(bindingKey, recipientBindings.get(bindingKey) === 'auto' ? 'auto' : mode);
+        } else if (bindingKey) modes[bindingKey] = mode;
         if (effectId) modes[effectId] = mode;
       });
+    });
+    recipientBindings.forEach((mode, key) => {
+      if (!Object.hasOwn(modes, key) || mode === 'auto') modes[key] = mode;
     });
     return modes;
   }

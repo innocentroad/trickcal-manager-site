@@ -616,8 +616,8 @@
                                                                 
       const outgoingHighAuto = policy.highSkillOnly && options.formationAutoBindingKeys?.includes(
         effect.bindingKey || effect.externalBindingKey);
-      return saved || (outgoingHighAuto || (options.supportHighSkillAuto === true && policy.highSkillOnly
-        && policy.capability === 'exact') ? {mode: 'auto'} : null);
+      return saved || (effect.recipientOptIn !== true && (outgoingHighAuto || (options.supportHighSkillAuto === true && policy.highSkillOnly
+        && policy.capability === 'exact')) ? {mode: 'auto'} : null);
     };
     [
       ['attackSpeedEffects', true], ['accelerationEffects', false], ['damageBuffEffects', true], ['spRecoveryEffects', false],
@@ -637,6 +637,11 @@
         const override = resolveOverride(effect);
         const mode = override?.mode || getDpsRuntimeEffectDefaultMode(effect);
         if (mode === 'off') {
+          if (collectionKey === 'spRecoveryEffects' && override?.mode === 'off'
+            && String(targetId).toLowerCase() === 'yomi' && effect.effectId === 'Yomi_high_e01'
+            && effect.mode !== 'external' && !effect.externalActionRequired) {
+            simulation.yomiMoonlightRecoveryDisabled = true;
+          }
                                                     
                                          
           return collectionKey === 'damageBuffEffects'
@@ -1525,6 +1530,8 @@
         'spRecoveryEffects','cooldownEffects','eventEffects']) {
         runtimeDisplay[key] = (sourceSnapshot.runtimeEffects?.[key] || []).map(effect =>
           automaticBindings.has(effect.bindingKey || effect.externalBindingKey)
+            && !(effect.runtimeHasExplicitOverride && effect.runtimeOverrideMode !== 'auto')
+            && (effect.recipientOptIn !== true || effect.runtimeOverrideMode === 'auto')
             ? {...effect, runtimeOverrideMode:'auto', supportClockAutomatic:true} : effect);
       }
       host.innerHTML = renderDpsRuntimeSettingsContent(
@@ -1536,6 +1543,8 @@
         {
           formationTimelineMode: settings.formationTimelineMode,
           formationHighSkillMode: settings.formationHighSkillMode,
+          targetName: sourceSnapshot?.targetName || sourceSnapshot?.target?.name || '',
+          masterPowerMode: settings.masterPowerMode,
           targetId: sourceSnapshot?.targetId || this.currentTargetId || '',
           bindingModes: {
             ...getDpsFormationBindingModes(sourceSnapshot.runtimeEffects || {}),
@@ -1557,6 +1566,12 @@
     }
 
     handleDetailClick(event) {
+      if (event.target.closest?.('[data-fdcp-focus-master-power]')) {
+        const control = this.elements.masterPowerMode;
+        control?.scrollIntoView({ block: 'nearest' });
+        control?.focus();
+        return;
+      }
       if (event.target.closest?.('[data-fdcp-timeline-more]')) {
         this.showMoreTimeline();
         return;
@@ -3127,7 +3142,7 @@
     if (!values.length) return '0';
     return values.length === 1 || Math.abs(values[0] - values.at(-1)) < .5 ? formatDamage(values[0]) : `${formatDamage(values[0])}～${formatDamage(values.at(-1))}`;
   }
-  function renderDpsRuntimeEffectControls(runtimeEffects = {}, externalEvents = []) {
+  function renderDpsRuntimeEffectControls(runtimeEffects = {}, externalEvents = [], options = {}) {
     const definitions = new Map();
     const register = (collectionKey, supportsFixed, kindLabel, readOnly = false) => (runtimeEffects?.[collectionKey] || []).forEach(effect => {
       const id = String(effect?.id || effect?.effectId || '');
@@ -3161,34 +3176,105 @@
     register('spRegenEffects', false, '毎秒SP', true);
     const auxiliaryAudit = renderDpsRuntimeAuxiliaryAudit(runtimeEffects);
     if (!definitions.size && !auxiliaryAudit) return '';
-    const rows = Array.from(definitions.values()).map(item => {
+    const sections = new Map([['効果の切替', []], ['対象・条件の指定', []]]);
+    const sourceLabels = ['使徒', '遺物', 'スペルカード', '権能'];
+    definitions.forEach(item => {
+      const effect = item.runtimeEffect;
+      const sourceIds = [effect.sourceId, effect.cardId, effect.effectId, item.id].filter(Boolean);
+      const power = effect.ownerId === 'hierarch' || effect.provider === 'masterPower'
+        || sourceIds.some(id => /^(?:masterPower|master_power)[:_]/i.test(id));
+      const powerMode = options.masterPowerMode;
+      const conditionType = String(effect.conditionType || '').trim();
+      const hasCondition = Boolean(conditionType && !['対象スキル', '行動区間', '被攻撃分類'].includes(conditionType));
+      const moonlight = /^Yomi_favorite_1_e02(?::|$)/.test(item.id);
+      const condition = effect.recipientOptIn === true || effect.scenarioCondition === true
+        || moonlight || hasCondition || !!effect.requiredStatus || !!effect.resourceId || !!effect.displayConditionText;
+      const conditionText = moonlight ? '計算対象が満月の月光範囲内にいる'
+        : effect.displayConditionText || effect.scenarioConditionText
+          || (conditionType === '領域内' ? '対象が領域内にいる' : '')
+          || (effect.requiredStatus ? `「${effect.requiredStatus}」が付与されている` : '')
+          || (effect.resourceId ? `「${effect.resourceId}」の所持状況` : '')
+          || [conditionType, effect.conditionValue].filter(Boolean).join(' ')
+          || '計算対象が効果を受けられる条件を満たす';
       const unsupported = item.runtimePolicy.capability === 'unsupported';
       const fixed = item.mode === 'fixed' && item.supportsFixed && !item.readOnly && !unsupported;
       const externalMatch = getDpsRuntimeExternalEventMatchState(item.runtimeEffect, externalEvents);
       const clockAutomatic = item.runtimeEffect.supportClockAutomatic === true;
-      const presentation = clockAutomatic ? {label:'自動（支援行動）',className:'is-estimated',
+      const basePresentation = clockAutomatic ? {label:'自動（支援行動）',className:'is-estimated',
         detailLabel:'支援使徒の行動に連動'}
         : getDpsRuntimeEffectPolicyPresentation(item.runtimePolicy, { mode: item.mode, explicit: item.explicit, readOnly: item.readOnly, externalMatched: externalMatch.matched });
+      const powerState = power && powerMode && !unsupported && item.mode !== 'off' && !fixed
+        ? powerMode === 'off' ? '権能を使用しない'
+          : externalMatch.matched ? '権能使用に連動' : '時刻指定待ち'
+        : '';
+      const bindingKey = effect.bindingKey || effect.externalBindingKey;
+      const independentClock = clockAutomatic && options.formationEventCandidates?.some(candidate =>
+        candidate.bindingKey === bindingKey && candidate.supportClockIgnoresAllyTiming);
+      const waitingForTime = !power && !unsupported && item.mode === 'auto' && !clockAutomatic
+        && bindingKey && !externalMatch.matched && options.formationEventCandidates?.some(candidate =>
+          candidate.bindingKey === bindingKey && candidate.supportClockOwnerId && candidate.supportClockAvailable === false);
+      const presentation = waitingForTime ? {...basePresentation, label:'未反映（時刻未指定）', className:'is-off'}
+        : powerState ? {...basePresentation, label: powerState,
+          className: externalMatch.matched ? 'is-estimated' : 'is-off'} : basePresentation;
       const schedulePolicy = getDpsRuntimeEffectSchedulePolicy(item.runtimeEffect, { policy: item.runtimePolicy, supportsFixed: item.supportsFixed });
       const policyClass = `is-policy-${presentation.className.replace(/^is-/, '')}`;
       const externalDetail = externalMatch.required && !clockAutomatic
         ? ` / ${externalMatch.matched ? `対応${externalMatch.count}件` : `対応イベントなし（${externalMatch.expectedLabel}）`}`
         : '';
-      const detailLabel = `${presentation.detailLabel} / ${schedulePolicy.capabilityLabel}${externalDetail}`;
+      const detailLabel = powerState || waitingForTime ? ''
+        : `${presentation.detailLabel} / ${schedulePolicy.capabilityLabel}${externalDetail}${independentClock ? ' / 支援役への味方の時系列効果は未反映' : ''}`;
       const title = formatDpsEffectDisplayText(`${item.label} / ${presentation.label} / ${detailLabel}`, item.runtimeEffect);
       const readOnlyControl = item.readOnly || unsupported;
       const control = readOnlyControl
         ? `<span class="fdc-dps-runtime-readonly" title="${escapeAttr(title)}">${unsupported ? '未対応' : '現在値'}</span>`
-        : `<select data-fdc-dps-runtime-mode="${escapeAttr(item.id)}" aria-label="${escapeAttr(formatDpsEffectDisplayText(item.label, item.runtimeEffect))}のDPS動作"><option value="auto"${item.mode === 'auto' ? ' selected' : ''}>${item.runtimePolicy.capability === 'external' ? '外部入力' : '自動'}</option>${item.supportsFixed ? `<option value="fixed"${fixed ? ' selected' : ''}>固定</option>` : ''}<option value="off"${item.mode === 'off' ? ' selected' : ''}>OFF</option></select>`;
+        : `<select data-fdc-dps-runtime-mode="${escapeAttr(item.id)}" aria-label="${escapeAttr(formatDpsEffectDisplayText(item.label, item.runtimeEffect))}のDPS動作"><option value="auto"${item.mode === 'auto' ? ' selected' : ''}>${power && powerMode ? '連動' : (moonlight || effect.recipientOptIn === true) ? 'ON' : item.runtimePolicy.capability === 'external' ? '外部入力' : '自動'}</option>${item.supportsFixed ? `<option value="fixed"${fixed ? ' selected' : ''}>固定</option>` : ''}<option value="off"${item.mode === 'off' ? ' selected' : ''}>OFF</option></select>`;
       const stack = item.supportsFixed && !readOnlyControl
         ? `<span class="fdc-dps-runtime-stack${fixed ? '' : ' is-disabled'}"><input type="number" min="1" max="${item.maxStacks}" step="1" value="${Math.min(item.maxStacks, item.fixedStacks)}" data-fdc-dps-runtime-stacks="${escapeAttr(item.id)}"${fixed ? '' : ' disabled'}><small>/${item.maxStacks}</small></span>`
         : '';
-      return `<label class="fdc-dps-runtime-setting${item.mode === 'off' ? ' is-off' : fixed ? ' is-fixed' : ''}${readOnlyControl ? ' is-readonly' : ''}" data-runtime-policy-status="${escapeAttr(presentation.statusCode)}" title="${escapeAttr(title)}"><span><strong>${escapeDpsEffectHtml(item.label, item.runtimeEffect)} <b class="fdc-dps-runtime-policy ${policyClass}">${escapeHtml(presentation.label)}</b></strong><small>${escapeHtml(item.kinds.join('・'))} / ${escapeDpsEffectHtml(detailLabel, item.runtimeEffect)}</small></span>${control}${stack}</label>`;
+      const conditionLine = condition
+        ? `<small class="fdc-dps-runtime-condition">条件 · ${escapeDpsEffectHtml(conditionText, effect)}</small>` : '';
+      const actions = (effect.triggerActionKeys || []).map(key => ACTION_LABELS[key]).filter(Boolean).join('・');
+      const interval = Number(effect.intervalSeconds) || Number(effect.intervalFrames) / 60;
+      const trigger = effect.triggerSourceId === 'Yomi_aside_2_e03' ? 'ヨミの強化攻撃から発生する星光が敵に命中した時'
+        : interval > 0 && !effect.externalActionRequired ? `${formatNumber(interval)}秒ごと`
+        : effect.mode === 'actionHitTimed' && actions ? `${actions}の命中時`
+        : String(effect.triggerType || '').trim() || (!condition ? effect.scenarioConditionText : '');
+      const triggerLine = !fixed && trigger && (!condition || trigger !== conditionText)
+        ? `<small class="fdc-dps-runtime-condition">発動 · ${escapeDpsEffectHtml(trigger, effect)}</small>` : '';
+      const sourceParts = item.label.split(' / ');
+      const sourceTone = /(?:^|:)aside:[1-3](?::|$)/.test(effect.sourceId || '')
+        || sourceParts.some(part => /^A[1-3]$/.test(part)) ? 'aside'
+        : sourceParts.includes('低学年') ? 'low' : sourceParts.includes('高学年') ? 'high' : '';
+      const row = `<label class="fdc-dps-runtime-setting${item.mode === 'off' ? ' is-off' : fixed ? ' is-fixed' : ''}${readOnlyControl ? ' is-readonly' : ''}"${sourceTone ? ` data-skill-tone="${sourceTone}"` : ''} data-runtime-policy-status="${escapeAttr(presentation.statusCode)}" title="${escapeAttr(title)}"><span><strong>${escapeDpsEffectHtml(item.label, item.runtimeEffect)} <b class="fdc-dps-runtime-policy ${policyClass}">${escapeHtml(presentation.label)}</b></strong>${conditionLine}${triggerLine}<small>${escapeHtml(item.kinds.join('・'))}${detailLabel ? ' / ' + escapeDpsEffectHtml(detailLabel, item.runtimeEffect) : ''}</small></span>${control}${stack}</label>`;
+      const relic = sourceIds.find(id => /^artifact_/.test(id));
+      const spell = sourceIds.find(id => /^spell_/.test(id));
+      const sourceType = power ? '権能' : relic ? '遺物' : spell ? 'スペルカード' : '使徒';
+      const origin = power ? effect.sourceId || item.label.split('：')[0]
+        : relic || spell || effect.ownerId || effect.ownerName || sourceParts[0];
+      sections.get(condition ? '対象・条件の指定' : '効果の切替').push({sourceType, origin, row, name: item.label.split('：')[0]});
+    });
+    const rows = [...sections].filter(([, items]) => items.length).map(([label, items]) => {
+      const recipient = label === '対象・条件の指定' && options.targetName
+        ? ` <small>${escapeHtml(options.targetName)}</small>` : '';
+      const sources = sourceLabels.map(sourceType => {
+        const byOrigin = new Map();
+        items.filter(item => item.sourceType === sourceType).forEach(({origin, row}) => {
+          if (!byOrigin.has(origin)) byOrigin.set(origin, []);
+          byOrigin.get(origin).push(row);
+        });
+        if (!byOrigin.size) return '';
+        const rows = [...byOrigin.values()].flat().join('');
+        const powerModeLabel = {off:'使用しない', assumed:'自動（仮定）', manual:'時刻指定'}[options.masterPowerMode];
+        const powerHeading = sourceType === '権能' && powerModeLabel
+          ? ` <button type="button" class="fdc-dps-runtime-power-settings" data-fdcp-focus-master-power>${escapeHtml(items.find(item => item.sourceType === sourceType).name)} · ${powerModeLabel}　設定</button>` : '';
+        return `<div class="fdc-dps-runtime-source-group"><small>${sourceType}${powerHeading}</small><div class="fdc-dps-runtime-settings-list">${rows}</div></div>`;
+      }).join('');
+      return `<section aria-label="${label}"><strong>${label}${recipient}</strong>${sources}</section>`;
     }).join('');
-    return `<div class="fdc-dps-runtime-settings"><div class="fdc-dps-runtime-settings-head"><strong>時系列効果設定</strong><small>自動・外部入力待ち・初期OFF・未対応を区別 / 固定は指定スタックを常時適用 / OFFはDPSから除外</small></div><div class="fdc-dps-runtime-settings-list">${rows}</div>${auxiliaryAudit}</div>`;
+    return `<div class="fdc-dps-runtime-settings"><div class="fdc-dps-runtime-settings-head"><strong>時系列効果設定</strong><small>固定は指定スタックを常時適用</small></div><div class="fdc-dps-runtime-sections">${rows}</div>${auxiliaryAudit}</div>`;
   }
   function renderDpsRuntimeSettingsContent(runtimeEffects = {}, open = false, externalEvents = [], formationEventCandidates = [], scheduleOpen = false, scheduleOptions = {}, effectiveExternalEvents = externalEvents) {
-    const controls = renderDpsRuntimeEffectControls(runtimeEffects, effectiveExternalEvents)
+    const controls = renderDpsRuntimeEffectControls(runtimeEffects, effectiveExternalEvents, {...scheduleOptions, formationEventCandidates})
       .replace('<strong>時系列効果設定</strong>', '<strong>効果一覧</strong>');
     const formationOptions = { ...scheduleOptions, manualEvents: externalEvents };
     const formationStatusControls = renderDpsFormationStatusControls(formationEventCandidates, formationOptions);

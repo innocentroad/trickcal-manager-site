@@ -49,7 +49,12 @@
   function evaluate(snapshot = {}, options = {}) {
     const id = normalizeId(snapshot.targetId);
     const asideRank = Math.max(0, Math.floor(Number(snapshot.skillLevels?.asideRank) || 0));
-    const favoriteLevels = getFavoriteLevels(snapshot);
+                                                                             
+    const fixedTargetActors = ['speakimaid', 'rollett', 'yomi', 'sherum', 'renewa'];
+    const favoriteLevels = uniqueNumbers([
+      ...getFavoriteLevels(snapshot),
+      ...(fixedTargetActors.includes(id) ? snapshot.activeFavoriteLevels || [] : [])
+    ]);
     const requiredKeys = getRequiredComponentKeys(asideRank, favoriteLevels);
     const timingData = getTimingData();
     if (!timingData?.apostles || !timingData?.supportStatuses) {
@@ -58,7 +63,25 @@
     const statusRecord = timingData.supportStatuses[id];
     const timing = timingData.apostles[id];
     const label = timing?.name || statusRecord?.name || snapshot.targetName || id;
-    const statuses = normalizeStatuses(timing?.implementationStatuses || statusRecord?.statuses || {});
+    const declaredStatuses = timing?.implementationStatuses || statusRecord?.statuses || {};
+    const statusesForScenario = { ...declaredStatuses };
+    const conditions = snapshot.scenario?.battleConditions;
+    const singleEnemy = Number(conditions?.epicaA2EnemyCount ?? conditions?.enemyCount ?? 1) === 1;
+    if (singleEnemy && fixedTargetActors.includes(id) && IMPLEMENTED_STATUSES.includes(declaredStatuses.normal)) {
+      const ready = id === 'yomi' ? {
+        aside: asideRank < 2 || !!snapshot.runtimeEffects?.yomiAsideReservations,
+        favorite: !!snapshot.runtimeEffects?.yomiFavoriteMoonlight
+      } : id === 'renewa' ? {
+        aside: asideRank < 2 || (snapshot.runtimeEffects?.cooldownEffects || []).some(effect =>
+          effect.id === 'Renewa_aside_2_e05' && effect.mode === 'afterMissileDamage'),
+        favorite: (snapshot.runtimeEffects?.attackSpeedEffects || []).some(effect =>
+          effect.id === 'Renewa_favorite_1_e01' && effect.mode === 'periodicTimed')
+      } : { aside: true, favorite: true };
+      Object.entries(ready).forEach(([key, implemented]) => {
+        if (implemented && statusesForScenario[key] === '未') statusesForScenario[key] = '暫定';
+      });
+    }
+    const statuses = normalizeStatuses(statusesForScenario);
     const requiredComponents = requiredKeys.map(key => Object.freeze({
       key, label: COMPONENTS[key].label, status: statuses[key]
     }));
@@ -175,6 +198,22 @@
       ?? snapshot.scenario?.battleConditions?.enemySourceMode;
     if (id === 'speakimaid') {
       warnings.push('単体向けの暫定計算です。強化攻撃は総倍率を3等分し、攻撃間隔とかぼちゃ・高学年の命中時刻は暫定値を使います。');
+      if (asideRank >= 2 && options.highSkillMode !== 'disabled') {
+        warnings.push('A2の高学年ダメージ増加は反映します。高学年の命中ごとの端数処理は概算で、敵撃破によるクールタイム短縮は計算外です。');
+      }
+    }
+    if (id === 'rollett' && (asideRank >= 2 || favoriteLevels.length)) {
+      warnings.push('固定単体向けの暫定計算です。鳩の飛行時間や、状態効果による敵の行動変化は再現していません。');
+    }
+    if (id === 'sherum') {
+      warnings.push('固定単体向けの暫定計算です。敵が領域に留まる前提で、領域の発動・命中時刻を概算します。');
+    }
+    if (snapshot.runtimeEffects?.attackSpeedEffects?.some(effect =>
+      effect.id === 'Renewa_favorite_1_e01' && effect.recipientOptIn)) {
+      warnings.push('リニュア愛用Lv1をONにすると、計算対象が毎回攻撃速度増加を受け取る前提で計算します。');
+    }
+    if (id === 'renewa' && asideRank >= 2 && statuses.aside === '暫定') {
+      warnings.push('リニュアA2の本人CT短縮は、ミサイルのダメージ発生から1.5秒の待機が加速の影響を受ける前提で概算します。敵の高学年CT延長は計算外です。');
     }
     if (id === 'tig' && enemySourceMode === 'apostle') {
       provisionalComponents.push(Object.freeze({ key: 'heroHp', label: 'HP追加分未計上', status: '暫定' }));
@@ -221,6 +260,11 @@
     if (snapshot.seasonRuleWarnings?.length) {
       provisionalComponents.push(Object.freeze({ key: 'season', label: 'シーズンルール', status: '暫定' }));
       warnings.push(...snapshot.seasonRuleWarnings);
+    }
+    if (snapshot.runtimeEffects?.cooldownEffects?.some(effect =>
+      effect.id === 'Rollett_passive_e01:formation' && effect.recipientCount > 1
+      && effect.runtimeOverrideMode !== 'off')) {
+      warnings.push('ロレットのCT短縮が別の味方に当たった場合、その味方のスキルや支援効果の発動時刻は変化しないものとして計算します。');
     }
     const provisionalLabel = provisionalComponents.map(component => component.label).join('・');
     const statusLabel = requiredComponents.map(component => `${component.label}: ${component.status}`).join(' / ');

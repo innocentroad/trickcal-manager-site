@@ -1127,7 +1127,10 @@
     const effects = normalizeArray(skill?.effects);
     const skillLevel = getSkillLevel(skill, skillLevels);
     return effects.filter(effect => (
-      effect?.effectType === 'デバフ'
+      (effect?.effectType === 'デバフ' || (
+        effect?.effectType === '固有状態' && effect.reference === 'Lion_judgement'
+        && effect.effectTarget === '命中した敵'
+      ))
       && effect?.valueClass === '状態付与'
       && getStatusName(effect?.valueKind)
     )).map(application => {
@@ -1165,6 +1168,7 @@
         : 1;
       const explicitGroup = application.stackGroupId
         || durationEffect?.stackGroupId
+        || (application.effectType === '固有状態' ? application.reference : '')
         || '';
                                                                                
                                                                                 
@@ -1209,6 +1213,7 @@
         durationFrames: durationSeconds > 0 ? durationSeconds * DEFAULT_FRAMES_PER_SECOND : null,
         stackable,
         maxStacks,
+        refreshGroupDuration: application.reference === 'Lion_judgement',
         stackOverflowPolicy: mayoPoison || patulaPoison || dayaBleed || blanchetBleed || rollettBurn || ashurBurn || aliceBurn ? 'reject' : 'replaceOldest',
                                                      
                                           
@@ -2155,7 +2160,17 @@
         ? isDamageEffect(effect)
         : isDeclaredDamageKind(declared) || (!declared && damageEffects.length > 0);
       const damageEffect = damage ? (effect || resolveRowDamageEffect(skill, row, branch)) : null;
-      const statusApplication = statusDefinitions.find(item => item.applicationEffectId === row.effectId) || null;
+      const favoriteJudgement = /^Lion_favorite_1_e0[123]$/.test(damageEffect?.effectId || '')
+        ? statusDefinitions.find(item => item.applicationEffectId === 'Lion_favorite_1_e04')
+        : null;
+      const statusApplication = favoriteJudgement
+        || statusDefinitions.find(item => item.applicationEffectId === row.effectId) || null;
+      const lionStampDebuff = damageEffect?.effectId === 'Lion_favorite_1_e03' ? {
+        percent: resolveEffectValue(resolveApostleEffect(apostle, skill, 'Lion_favorite_1_e07'), skillLevel),
+        durationFrames: resolveEffectValue(
+          resolveApostleEffect(apostle, skill, 'Lion_favorite_1_e08'), skillLevel
+        ) * DEFAULT_FRAMES_PER_SECOND
+      } : null;
       const resourceChange = getResourceChange(effect, declared, branch, runtimeResources, skillLevel);
       const repeatDamageCount = 1;
       const eventHitCount = damage
@@ -2186,6 +2201,8 @@
         frame: toFiniteNumber(row.frame),
         eventOrder: row.order == null ? 1000 + rowIndex : Number(row.order),
         type: damage ? 'damage' : 'effect',
+        ...(damageEffect?.effectId === 'Lion_basic_e01' ? { onlySelectedDamageEffect: true } : {}),
+        ...(lionStampDebuff ? { lionStampDebuff } : {}),
         effectId: damageEffect?.effectId || row.effectId || effect?.effectId || (damage ? damageEffects[0]?.effectId : '') || '',
         effectType: effect?.effectType || (damage ? '攻撃' : ''),
         effectValueKind: effect?.valueKind || declared,
@@ -3611,10 +3628,14 @@
                                                                             
                                                                                 
     if (normalizeScenarioId(apostle?.id) === 'yomi'
+      && buildOptions.runtimeEffects?.yomiMoonlightRecoveryDisabled !== true
       && normalizeArray(actions.highSkill?.variants?.default).some(event => event.ownerArea)) {
       const high = normalizeArray(apostle.skills).find(skill => skill.skillId === 'Yomi_high');
       const recovery = resolveEffect(high,'Yomi_high_e01');
-      const fixed = resolveEffectValue(recovery,getSkillLevel(high,buildOptions.skillLevels));
+      const level = getSkillLevel(high, buildOptions.skillLevels);
+      const lastDefinedLevel = Math.max(0, ...Object.keys(recovery?.levels || {})
+        .map(Number).filter(key => key <= level && recovery.levels[key] !== ''));
+      const fixed = resolveEffectValue(recovery, lastDefinedLevel || level);
       if (recovery?.valueClass !== '固定値' || recovery.effectTarget !== '月光内の味方'
         || !Number.isFinite(fixed) || fixed < 0) throw new RangeError('ヨミの月光SP回復入力が不正です');
       const existing=spRecoveryEffects.filter(effect=>effect.effectId===recovery.effectId);
@@ -3875,6 +3896,10 @@
     const cooldownEffects = suppliedCooldownEffects.map((effect, index) => ({
       id: String(effect?.id || `cooldown:${index}`),
       sourceId: String(effect?.sourceId || ''),
+      externalTriggerType: String(effect?.externalTriggerType || ''),
+      externalSourceId: String(effect?.externalSourceId || ''),
+      externalBindingKey: String(effect?.externalBindingKey || ''),
+      recipientCount: Math.max(1, Math.floor(toFiniteNumber(effect?.recipientCount, 1))),
       label: String(effect?.label || effect?.id || 'クールタイム変更'),
       mode: resolveSourceEventMode(effect, 'sourceEvent', 'action'),
       triggerSourceId: String(effect?.triggerSourceId || ''),
@@ -3943,17 +3968,24 @@
       if (!(candyBonus > 0 && candyDuration > 0)) {
         throw new RangeError('キャンディの被ダメージ量増加に必要な値がありません');
       }
-      suppliedDamageBuffEffects = suppliedDamageBuffEffects.filter(effect => (
-        [id, candyId].every(sourceId => effect.runtimeBaseEffectId !== sourceId
-          && effect.id !== sourceId && !String(effect.id || '').startsWith(`${sourceId}:`))
-      ));
-      suppliedDamageBuffEffects.push({
+      const matchesSource = (effect, sourceId) => effect.runtimeBaseEffectId === sourceId
+        || effect.id === sourceId || String(effect.id || '').startsWith(`${sourceId}:`);
+      const passiveModes = suppliedDamageBuffEffects.filter(effect => matchesSource(effect, id));
+      const candyModes = suppliedDamageBuffEffects.filter(effect => matchesSource(effect, candyId));
+      suppliedDamageBuffEffects = suppliedDamageBuffEffects.filter(effect =>
+        !matchesSource(effect, id) && !matchesSource(effect, candyId));
+                                                                                 
+                                                                       
+      const triggerActionKeys = ['lowSkill', 'highSkill'].filter(action =>
+        !passiveModes.some(effect => effect.mode === 'off'
+          && (!String(effect.id).includes(':action:') || String(effect.id).endsWith(`:action:${action}`))));
+      if (triggerActionKeys.length) suppliedDamageBuffEffects.push({
         id, runtimeBaseEffectId: id, sourceId: apostle.id, label: '魔法攻撃力増加',
-        mode: 'actionHitTimed', triggerActionKeys: ['lowSkill', 'highSkill'],
+        mode: 'actionHitTimed', triggerActionKeys,
         durationFrames: duration * 60, stackable: true, maxStacks: Number(bonus.maxStack),
         modifiers: { magicAtkP: percent }
       });
-      suppliedDamageBuffEffects.push({
+      if (!candyModes.some(effect => effect.mode === 'off')) suppliedDamageBuffEffects.push({
         id: candyId, runtimeBaseEffectId: candyId, sourceId: apostle.id, label: '被ダメージ量増加',
         mode: 'sourceEventTimed', triggerSourceId: 'SpeakiMaid_low_e03', triggerActionKeys: ['lowSkill'],
         sourceEventFallbackMode: 'disabled', durationFrames: candyDuration * 60,
@@ -5339,6 +5371,7 @@
     );
     const initialActionDelayTicks = toTicks(initialActionDelayFrames, ticksPerFrame);
     const random = createSeededRandom(options.seed);
+    const cooldownRecipientRandom = createSeededRandom(deriveSupportSeed(options.seed, 'cooldown-recipient'));
                                                                                
                                                                              
                                                                               
@@ -5528,7 +5561,7 @@
       ownerAreas: [],
       ownerReserves: [],
       pendingUnitSpRecoveries: [],
-      pendingYomiAsideAttacks: [],
+      pendingUnitEffects: [],
       ownerAreaSerial: 0,
       pendingGeneratedEventQueue: [],
       generatedEventQueueSequence: 0,
@@ -7103,6 +7136,23 @@
             getRuntimeDamageBuffDelta(state, config)) : null;
       trackedStatuses.add(application.status);
       const groupStacks = state.statusStacks.filter(stack => stack.stackGroupId === application.stackGroupId);
+      if (application.refreshGroupDuration) {
+                                                                              
+        const expireTick = state.tick + toTicks(application.durationFrames, ticksPerFrame);
+        groupStacks.forEach(stack => {
+          stack.expireTick = expireTick;
+          scheduleRuntimeExpireTick(stack);
+        });
+        if (groupStacks.length >= application.maxStacks) {
+          if (!options.suppressLog) logEffectStateChange({
+            kind: 'debuff', effectId: application.applicationEffectId,
+            label: application.status, status: application.status, operation: 'update',
+            stackCount: groupStacks.length, maxStacks: application.maxStacks, expireTick,
+            sourceId: applicationSourceId, reason: '審判の共有期限を更新（暫定）'
+          });
+          return;
+        }
+      }
       const operation = !application.stackable && groupStacks.length ? 'update' : 'apply';
       if (!application.stackable) {
         state.statusStacks
@@ -7448,6 +7498,17 @@
               expectedDamage,
               damageEvaluation
             });
+            if (config.enemyCount === 1 && normalizeScenarioId(config.apostleId) === 'renewa'
+              && /^Renewa_aside_2_e0[1-3]$/.test(step.effectId)) {
+              const cooldown = state.runtimeCooldownEffects.find(effect =>
+                effect.id === 'Renewa_aside_2_e05' && effect.mode === 'afterMissileDamage');
+              if (cooldown) state.pendingUnitEffects.push({
+                                                                                
+                                                                          
+                delaySeconds: 1.5, cooldown, owner, elapsed: 0,
+                nextTick: state.tick + toTicks(framesPerSecond / 60, ticksPerFrame)
+              });
+            }
             return;
           }
           if (step.type === 'status') {
@@ -7909,6 +7970,13 @@
           if (effect.mode !== 'externalTimed' || !matchesExternalRuntimeEffect(effect)) return;
           applyAccelerationEffect(effect, `${triggerType} / ${event.reason || event.id}`);
         });
+        state.runtimeCooldownEffects.forEach(effect => {
+          if (effect.mode !== 'external' || effect.externalTriggerType !== triggerType
+            || !effect.externalBindingKey || effect.externalBindingKey !== event.bindingKey
+            || effect.externalSourceId !== event.sourceId || effect.triggerSourceId !== event.triggerSourceId) return;
+          if (effect.recipientCount > 1 && cooldownRecipientRandom() >= 1 / effect.recipientCount) return;
+          applyCooldownEffect(effect, event.reason || triggerType, owner);
+        });
         state.runtimeDamageBuffEffects.forEach(effect => {
           if (effect.mode !== 'externalTimed' || !matchesExternalRuntimeEffect(effect)) return;
           effect.triggerCount += 1;
@@ -8193,6 +8261,35 @@
       if (event.statusApplication && event.statusApplicationPhase !== 'beforeDamage') applyStatusApplication(owner, { ...event.statusApplication,
         timingQuality: event.statusApplication.timingQuality || event.timingQuality || '' });
       if (event.selfStateApplication) applySelfState(owner, event.selfStateApplication);
+      const lionStampEffectId = event.type === 'damage' && ({
+        Lion_basic_e01: 'Lion_basic_e02',
+        Lion_favorite_1_e03: 'Lion_favorite_1_e06'
+      })[event.effectId];
+      if (lionStampEffectId && state.statusStacks.filter(stack => (
+        stack.active && stack.stackGroupId === 'Lion_judgement' && state.tick < stack.expireTick
+      )).length >= 3) {
+        const stamp = {
+          type: 'damage',
+          effectId: lionStampEffectId,
+          hitCount: 1,
+          onlySelectedDamageEffect: true,
+          timingQuality: 'provisional',
+          note: '審判3スタック。追撃は同フレーム着弾として暫定計算'
+        };
+        if (!getEventRuntimeBase(owner, stamp, damageProfiles)) {
+          throw new RangeError('リオンのハンコ追撃のダメージ入力がありません');
+        }
+        emitEvent({ ...owner, events: [stamp] }, stamp);
+        if (event.lionStampDebuff?.durationFrames > 0 && event.lionStampDebuff.percent > 0) {
+          applyRuntimeDamageBuff({
+            id: 'Lion_favorite_1_e07',
+            sourceId: config.apostleId,
+            label: 'ミニハンコの被ダメージ量増加',
+            durationFrames: event.lionStampDebuff.durationFrames,
+            modifiers: { addP: event.lionStampDebuff.percent }
+          }, owner, 'ミニハンコ命中後');
+        }
+      }
                                                                              
                                                                                
                                                                              
@@ -8220,7 +8317,7 @@
           throw new RangeError('ヨミの追加攻撃の命中計算入力が不足しています');
         }
         reservation.delaySeconds.forEach((delaySeconds,index)=> {
-          state.pendingYomiAsideAttacks.push({delaySeconds,index,
+          state.pendingUnitEffects.push({delaySeconds,index,
             owner:{...owner,events:[extra]},event:{...extra},
             elapsed:Math.fround(Math.fround(1/60)*Math.fround(getOwnerAreaSpeed())),
             nextTick:state.tick+toTicks(framesPerSecond/60,ticksPerFrame)});
@@ -8435,14 +8532,15 @@
       Math.min(next, reserve.nextTick), Infinity);
     const getNextUnitSpRecoveryTick = () => state.pendingUnitSpRecoveries.reduce((next, pending) =>
       Math.min(next,pending.nextTick),Infinity);
-    const getNextYomiAsideAttackTick = () => state.pendingYomiAsideAttacks.reduce((next,pending)=>
+    const getNextUnitEffectTick = () => state.pendingUnitEffects.reduce((next,pending)=>
       Math.min(next,pending.nextTick),Infinity);
-    const processYomiAsideAttacks = () => {
-      state.pendingYomiAsideAttacks.forEach(pending=> {
+    const processPendingUnitEffects = () => {
+      state.pendingUnitEffects.forEach(pending=> {
         if (pending.nextTick > state.tick) return;
         if (pending.elapsed >= pending.delaySeconds) {
           pending.finished=true;
-          emitEvent(pending.owner,pending.event);
+          if (pending.cooldown) applyCooldownEffect(pending.cooldown, 'ミサイル爆発後', pending.owner);
+          else emitEvent(pending.owner,pending.event);
         } else {
           const speed=getOwnerAreaSpeed();
           if (!Number.isFinite(speed) || speed < 0 || !Number.isFinite(Math.fround(speed))) {
@@ -8452,7 +8550,7 @@
           pending.nextTick=state.tick+toTicks(framesPerSecond/60,ticksPerFrame);
         }
       });
-      state.pendingYomiAsideAttacks=state.pendingYomiAsideAttacks.filter(pending=>!pending.finished);
+    state.pendingUnitEffects=state.pendingUnitEffects.filter(pending=>!pending.finished);
     };
     const processUnitSpRecoveries = () => {
       state.pendingUnitSpRecoveries.forEach(pending => {
@@ -9376,7 +9474,7 @@
       add(getNextOwnerAreaTick());
       add(getNextOwnerReserveTick());
       add(getNextUnitSpRecoveryTick());
-      add(getNextYomiAsideAttackTick());
+      add(getNextUnitEffectTick());
       if (canActivateNonOccupyingHigh()) add(Math.max(state.cooldowns.highSkill.readyTick,
         state.nonOccupyingHighGlobalReadyTick));
                                           
@@ -9410,7 +9508,7 @@
         || state.selfStateStacks.some(stack => isDue(stack.expireTick))
         || isDue(getNextPendingGeneratedEventTick())
         || isDue(getNextOwnerAreaTick()) || isDue(getNextOwnerReserveTick())
-        || isDue(getNextUnitSpRecoveryTick()) || isDue(getNextYomiAsideAttackTick())) {
+        || isDue(getNextUnitSpRecoveryTick()) || isDue(getNextUnitEffectTick())) {
         return false;
       }
       const nextTick = getNextIdleEventTick();
@@ -9479,7 +9577,7 @@
       processOwnerAreas();
       processOwnerReserves();
       processUnitSpRecoveries();
-      processYomiAsideAttacks();
+      processPendingUnitEffects();
       emitDueActionEvents();
       emitDueGeneratedEvents();
       processSummonUnits();
@@ -10088,6 +10186,33 @@
 
   function isSupportClockBindingSupported(config, binding) {
     if (!binding.bindingKey) return false;
+    if (normalizeScenarioId(config.apostleId) === 'rollett' && config.enemyCount === 1
+      && binding.type === '低学年スキル効果発生時' && binding.triggerSourceId === 'Rollett_passive_e01') {
+      return Object.values(config.actions?.lowSkill?.variants || {}).some(events =>
+        normalizeArray(events).some(event => event.effectId === binding.triggerSourceId));
+    }
+    if (normalizeScenarioId(config.apostleId) === 'yomi' && config.enemyCount === 1
+      && binding.type === '低学年スキル効果発生時' && binding.triggerSourceId === 'Yomi_low_e06'
+      && binding.effectIds?.includes('Yomi_favorite_1_e02')) {
+      return Object.values(config.actions?.lowSkill?.variants || {}).some(events =>
+        normalizeArray(events).some(event => event.effectId === 'Yomi_low_e06'));
+    }
+    if (normalizeScenarioId(config.apostleId) === 'speakimaid' && config.enemyCount === 1) {
+      if (binding.type === 'スキル命中時'
+        && binding.effectIds?.includes('SpeakiMaid_favorite_1_ally_atk_e01')) {
+        return binding.triggerActionKeys?.includes('lowSkill') && binding.triggerActionKeys?.includes('highSkill');
+      }
+      if (binding.type === '低学年スキル効果発生時' && binding.triggerSourceId === 'SpeakiMaid_low_e03') {
+        return Object.values(config.actions?.lowSkill?.variants || {}).some(events =>
+          normalizeArray(events).some(event => event.effectId === 'SpeakiMaid_low_e03'));
+      }
+    }
+    if (normalizeScenarioId(config.apostleId) === 'lion'
+      && binding.type === '高学年スキル効果発生時' && binding.triggerSourceId === 'Lion_favorite_1_e06'
+      && !binding.conditionType && !binding.conditionValue) {
+      return config.enemyCount === 1 && Object.values(config.actions?.highSkill?.variants || {}).some(events =>
+        normalizeArray(events).some(event => event.effectId === 'Lion_favorite_1_e03' && event.lionStampDebuff));
+    }
     if (normalizeScenarioId(config.apostleId) === 'pira'
       && binding.effectIds?.includes('Pira_aside_2_e05')) {
       return binding.supportRecipientModel === 'selected-recipient-provisional'
@@ -10203,6 +10328,8 @@
   }
 
   function hasSimulationRandomness(config = {}) {
+    if (normalizeArray(config.runtimeEffects?.cooldownEffects)
+      .some(effect => effect.mode === 'external' && effect.recipientCount > 1)) return true;
     if (normalizeArray(config.supportClocks).some(clock => hasSimulationRandomness(clock.config))) return true;
     const actions = Object.values(config.actions || {});
     const probabilisticStatus = event => {
@@ -10235,7 +10362,7 @@
   }
 
   return Object.freeze({
-    version: 205,
+    version: 206,
     calculatePiraGiftDelayFrames,
     resolveNativeCoefficient,
     resolveImplicitTimedSpEffectId,

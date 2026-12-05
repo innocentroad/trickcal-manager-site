@@ -553,3 +553,16 @@ body.theme-dark .fdcp-dps-settings-panel .fdc-dps-runtime-policy.is-policy-reado
     right:4rem;
   }
 }
+.fdc-dps-runtime-sections { display:grid; gap:.5rem; }
+.fdc-dps-runtime-sections > section { min-width:0; }
+.fdc-dps-runtime-sections > section > strong { display:block; margin-bottom:.2rem; font-size:.69rem; }
+.fdc-dps-runtime-source-group + .fdc-dps-runtime-source-group { margin-top:.35rem; }
+.fdc-dps-runtime-source-group > small { display:block; margin-bottom:.16rem; color:var(--fdc-muted); font-size:.56rem; }
+.fdc-dps-runtime-power-settings { padding:.12rem .2rem; font:inherit; color:var(--fdc-text); background:transparent; border:0; text-decoration:underline; text-underline-offset:.12em; cursor:pointer; }
+.fdc-dps-runtime-setting small.fdc-dps-runtime-condition { white-space:normal; overflow-wrap:anywhere; }
+.fdc-dps-runtime-setting[data-skill-tone="low"] { --fdcp-skill-tone:#22c55e; }
+.fdc-dps-runtime-setting[data-skill-tone="high"] { --fdcp-skill-tone:#3b82f6; }
+.fdc-dps-runtime-setting[data-skill-tone="aside"] { --fdcp-skill-tone:#f59e0b; }
+:is(.fdcp-dps-settings-panel, .fdcp-dps-detail-panel) .fdc-dps-runtime-setting[data-skill-tone]:not(.is-fixed) {
+  border-color:color-mix(in srgb,var(--fdcp-skill-tone) 42%,var(--fdc-border));
+}

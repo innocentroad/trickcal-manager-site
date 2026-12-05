@@ -4014,6 +4014,14 @@
     }
     view.referenceOptions = { cards: loadOptions.cards, global: loadOptions.global, apostles: loadOptions.apostles };
     applyDamageSnapshotView(savedView, loadOptions);
+    if (loadOptions.apostles && view.referenceState?.apostles) {
+      const revision = Math.max(0, Number(loadStatState()?.syncRevision) || 0);
+                                                                             
+                                                                               
+      Object.entries(view.skillLevelOverrides).forEach(([id, override]) => {
+        if (view.referenceState.apostles[id]) override.managerSyncRevision = revision;
+      });
+    }
     view.pendingTempMemberId = '';
     closeTempArtifactPicker();
     closeFormationPicker();
@@ -7319,7 +7327,7 @@
           sourceLabel,
           sourceKey,
           category,
-          skillName: skill.skillName || skill.name || '',
+          ownerName: target.name,
           effectLabel: `${stat.statName || 'ステータス'}増加`
         });
         options.push({
@@ -7403,9 +7411,7 @@
           sourceLabel,
           sourceKey,
           category,
-          skillName: skill.skillName || skill.name || '',
-          targetSkill: effect.targetSkill || '',
-          targetSkillName: effect.targetSkillName || '',
+          ownerName: target.name,
           effectLabel: effect.effectId === 'Barie_low_e03'
             ? 'SP回復・シールドの受取対象'
             : (effect.valueKind || effect.effectType || '効果')
@@ -7678,9 +7684,61 @@
   }
 
   function createFormationSkillEffectOption({ effect, effectText = '', effectIndex, sourceKey, sourceLabel, category, skill, skillLevel, member, memberName, target, actionCategory = '', context = null }) {
+    if (context?.excludeNormalCalculationOnlyEffects
+      && ['KommySwim_low_e03', 'KommySwim_aside_2_e02'].includes(effect.effectId)) {
+      const levels = getFdcEffectiveSkillLevels(member);
+      const asideEffect = effect.effectId === 'KommySwim_aside_2_e02';
+      if (asideEffect !== (levels.asideRank >= 2)) return null;
+      const durationId = asideEffect ? 'KommySwim_aside_2_e03' : 'KommySwim_low_e04';
+      const duration = Number(normalizeFdcArray(skill.effects).find(row => row.effectId === durationId)?.fixedValue);
+      if (!(duration > 0)) return null;
+      skillLevel = levels.low;
+      effect = { ...effect, duration, targetSkill: '', targetSkillName: '',
+        triggerType: '低学年スキル効果発生時', triggerSourceId: effect.effectId };
+    }
+    if (/^SpeakiMaid_favorite_1_ally_atk_e0[12]$/.test(effect.effectId || '')) {
+      effect = { ...effect, triggerType: 'スキル命中時', targetSkill: '', effectStack: true, maxStack: 5 };
+    }
+    if (/^SpeakiMaid_low_e0[45]$/.test(effect.effectId || '')) {
+      effect = { ...effect, triggerType: '低学年スキル効果発生時', triggerSourceId: 'SpeakiMaid_low_e03' };
+    }
+    const yomiMoonlight = effect.effectId === 'Yomi_favorite_1_e02';
+    if (yomiMoonlight && context?.excludeNormalCalculationOnlyEffects) {
+      const moon = normalizeFdcArray(skill?.effects).find(row => row.effectId === 'Yomi_favorite_1_e06');
+      if (!(Number(moon?.fixedValue) > 0)) return null;
+      effect = { ...effect, triggerType: '低学年スキル効果発生時', triggerSourceId: 'Yomi_low_e06',
+        duration: moon.fixedValue, targetSkill: '', targetSkillName: '',
+        conditionType: '', conditionValue: '', condition: '' };
+    }
+    if (context?.excludeNormalCalculationOnlyEffects
+      && /^Lion_favorite_1_e0[78]$/.test(effect.effectId || '')) {
+                                                                          
+      effect = { ...effect, triggerType: '高学年スキル効果発生時',
+        triggerSourceId: 'Lion_favorite_1_e06', targetSkill: '', targetSkillName: '',
+        conditionType: '', conditionValue: '', condition: '' };
+    }
     effect = resolveFdcSherumAreaBuff(member, effect);
     effect = resolveFdcRollettAsideSkillScope(member, effect);
     effect = resolveFdcKyarotImpactBuff(member, effect);
+    const kyarotSupportSp = context?.excludeNormalCalculationOnlyEffects
+      && ['Kyarot_enhanced_e01', 'Kyarot_passive_e01'].includes(effect.effectId);
+    const additionalSupportSp = context?.excludeNormalCalculationOnlyEffects
+      && ['Yomi_high_e01', 'Ner_passive_e01', 'Ui_enhanced_e02', 'ED_favorite_1_e03'].includes(effect.effectId);
+    if (additionalSupportSp) {
+      const effectId = effect.effectId;
+      if (effectId === 'Yomi_high_e01' || effectId === 'Ui_enhanced_e02') {
+        effect = { ...effect, triggerType: effectId === 'Yomi_high_e01'
+          ? '高学年スキル効果発生時' : '強化攻撃効果発生時', triggerSourceId: effectId };
+      } else {
+        const periodId = effectId === 'Ner_passive_e01' ? 'Ner_passive_e02' : 'ED_favorite_1_e02';
+        const period = Number(normalizeFdcArray(skill?.effects).find(row => row.effectId === periodId)?.fixedValue);
+        if (!(period > 0)) return null;
+        effect = { ...effect, triggerType: 'n秒ごと', triggerValue: period };
+      }
+    }
+    if (kyarotSupportSp && effect.effectId === 'Kyarot_enhanced_e01') {
+      effect = { ...effect, triggerType: '強化攻撃効果発生時', triggerSourceId: effect.effectId };
+    }
     effect = resolveFdcPolanTiming(member, effect);
     effect = resolveFdcHildeRecoveryBuff(member, effect);
     effect = resolveFdcHaleyAsideAttackBuff(member, effect);
@@ -7729,7 +7787,8 @@
       && effect.triggerType === '低学年スキル終了時' && normalizedBonuses.spRecovery === 35;
     const bonuses = edProtectionRecovery
       ? {spRecoveryP: normalizedBonuses.spRecoveryP}
-      : posherAsideRecovery ? {spRecovery:normalizedBonuses.spRecovery}
+      : posherAsideRecovery || kyarotSupportSp || additionalSupportSp || (context?.excludeNormalCalculationOnlyEffects && effect.effectId === 'Barie_low_e03')
+        ? {spRecovery:normalizedBonuses.spRecovery}
         : pickDamageRelevantBonusMap(normalizedBonuses);
     if (!bonuses || !Object.keys(bonuses).length) return null;
     const enemyPersonalityState = getEnemyPersonalityConditionState(effectText);
@@ -7758,13 +7817,10 @@
       perspective: getFdcEffectPerspective(effect, bonuses),
       damageModifierCategory: normalizeFdcDamageModifierCategory(effect.damageModifierCategory),
       ownerName: memberName,
-      label: createFdcSkillEffectLabel({
+      label: yomiMoonlight ? 'ヨミ / 満月の範囲内（与ダメージ増加）' : createFdcSkillEffectLabel({
         sourceLabel,
         sourceKey,
         category,
-        skillName: skill?.skillName || skill?.name || '',
-        targetSkill: effect.targetSkill || '',
-        targetSkillName: effect.targetSkillName || '',
         effectLabel: effect.valueKind || effect.effectType || '効果',
         ownerName: memberName
       }),
@@ -7841,8 +7897,6 @@
             sourceLabel: 'A3',
             sourceKey: 'aside:3',
             category: 'A3',
-            targetSkill: effect.targetSkill || '',
-            targetSkillName: effect.targetSkillName || '',
             effectLabel: effect.valueKind || effect.effectType || '効果',
             ownerName: memberName
           }),
@@ -7965,61 +8019,17 @@
     });
     return inherited;
   }
-  function createFdcSkillEffectLabel({
-    sourceLabel = '',
-    sourceKey = '',
-    category = '',
-    skillName = '',
-    targetSkill = '',
-    targetSkillName = '',
-    effectLabel = '',
-    ownerName = ''
-  } = {}) {
-    const owner = String(ownerName || '').trim();
-    const action = getFdcApostleSkillActionLabel(category);
-    const source = String(sourceLabel || '').trim();
-    const displaySkillName = String(targetSkillName || '').trim() || skillName;
-    const candidates = [displaySkillName, effectLabel]
-      .map(part => compactFdcSkillLabelPart(part, { source, category, action }))
-      .filter(Boolean);
-    const uniqueParts = unique(candidates);
-    const fallback = compactFdcSkillLabelPart(effectLabel || displaySkillName || action || source || '効果', { source, category, action }) || '効果';
-    const bodyParts = uniqueParts.length ? uniqueParts : [fallback];
-    const actionKeys = getDpsTargetActionKeys([targetSkill, targetSkillName].filter(Boolean).join(' '));
-    const actionTag = actionKeys.length
-      ? ({ basicAttack: '基', enhancedAttack: '強', lowSkill: '低', highSkill: '高' }[actionKeys[0]] || '')
-      : '';
-    const sourceTag = String(sourceKey || '').match(/^favorite:\d+/)
-      ? '愛'
-      : String(sourceKey || '').match(/^aside:(\d+)/)?.[1]
-        ? `A${String(sourceKey).match(/^aside:(\d+)/)[1]}`
-        : '';
-    const lineageTag = [actionTag, sourceTag].filter(Boolean).map(tag => `[${tag}]`).join('');
-    if (lineageTag && bodyParts.length) bodyParts[0] = `${bodyParts[0]} ${lineageTag}`;
-    const body = bodyParts.join(' / ');
-    return owner ? `${owner} / ${body}` : body;
+  function createFdcSkillEffectLabel({ sourceLabel = '', sourceKey = '', category = '', effectLabel = '', ownerName = '' } = {}) {
+    const asideRank = sourceKey.match(/^aside:(\d+)$/)?.[1];
+    const favoriteLevel = sourceKey.match(/^favorite:(\d+)/)?.[1];
+    const source = asideRank ? `A${asideRank}` : favoriteLevel ? `愛用Lv${favoriteLevel}`
+      : getFdcApostleSkillActionLabel(category || sourceLabel);
+    return unique([ownerName, source, effectLabel || '効果'].map(value => String(value || '').trim()).filter(Boolean)).join(' / ');
   }
 
   function createFdcSpSourceLabel(ownerName = '', sourceLabel = '', category = '') {
     const source = sourceLabel && sourceLabel !== '通常' ? sourceLabel : category;
     return [ownerName, source].filter(Boolean).join(' ');
-  }
-
-  function compactFdcSkillLabelPart(value, { source = '', category = '', action = '' } = {}) {
-    const text = String(value || '').trim();
-    if (!text) return '';
-    const normalized = text.replace(/[\s　]+/g, '');
-    const sourceNorm = String(source || '').replace(/[\s　]+/g, '');
-    const categoryNorm = String(category || '').replace(/[\s　]+/g, '');
-    const actionNorm = String(action || '').replace(/[\s　]+/g, '');
-    const asideNumber = (sourceNorm.match(/^A([1-3])$/) || categoryNorm.match(/^A([1-3])$/) || categoryNorm.match(/^アサイド([1-3])$/))?.[1] || '';
-    if ([sourceNorm, categoryNorm, actionNorm].includes(normalized)) return '';
-    if (/^パッシブスキル$/.test(normalized) && /パッシブ/.test(`${sourceNorm}${categoryNorm}${actionNorm}`)) return '';
-    if (/^パッシブ$/.test(normalized) && /パッシブ/.test(`${sourceNorm}${categoryNorm}${actionNorm}`)) return '';
-    if (asideNumber && normalized === `アサイド${asideNumber}`) return '';
-    if (asideNumber && normalized === `アサイドLv${asideNumber}`) return '';
-    if (/^アサイド[1-3]$/.test(normalized) && /^A[1-3]$/.test(sourceNorm)) return '';
-    return text;
   }
 
   function pickDamageRelevantBonusMap(bonuses) {
@@ -8267,6 +8277,17 @@
     const body = [text, conditionText].filter(Boolean).join(' ');
     const result = (applies, defaultEnabled, reason = '') => ({ applies, defaultEnabled, reason });
     if (!text) return result(false, false);
+    if (effect?.effectId === 'Yomi_high_e01' && context?.excludeNormalCalculationOnlyEffects) {
+      return result(true, false, '対象の味方が月光の範囲内にいる');
+    }
+    if (effect?.effectId === 'Yomi_favorite_1_e02' && text === '月光内の味方') {
+      return result(true, true, '計算対象が満月の範囲内にいる前提');
+    }
+    if (effect?.effectId === 'SpeakiMaid_favorite_1_ally_atk_e01'
+      && text === '自身以外の味方使徒全員') {
+      const otherAlly = String(sourceMember?.id || '').toLowerCase() !== String(target?.id || '').toLowerCase();
+      return result(otherAlly, otherAlly, '自身以外の味方使徒全員');
+    }
     if (effect?.effectId === 'Polan_aside_2_e05' && text === '砲撃が命中した味方') {
       return result(true, false, '砲撃が命中した味方 / 対象候補のため手動ON');
     }
@@ -8289,6 +8310,12 @@
       return result(false, false, '本人は対象外');
     }
     if (/敵/.test(text)) {
+      if (effect?.effectId === 'SpeakiMaid_low_e04') {
+        return result(true, Boolean(context?.excludeNormalCalculationOnlyEffects), 'キャンディが命中した敵（単体・暫定）');
+      }
+      if (effect?.effectId === 'Lion_favorite_1_e07' && text === '命中した敵') {
+        return result(true, Boolean(context?.excludeNormalCalculationOnlyEffects), 'ミニハンコが命中した敵（単体・暫定）');
+      }
       if (effect?.effectId === 'Polan_aside_2_e01' && text === '命中した敵') {
         return result(true, true, 'ポランの強化攻撃が命中した敵（固定単体の比較）');
       }
@@ -9099,10 +9126,22 @@
     });
     const nameSort = (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ja');
     const sortKey = view.pickerSort || 'name';
+    const savedCombatPower = new Map();
+    if (sortKey === 'combatPower') {
+      for (const member of members) {
+        const state = context.state?.apostles?.[member.id];
+        const snapshots = state?.statSnapshots;
+        const snapshot = member.statMode === 'planned'
+          ? snapshots?.planned || snapshots?.current
+          : snapshots?.current;
+        savedCombatPower.set(member.id, Number(snapshot?.stats?.combatPower
+          ?? (!snapshot ? state?.finalStats?.combatPower : null)) || 0);
+      }
+    }
     return members.sort((a, b) => {
       if (sortKey === 'level') return (Number(b.level) || 0) - (Number(a.level) || 0) || nameSort(a, b);
       if (sortKey === 'rank') return (Number(b.rank) || 0) - (Number(a.rank) || 0) || nameSort(a, b);
-      if (sortKey === 'combatPower') return (Number(b.stats?.combatPower) || 0) - (Number(a.stats?.combatPower) || 0) || nameSort(a, b);
+      if (sortKey === 'combatPower') return savedCombatPower.get(b.id) - savedCombatPower.get(a.id) || nameSort(a, b);
       if (sortKey === 'position') return (POSITIONS.indexOf(a.position) < 0 ? 3 : POSITIONS.indexOf(a.position)) - (POSITIONS.indexOf(b.position) < 0 ? 3 : POSITIONS.indexOf(b.position)) || nameSort(a, b);
       if (sortKey === 'star') return (Number(b.star) || 0) - (Number(a.star) || 0) || nameSort(a, b);
       return nameSort(a, b);
@@ -15800,7 +15839,7 @@
                                                                           
                                                                           
     const confirmed = new Set(['Shoupan_favorite_3_e01', 'Selene_favorite_3_e01',
-      'Butter_favorite_3_e01', 'Pira_favorite_3_e01']);
+      'Butter_favorite_3_e01', 'Pira_favorite_3_e01', 'Renewa_favorite_3_e01']);
     const seen = new Set();
     let fixedSeconds = 0;
     let initialExcludedFixedSeconds = 0;
@@ -16746,6 +16785,31 @@
     runtimeEffects.damageBuffEffects.push(...masterPowerSupport.damageBuffEffects);
     runtimeEffects.spRegenEffects.push(...masterPowerSupport.spRegenEffects);
     runtimeEffects.cooldownSettingEffects = masterPowerSupport.cooldownSettingEffects;
+    const renewa = target?.id === 'Renewa' ? target : normalizeFdcArray(context.members).find(member => member?.id === 'Renewa');
+    const renewaData = renewa && getApostleSkillData(renewa);
+    if (renewaData && (renewa.id === target?.id || isEffectSourceActive('formationSkill'))
+      && getActiveFdcFavoriteLevels(renewaData, renewa, context).includes(1)) {
+      const effects = normalizeFdcArray(renewaData.favoriteCard.levels[1]).flatMap(skill => normalizeFdcArray(skill.effects));
+      const attackSpeed = effects.find(effect => effect.effectId === 'Renewa_favorite_1_e01');
+      const duration = effects.find(effect => effect.effectId === 'Renewa_favorite_1_e02');
+      const recipientUnconfirmed = normalizeFdcArray(context.members).some(member => member?.id && member.id !== target?.id);
+      if (attackSpeed?.triggerType === 'n秒ごと'
+        && attackSpeed.triggerValue === duration?.triggerValue
+        && attackSpeed.triggerValue > 0 && attackSpeed.fixedValue > 0 && duration?.fixedValue > 0) {
+        const id = attackSpeed.effectId;
+        runtimeEffects.attackSpeedEffects = runtimeEffects.attackSpeedEffects.filter(effect =>
+          effect.id !== id && effect.runtimeBaseEffectId !== id && !effect.id?.startsWith(`${id}:`));
+        runtimeEffects.attackSpeedEffects.push({
+          id, runtimeBaseEffectId: id, sourceId: renewa.id,
+          label: recipientUnconfirmed ? 'リニュア愛用Lv1 / 計算対象が受け取る（攻撃速度増加）'
+            : 'リニュア愛用Lv1 / 攻撃速度増加',
+          mode: 'periodicTimed', intervalFrames: attackSpeed.triggerValue * 60,
+          durationFrames: duration.fixedValue * 60, hasteP: attackSpeed.fixedValue, maxStacks: 1,
+          fixedModeAllowed: false, recipientOptIn: recipientUnconfirmed,
+          scenarioConditionText: recipientUnconfirmed ? '計算対象が攻撃速度バフを受け取る' : ''
+        });
+      }
+    }
     const seasonal = getSeasonRuleModifiers(context);
     if (seasonal.hasteP) runtimeEffects.attackSpeedEffects.push({
       id: 'season:haste', label: SEASON_RULE_LABELS.haste, mode: 'constant', hasteP: seasonal.hasteP
@@ -16758,6 +16822,39 @@
       ...createDpsFormationEventCandidates(actionDamageData.audit, context),
       ...createDpsFormationStatusCandidates(target, context, scenario)
     ];
+    const placed = normalizeFdcArray(context.members).filter(member => member?.id);
+    const rollett = placed.find(member => member.id === 'Rollett');
+    if (rollett && target?.id !== rollett.id && placed.some(member => member.id === target?.id)
+      && isEffectSourceActive('formationSkill') && options.includeFormationClocks !== false) {
+      const passive = normalizeFdcArray(getApostleSkillData(rollett)?.skills)
+        .find(skill => skill.skillId === 'Rollett_passive');
+      const effect = normalizeFdcArray(passive?.effects).find(row => row.effectId === 'Rollett_passive_e01');
+      const level = getFdcEffectiveSkillLevels(rollett).passive;
+      const seconds = Number(getFdcEffectLevelInfo(effect, level)?.value);
+      if (seconds > 0) {
+        const id = 'Rollett_passive_e01:formation';
+        const label = 'ロレット / 味方の高学年CT短縮';
+        const triggerType = '低学年スキル効果発生時';
+        const triggerSourceId = effect.effectId;
+        const recipientCount = new Set(placed.map(member => member.id)).size - 1;
+        formationEventCandidates.push({
+          id, bindingKey: id, ownerId: rollett.id, ownerName: 'ロレット', sourceId: rollett.id,
+          type: triggerType, label, effectIds: [effect.effectId], effectLabels: [label],
+          timingMode: 'event', eventClass: 'skill-effect', eventLabel: '鳩の復活マジック',
+          triggerSourceId, triggerActionKeys: ['lowSkill'], repeatability: 'repeatable'
+        });
+        runtimeEffects.cooldownEffects.push({
+          id, label, sourceId: rollett.id, ownerId: rollett.id, mode: 'external',
+          triggerType, triggerSourceId, triggerActionKeys: ['lowSkill'], externalActionRequired: true,
+          externalTriggerType: triggerType, externalSourceId: rollett.id, externalBindingKey: id,
+          bindingKey: id, operation: 'subtract', targetActionKey: 'highSkill',
+          amountFrames: seconds * 60, recipientCount
+        });
+        if (recipientCount > 1) {
+          runtimeEffects.warnings.push('ロレットの鳩の復活マジックでは、本人以外の編成使徒から毎回等確率で1人を選ぶ前提です。');
+        }
+      }
+    }
     return {
       scenario,
       targetId: target?.id || '',
@@ -16771,6 +16868,7 @@
       dpsTimingBranches,
       damageType: context.damageType,
       highSkillCooldownSettings: createDpsFavoriteCooldownSettings(apostle, target, context),
+      activeFavoriteLevels: getActiveFdcFavoriteLevels(apostle, target, context),
       actionCategory: context.actionCategory,
       selectedSkillOptionKey: view.selectedSkillOptionKey,
       boardState: scenario.characterState?.boardState || createBoardComparisonSnapshot(context),
@@ -16810,13 +16908,27 @@
         && candidate.triggerSourceId === 'Daya_aside_2_e04')
       || (candidate.ownerId === 'Rollett' && candidate.type === '状態付与時'
         && ['Rollett_aside_2_e03','Rollett_aside_2_e05','Rollett_aside_2_e07'].includes(candidate.triggerSourceId))
+      || (candidate.ownerId === 'Rollett' && candidate.triggerSourceId === 'Rollett_passive_e01')
       || (candidate.ownerId === 'Sherum' && candidate.type === '低学年スキル効果発生時'
         && ['Sherum_low_e04','Sherum_favorite_1_e02'].includes(candidate.triggerSourceId))
       || (candidate.ownerId === 'Sherum' && candidate.type === '高学年スキル効果発生時'
         && candidate.triggerSourceId === 'Sherum_aside_2_e03')
+      || (String(candidate.ownerId).toLowerCase() === 'lion' && candidate.type === '高学年スキル効果発生時'
+        && candidate.triggerSourceId === 'Lion_favorite_1_e06')
+      || (String(candidate.ownerId).toLowerCase() === 'speakimaid'
+        && (candidate.effectIds?.includes('SpeakiMaid_favorite_1_ally_atk_e01')
+          || candidate.triggerSourceId === 'SpeakiMaid_low_e03'))
+      || (candidate.ownerId === 'Yomi' && candidate.triggerSourceId === 'Yomi_low_e06'
+        && candidate.effectIds?.includes('Yomi_favorite_1_e02'))
       || (candidate.ownerId === 'Kyarot' && candidate.type === '低学年スキル効果発生時'
         && ['Kyarot_low_e01','Kyarot_low_e03','Kyarot_favorite_1_e02',
           'Kyarot_favorite_1_e04','Kyarot_favorite_1_e06'].includes(candidate.triggerSourceId))
+      || (candidate.ownerId === 'Kyarot' && candidate.type === '強化攻撃効果発生時'
+        && candidate.triggerSourceId === 'Kyarot_enhanced_e01')
+      || (candidate.ownerId === 'Ui' && candidate.triggerSourceId === 'Ui_enhanced_e02')
+      || (candidate.ownerId === 'Yomi' && candidate.triggerSourceId === 'Yomi_high_e01')
+      || (candidate.ownerId === 'KommySwim'
+        && ['KommySwim_low_e03', 'KommySwim_aside_2_e02'].includes(candidate.triggerSourceId))
       || (String(candidate.ownerId).toLowerCase() === 'polan' && POSITIONS.includes(context.target?.position)
         && candidate.type === '低学年スキル効果発生時' && candidate.triggerSourceId === 'Polan_low_e02')
       || (String(candidate.ownerId).toLowerCase() === 'polan' && candidate.type === '強化攻撃効果発生時'
@@ -16834,12 +16946,18 @@
         && candidate.effectIds?.some(id => ['Sist_aside_2_e02','Sist_aside_2_e04'].includes(id)))
       || (candidate.ownerId === 'Pira' && candidate.effectIds?.some(id =>
         ['Pira_high_e03', 'Pira_high_e06', 'Pira_passive_e01', 'Pira_aside_2_e05'].includes(id)));
+    function isDpsSupportClockDamageOnlyEffect(row) {
+      const keys = Object.keys(row.runtimeBonuses || row.bonuses || {});
+      return keys.length > 0 && keys.every(key => isAttackBonusKey(key)
+        && !/^(?:haste|acceleration|sp|initialSp)/.test(key));
+    }
     const owners = unique(candidates.filter(eligible)
       .map(candidate => candidate.ownerId));
     owners.forEach(ownerId => {
       const bindings = candidates.filter(candidate => candidate.ownerId === ownerId && eligible(candidate));
       let input;
       let reason = '';
+      let independentClock = false;
       let knownBindings = [];
       try {
         const actorContext = buildContext({targetId: ownerId, sourceContext: context, isolatedActor: true, detached: true,
@@ -16848,19 +16966,25 @@
           includeFormationClocks: false,
           polanLowRecipientPosition: context.target?.position
         });
+                                            
+                                     
+        const unassignedSpeedIds = new Set(normalizeFdcArray(input.runtimeEffects?.attackSpeedEffects)
+          .filter(effect => effect.recipientOptIn === true).map(effect => effect.runtimeBaseEffectId || effect.id));
+        if (unassignedSpeedIds.size) {
+          input.runtimeEffects.attackSpeedEffects = input.runtimeEffects.attackSpeedEffects
+            .filter(effect => effect.recipientOptIn !== true);
+        }
         const timing = typeof DPS_TIMING_DATA === 'undefined' ? null
           : DPS_TIMING_DATA.apostles?.[String(ownerId).toLowerCase()];
         if (!input.apostle || !input.target?.stats || !timing?.actions
           || input.statRecalculationRequired || input.placementRequired || input.resonanceSelectionRequired) {
           reason = '支援使徒の計算入力を確認できないため、発動時刻を指定してください';
         }
-                                                                           
-                                                                          
-        if (Object.values(input.actionEffectAudit || {}).some(audit => normalizeFdcArray(audit.rows)
+                                                                                               
+        independentClock = Object.values(input.actionEffectAudit || {}).some(audit => normalizeFdcArray(audit.rows)
           .some(row => row.externalActionRequired && row.ownerId && row.ownerId !== ownerId
-            && !row.sourceDisabled))) {
-          reason = '他の味方の行動効果を含むため、支援の発動時刻を指定してください';
-        }
+            && !row.sourceDisabled && !unassignedSpeedIds.has(row.effectId)
+            && !isDpsSupportClockDamageOnlyEffect(row)));
         if (window.TRICKCAL_DPS_SUPPORT_REGISTRY?.evaluate
           && !window.TRICKCAL_DPS_SUPPORT_REGISTRY.evaluate(input).supported) {
           reason = '支援使徒の対応状況を確認できないため、発動時刻を指定してください';
@@ -16887,6 +17011,9 @@
         binding.supportClockAvailable = !reason && !bindingReason;
         binding.supportClockReason = reason || bindingReason;
         binding.basis = binding.supportClockReason || '支援使徒の行動順・命中時刻を使って計算';
+        if (binding.supportClockAvailable && independentClock) {
+          binding.supportClockIgnoresAllyTiming = true;
+        }
         if (binding.supportClockAvailable && binding.supportRecipientModel === 'selected-recipient-provisional') {
           binding.basis = '選択した味方への付与を暫定的に計算。時刻指定は付与済みの時刻として使用';
         }
@@ -17432,7 +17559,9 @@
           && ['Pira_high_e03', 'Pira_high_e06', 'Pira_passive_e01', 'Pira_aside_2_e05'].includes(row.effectId);
         const eventActionLabel = classification ? getDpsFormationEventActionLabel(row) : '';
         const periodicActionLabel = getDpsFormationEventPeriodicActionLabel(row, rawTriggerType || triggerType);
-        const isPeriodicCandidate = !piraOccurrence && !!periodicActionLabel;
+        const kommySwimOccurrence = ownerId === 'KommySwim'
+          && ['KommySwim_low_e03', 'KommySwim_aside_2_e02'].includes(row.effectId);
+        const isPeriodicCandidate = !piraOccurrence && !kommySwimOccurrence && !!periodicActionLabel;
         const triggerActionKeys = getDpsStructuredTriggerActionKeys(row);
         const bindingKey = getDpsRuntimeEffectBindingKey({
           ...row,
@@ -17911,6 +18040,7 @@
   }
 
   function isDpsRuntimeManagedSkillEffect(option = {}) {
+    if (option.effectId === 'Yomi_favorite_1_e02') return true;
     if (['Jade_aside_2_e02','Jade_aside_2_e03'].includes(option.effectId) && option.sourceId === 'aside:2'
       && option.conditionType === '状態スタック' && option.conditionValue === '翡翠玉') return true;
     const text = [option.valueKind, option.condition, option.effectTarget, option.label, option.targetSkill, option.targetSkillName]
@@ -18572,6 +18702,7 @@
   }
 
   function getDpsStructuredTriggerActionKeys(effect = {}, fallbackText = '') {
+    if (effect.effectId === 'SpeakiMaid_favorite_1_ally_atk_e01') return ['lowSkill', 'highSkill'];
     const policy = window.TRICKCAL_DPS_TRIGGER_POLICY;
     if (typeof policy?.getStructuredTriggerActionKeys === 'function') {
       const structured = policy.getStructuredTriggerActionKeys(effect);
@@ -18605,7 +18736,8 @@
   function splitDpsRuntimeEffectByActionBinding(effect = {}) {
                                            
                                      
-    if (effect.stopAtMaxStacks) return [effect];
+    if (effect.stopAtMaxStacks
+      || String(effect.id || '').startsWith('SpeakiMaid_favorite_1_ally_atk_e01:')) return [effect];
     const grade = getDpsStructuredTriggerGrade(effect);
     if (grade !== 'mixed') return [effect];
     const baseBindingKey = String(effect.bindingKey || getDpsRuntimeEffectBindingKey(effect)).trim();
@@ -18879,6 +19011,8 @@
         const category = getFdcApostleSkillCategory(skill, sourceLabel);
         if (isDpsBaseSkillSourceSuperseded(sourceKey, category, options.dpsSkillOverrides)) return;
         normalizeFdcArray(skill.effects).forEach(effect => {
+                                                                                     
+          if (/^Lion_(?:enhanced_e0[23]|favorite_1_e0[4578])$/.test(effect.effectId || '')) return;
           const selectedOption = selectedByEffectId.get(effect.effectId);
           if (selectedOption && isFdcSkillRewriteOption(selectedOption)) return;
           const explicitTriggerType = String(effect.triggerType || '');
@@ -19340,11 +19474,23 @@
     const effectiveAsideRank = Number(options.skillLevels?.asideRank ?? options.target?.asideRank ?? 0);
                                       
                                    
-                                       
+                                     
+    const kyarotRecipient = row => row.sourceGroup === 'formation' && row.targetSelectionRequired
+      && ['Kyarot_low_e01', 'Kyarot_favorite_1_e02', 'Kyarot_passive_e01', 'Kyarot_enhanced_e01'].includes(row.effectId);
+    const sherumAreaRecipient = row => row.sourceGroup === 'formation' && row.targetSelectionRequired
+      && ['Sherum_low_e04', 'Sherum_favorite_1_e02'].includes(row.effectId);
+    const kommySwimRecipient = row => row.sourceGroup === 'formation'
+      && ['KommySwim_low_e03', 'KommySwim_aside_2_e02'].includes(row.effectId);
+    const highestAttackRecipient = row => row.sourceGroup === 'formation'
+      && ['Barie_low_e03', 'Barie_high_e01', 'Barie_high_e03', 'Rohne_low_e01', 'Speaki_high_e03'].includes(row.effectId);
+    const unconfirmedRecipient = row => !row.targetSelectionConfirmed
+      && (kyarotRecipient(row) || sherumAreaRecipient(row) || highestAttackRecipient(row) || kommySwimRecipient(row)
+        || (row.sourceGroup === 'formation' && ['Yomi_high_e01', 'Ner_passive_e01',
+          'Ui_enhanced_e02', 'ED_favorite_1_e03'].includes(row.effectId)));
     const actionEntries = Object.entries(audit || {}).map(([actionKey, actionAudit]) => [
       actionKey,
       { ...actionAudit, rows: normalizeArray(actionAudit?.rows).filter(row => (
-        !row.targetSelectionRequired || row.targetSelectionConfirmed
+        !row.targetSelectionRequired || row.targetSelectionConfirmed || unconfirmedRecipient(row)
       )).map(row => {
         if (row.effectId === 'Pira_aside_2_e01'
           && String(row.ownerId || options.apostle?.id || '').toLowerCase() === 'pira') {
@@ -19436,6 +19582,10 @@
           ownerId,
           ownerName: row.ownerName || ownerId,
           label: row.label || (accelerationP ? '全行動速度効果' : '攻撃速度効果'),
+          ...(unconfirmedRecipient(row) ? { recipientOptIn: true, fixedModeAllowed: false } : {}),
+          scenarioCondition: !!row.rangeAssumption || row.targetSelectionRequired === true || highestAttackRecipient(row),
+          scenarioConditionText: highestAttackRecipient(row) ? '計算対象が最も攻撃力の高い味方である'
+            : row.rangeAssumption?.label || row.condition || '',
           hasteP,
           accelerationP,
           condition: row.condition || '',
@@ -19684,8 +19834,19 @@
           sourceId: sourceId === 'effect' ? '' : sourceId,
           ownerId: getDpsRuntimeEffectOwnerId(row, options),
           ownerName: row.ownerName || getDpsRuntimeEffectOwnerId(row, options),
-          label: row.label || '時限ダメージバフ',
+          label: kyarotRecipient(row) && row.effectId === 'Kyarot_favorite_1_e02'
+            ? 'キャロット / 低学年（愛用） / 攻撃力増加' : row.label || '時限ダメージバフ',
+          scenarioCondition: !!row.rangeAssumption || row.targetSelectionRequired === true,
+          scenarioConditionText: kyarotRecipient(row)
+            ? '計算対象が樹液の着弾範囲内にいる'
+            : highestAttackRecipient(row) ? '計算対象が最も攻撃力の高い味方である'
+            : kommySwimRecipient(row) ? '計算対象がコミー（水着）の周囲にいる'
+            : sherumAreaRecipient(row)
+              ? `計算対象が${row.effectId === 'Sherum_favorite_1_e02' ? '伝承の帳' : '伝承のカーテン'}の範囲内にいる`
+              : row.rangeAssumption?.label || row.condition || '',
           mode: runtimeMode,
+          ...(unconfirmedRecipient(row)
+            ? { recipientOptIn: true, fixedModeAllowed: false } : {}),
           selfPerformanceAutomatic: epicaSelfPerformance,
           ...(erpinNextSkill ? { applyActionKeys:['lowSkill','highSkill'], releaseAfterActionKeys:['lowSkill','highSkill'] } : {}),
           triggerActionKeys: [],
@@ -19732,6 +19893,7 @@
         effect.externalSourceId ||= row.ownerId || '';
         effect.externalTriggerType ||= normalizeDpsFormationActionTriggerType(row.triggerType, row.category);
         if (effect.externalActionRequired) effect.mode = 'externalTimed';
+        if (kommySwimRecipient(row)) effect.externalBindingKey = getDpsRuntimeEffectBindingKey(row);
         if (row.sourceGroup === 'formation' && String(row.ownerId).toLowerCase() === 'pira') {
                                                                            
                                                                              
@@ -19792,7 +19954,7 @@
     actionEntries.forEach(([actionKey, actionAudit]) => {
       normalizeArray(actionAudit?.rows).forEach(row => {
         if (isSupersededRow(row)) return;
-        if (row.targetSelectionRequired && !row.targetSelectionConfirmed) return;
+        if (row.targetSelectionRequired && !row.targetSelectionConfirmed && !unconfirmedRecipient(row)) return;
         if (row.unsupportedRuntimeTrigger) return;
         const hasSp = ['initialSp', 'initialSpP', 'spRegen', 'spRegenP', 'spRecovery', 'spRecoveryP', 'spRecoveryAmountP']
           .some(key => Number(row?.bonuses?.[key]))
@@ -19814,7 +19976,8 @@
         ].filter(value => value !== '' && value != null).join(' ');
         const hasDeterministicRuntimeTrigger = /戦闘開始時|ウェーブ開始時|カード選択時|n秒ごと|n回ごと|\d+(?:\.\d+)?\s*秒ごと|使用時|使用後|発動時|命中時|衝突時|攻撃時/.test(
           getDpsRuntimeTriggerText(row, structuredTriggerText || runtimeText)
-        ) || !!row.timingSourceEffectId || !!getDpsFormationEventClassification(row.triggerType, row.category);
+        ) || !!row.timingSourceEffectId || !!getDpsFormationEventClassification(row.triggerType, row.category)
+          || (kyarotRecipient(row) && row.effectId === 'Kyarot_passive_e01');
         if (row.singleManualDisabled && !hasDeterministicRuntimeTrigger) return;
         if (!row.enabled && !hasDeterministicRuntimeTrigger) return;
         const key = row.key || [row.sourceId, row.effectId, row.label].filter(Boolean).join(':');
@@ -19952,6 +20115,10 @@
         triggerSourceId: timingSourceEffectId || row.triggerSourceId || '',
         timingSourceEffectId,
         label: row.label || 'SP回復効果',
+        recipientOptIn: unconfirmedRecipient(row),
+        displayConditionText: highestAttackRecipient(row) ? '計算対象が最も攻撃力の高い味方である' : row.effectTarget === '月光内の味方'
+          ? '対象の味方が月光の範囲内にいる'
+          : row.rangeAssumption?.label || (row.targetSelectionRequired ? row.condition : ''),
         mode,
         fixed: Number(row.bonuses.spRecovery) || 0,
         percent: Number(row.bonuses.spRecoveryP) || 0,
@@ -19983,6 +20150,10 @@
           && row.triggerType === '状態発動時' && row.triggerSourceId === '保護'
           && Number(row.bonuses.spRecoveryP) === 30
           ? {externalBindingKey:getDpsRuntimeEffectBindingKey({...row,ownerId:row.ownerId || 'ED',externalSourceId:row.ownerId || 'ED'})} : {}),
+        ...(['Kyarot_enhanced_e01', 'Barie_low_e03', 'Ui_enhanced_e02', 'Yomi_high_e01'].includes(row.effectId) && mode === 'external'
+          ? { bindingKey: getDpsRuntimeEffectBindingKey({...row, externalSourceId: row.ownerId}),
+            externalBindingKey: getDpsRuntimeEffectBindingKey({...row, externalSourceId: row.ownerId}),
+            externalActionRequired: true, triggerType: row.triggerType } : {}),
         externalSourceId: row.ownerId || (row.effectId === 'ED_aside_2_e05' ? 'ED' : '') || (row.effectId === 'Selene_aside_2_e01'
           ? options.target?.id || options.apostle?.id || '' : ''),
         externalTriggerType: normalizeDpsFormationActionTriggerType(row.triggerType, row.category),
@@ -20147,15 +20318,24 @@
                                                                              
                                                                                 
           if (effect.effectTarget === '敵' || /^敵高学年/.test(String(effect.targetSkill || ''))) return;
-                                                                                
                                                                             
-                                                                              
-                                                                           
+                                                                      
           if (String(options.apostle.id).toLowerCase() === 'renewa'
             && sourceKey === 'aside:2' && effect.effectId === 'Renewa_aside_2_e05'
             && valueKind === '自分現在高学年クールタイム減少'
             && !effect.triggerType && !effect.triggerSourceId) {
-            cooldownWarnings.push('リニュアA2の本人クールタイム短縮は未反映です。一部の追加効果に暫定的な処理を使用しています。');
+            const missileIds = ['Renewa_aside_2_e01', 'Renewa_aside_2_e02', 'Renewa_aside_2_e03'];
+            const producers = structuredRuntime.eventEffects.flatMap(event => normalizeArray(event.steps))
+              .filter(step => step.type === 'damage').map(step => step.effectId);
+            if (effect.effectTarget === '自身' && effect.fixedValue === 2 && missileIds.every(id => producers.includes(id))) {
+              cooldownEffects.push({
+                id: effect.effectId, sourceId: sourceKey, label: 'リニュアA2 / 爆発後の高学年CT短縮',
+                mode: 'afterMissileDamage', operation: 'subtract', targetActionKey: 'highSkill',
+                amountFrames: effect.fixedValue * 60
+              });
+            } else {
+              cooldownWarnings.push('リニュアA2の本人クールタイム短縮は未反映です。');
+            }
             return;
           }
                                                                  
@@ -20163,7 +20343,7 @@
                                                                             
           const settingSupplier = /^favorite:3:/.test(sourceKey)
             && ['Shoupan_favorite_3_e01', 'Selene_favorite_3_e01',
-              'Butter_favorite_3_e01', 'Pira_favorite_3_e01'].includes(effect.effectId)
+              'Butter_favorite_3_e01', 'Pira_favorite_3_e01', 'Renewa_favorite_3_e01'].includes(effect.effectId)
             || (String(options.apostle.id).toLowerCase() === 'pira' && sourceKey === 'aside:2'
               && effect.effectId === 'Pira_aside_2_e03')
             || (String(options.apostle.id).toLowerCase() === 'daya' && sourceKey === 'aside:2'
@@ -20447,6 +20627,35 @@
       ...normalizeArray(runtimeEffects.warnings),
       ...createDpsRuntimeDuplicateWarnings(runtimeEffects)
     ]);
+    if (options.target?.id === 'Yomi'
+      && getActiveFdcFavoriteLevels(options.apostle, options.target, options.context).includes(1)) {
+      const effects = normalizeFdcArray(options.apostle.favoriteCard.levels[1])
+        .flatMap(skill => normalizeFdcArray(skill.effects));
+      const find = id => effects.find(effect => effect.effectId === `Yomi_favorite_1_${id}`);
+      const bonus = Number(getFdcEffectLevelInfo(find('e02'), options.skillLevels.low)?.value);
+      const duration = Number(find('e06')?.fixedValue);
+      const sameLowNotification = normalizeFdcArray(options.timingEffectBindings?.Yomi_low_e06?.occurrences)
+        .some(event => event.actionKey === 'lowSkill');
+      const effectId = 'Yomi_favorite_1_e02';
+      runtimeEffects.damageBuffEffects = runtimeEffects.damageBuffEffects.filter(effect =>
+        effect.runtimeBaseEffectId !== effectId && effect.id !== effectId && !effect.id?.startsWith(`${effectId}:`));
+      if (sameLowNotification && bonus > 0 && duration > 0 && !options.dpsSkillOverrides?.lowSkill) {
+        const manuallyDisabled = actionEntries.some(([, entry]) => entry.rows.some(row =>
+          row.effectId === effectId && row.singleManualDisabled));
+        runtimeEffects.yomiFavoriteMoonlight = true;
+        if (!manuallyDisabled) runtimeEffects.damageBuffEffects.push({
+          id: effectId, runtimeBaseEffectId: effectId, sourceId: options.target.id,
+          label: '満月の範囲内（与ダメージ増加）', mode: 'sourceEventTimed', scenarioCondition: true,
+          scenarioConditionText: '計算対象が満月の範囲内にいる',
+          triggerSourceId: 'Yomi_low_e06', triggerActionKeys: ['lowSkill'],
+          sourceEventFallbackMode: 'disabled', durationFrames: 60 * duration,
+          stackable: false, maxStacks: 1, modifiers: { addP: bonus }
+        });
+        runtimeEffects.warnings.push('満月の範囲内に留まる前提で、与ダメージ増加を1回分適用します。');
+      } else {
+        runtimeEffects.warnings.push('満月の発動時刻を確認できないため、与ダメージ増加は未反映です。');
+      }
+    }
     if (String(options.apostle?.id || '').toLowerCase() === 'yomi'
       && effectiveAsideRank >= 2
       && !options.timingEffectBindings?.Yomi_aside_2_e03?.occurrences?.length) {
