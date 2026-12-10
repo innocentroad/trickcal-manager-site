@@ -6201,15 +6201,21 @@
     const first = rows[0] || {};
     const effectRows = rows
       .map(row => formatEffectSummary(row))
-      .filter(Boolean)
-      .slice(0, 4);
+      .filter(Boolean);
+    const visibleEffects = effectRows.slice(0, 4);
+    const additionalEffects = effectRows.slice(4);
+    const renderChips = effects => effects.map(item => `<span>${escapeHtml(item)}</span>`).join('');
     return `
       <article class="aside-info-card">
         ${iconHtml}
         <div class="aside-info-body">
           <strong>${escapeHtml(first.Lv内名前 || `A${rank}`)}</strong>
           ${first.効果説明 ? `<p>${escapeHtml(first.効果説明)}</p>` : ''}
-          ${effectRows.length ? `<div class="skill-info-effects">${effectRows.map(item => `<span>${escapeHtml(item)}</span>`).join('')}</div>` : ''}
+          ${visibleEffects.length ? `<div class="skill-info-effects">${renderChips(visibleEffects)}${additionalEffects.length ? `
+            <details class="aside-extra-effects">
+              <summary><span class="aside-extra-count">ほか${additionalEffects.length}件</span><span class="aside-extra-close">閉じる</span></summary>
+              <div class="skill-info-effects">${renderChips(additionalEffects)}</div>
+            </details>` : ''}</div>` : ''}
         </div>
       </article>
     `;

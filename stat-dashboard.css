@@ -4499,6 +4499,33 @@ body.dashboard-page.is-booting::after {
   font-weight: 800;
 }
 
+.aside-extra-effects[open] {
+  flex-basis: 100%;
+}
+
+.aside-extra-effects > summary {
+  cursor: pointer;
+  color: inherit;
+  font-size: 0.68rem;
+}
+
+.aside-extra-effects > summary span {
+  display: inline-block;
+}
+
+.aside-extra-effects > summary:hover span {
+  text-decoration: underline;
+}
+
+.aside-extra-effects:not([open]) .aside-extra-close,
+.aside-extra-effects[open] .aside-extra-count {
+  display: none;
+}
+
+.aside-extra-effects > .skill-info-effects {
+  margin-top: 4px;
+}
+
 .aside-info-card.is-empty {
   opacity: 0.58;
 }
