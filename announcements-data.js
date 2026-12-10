@@ -10,6 +10,21 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261210-game-data-velvet-aside',
+      date: '2026-12-10',
+      autoUntil: '2026-12-16',
+      title: 'ベルベットのアサイドを追加',
+      barTitle: 'ベルベットのアサイドを追加',
+      summary: 'ベルベットのアサイド「魔女の女王ベルベット」を追加しました。',
+      body: Object.freeze([
+        'ステータス管理の「アサイド」で、A1〜A3の効果と育成時のステータスを確認できます。'
+      ]),
+      category: 'game-data',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261205-feature-dps-expansion',
       date: '2026-12-05',
       autoUntil: '2026-12-10',

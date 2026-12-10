@@ -12,6 +12,13 @@
     source: 'user-provided-discord-announcements',
     entries: [
       {
+        id: '20261210-game-data-velvet-aside',
+        date: '2026-12-10',
+        category: 'game-data',
+        title: 'ベルベットのアサイドを追加',
+        items: ['ベルベットのアサイド「魔女の女王ベルベット」と、A1〜A3の効果・育成データ・画像を追加しました。']
+      },
+      {
         id: '20261205-feature-dps-expansion',
         date: '2026-12-05',
         category: 'feature',

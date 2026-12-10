@@ -24766,7 +24766,177 @@ const APOSTLE_LIBRARY = [
     ],
     "favoriteCard": {},
     "aside": {
-      "levels": {}
+      "name": "魔女の女王ベルベット",
+      "levels": {
+        "1": {
+          "name": "王座に座ったベルベット",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Velvet_aside_1",
+              "effectId": "Velvet_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Velvet_aside_1",
+              "effectId": "Velvet_aside_1_e02",
+              "valueKind": "物理防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Velvet_aside_1",
+              "effectId": "Velvet_aside_1_e03",
+              "valueKind": "魔法防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Velvet_aside_1",
+              "effectId": "Velvet_aside_1_e04",
+              "valueKind": "会心抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Velvet_aside_1",
+              "effectId": "Velvet_aside_1_e05",
+              "valueKind": "会心ダメージ抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "戦闘時ステータス増加"
+        },
+        "2": {
+          "name": "自分は自分で守る",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Velvet_aside_2",
+              "effectId": "Velvet_aside_2_e01",
+              "valueKind": "SP回復",
+              "valueClass": "固定値",
+              "effectType": "回復",
+              "triggerType": "被弾時",
+              "condition": "直接ダメージ限定（状態異常・反射ダメージを除く）",
+              "effectTarget": "自身",
+              "fixedValue": 15.0,
+              "displayCondition": "直接ダメージを受けた時"
+            },
+            {
+              "skillId": "Velvet_aside_2",
+              "effectId": "Velvet_aside_2_e02",
+              "processGroupId": "Velvet_aside_2_proc02",
+              "processOrder": 1.0,
+              "valueKind": "シールド",
+              "valueClass": "倍率",
+              "effectType": "シールド",
+              "triggerType": "低学年スキル終了時",
+              "triggerSourceId": "低学年スキル",
+              "effectTarget": "自身",
+              "reference": "最大HP",
+              "fixedValue": 50.0,
+              "displayCondition": "低学年スキル使用後"
+            },
+            {
+              "skillId": "Velvet_aside_2",
+              "effectId": "Velvet_aside_2_e03",
+              "processGroupId": "Velvet_aside_2_proc02",
+              "processOrder": 2.0,
+              "valueKind": "シールド",
+              "valueClass": "持続時間",
+              "effectType": "シールド",
+              "triggerType": "低学年スキル終了時",
+              "triggerSourceId": "低学年スキル",
+              "effectTarget": "自身",
+              "fixedValue": 6.0,
+              "displayCondition": "低学年スキル使用後"
+            },
+            {
+              "skillId": "Velvet_aside_2",
+              "effectId": "Velvet_aside_2_e04",
+              "processGroupId": "Velvet_aside_2_proc04",
+              "processOrder": 1.0,
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "triggerType": "低学年スキル終了時",
+              "triggerSourceId": "低学年スキル",
+              "effectTarget": "自身",
+              "fixedValue": 20.0,
+              "displayCondition": "低学年スキル使用後"
+            },
+            {
+              "skillId": "Velvet_aside_2",
+              "effectId": "Velvet_aside_2_e05",
+              "processGroupId": "Velvet_aside_2_proc04",
+              "processOrder": 2.0,
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "持続時間",
+              "effectType": "バフ",
+              "triggerType": "低学年スキル終了時",
+              "triggerSourceId": "低学年スキル",
+              "effectTarget": "自身",
+              "fixedValue": 6.0,
+              "displayCondition": "低学年スキル使用後"
+            }
+          ],
+          "description": "直接ダメージを受けるとSPを回復する。 低学年スキル使用後、自身にシールドを生成し、一定時間、被ダメージ量が減少する。 直接ダメージ：状態異常ダメージ、反射ダメージを除く直接攻撃によるダメージを意味する。"
+        },
+        "3": {
+          "name": "民心をつかめ",
+          "stats": [
+            {
+              "skillId": "Velvet_aside_3_global",
+              "effectId": "Velvet_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "物理防御力",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Velvet_aside_3_global",
+              "effectId": "Velvet_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "会心ダメージ抵抗",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Velvet_aside_3_battle",
+              "effectId": "Velvet_aside_3_battle_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 7.2
+            },
+            {
+              "skillId": "Velvet_aside_3_battle",
+              "effectId": "Velvet_aside_3_battle_e02",
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 4.5
+            }
+          ],
+          "description": "味方全員の最大HPを増加させ、味方全員の敵からの被ダメージ量を減少させる。"
+        }
+      }
     },
     "board": null
   },
