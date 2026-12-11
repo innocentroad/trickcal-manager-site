@@ -10,6 +10,23 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261211-feature-pvp-deadline',
+      date: '2026-12-11',
+      autoUntil: '2026-12-17',
+      title: 'PvP順位ナビに到達プランを追加',
+      barTitle: 'PvP順位ナビに到達プランを追加',
+      summary: '最短ルートに加えて、指定した日数と使える戦闘数に合わせたおすすめ順位を確認できます。',
+      body: Object.freeze([
+        '「最短 ○戦」を開くと、到達までの日数を選べます。今日の残り無料回数を指定でき、エリーフ補充は選んだ回数だけ加算します。',
+        'おすすめの相手が出る目安を、順位帯ごとの実測に基づく暫定モデルで見直しました。出現率は今の順位で相手が見つかる目安です。',
+        '到達プランの設定と残り戦闘数は、同じブラウザーで再読み込みしても引き継がれます。'
+      ]),
+      category: 'feature',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261210-game-data-velvet-aside',
       date: '2026-12-10',
       autoUntil: '2026-12-16',

@@ -42,7 +42,10 @@ main{width:min(100% - 12px,760px);margin:6px auto}
 
 @media (max-width: 819px), (max-height: 649px) {
   .pvp-results .pvp-gain { display: flex; width: max-content; margin-inline: auto; }
-  .pvp-minimum-row { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+  .pvp-minimum-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 6px; }
+  .pvp-minimum-row .pvp-deadline { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
+  .pvp-minimum-row .pvp-deadline summary { max-width: calc(50% - 3px); min-height: 34px; }
+  #pvp-compact-probability { grid-area: 1 / 2; align-self: start; min-width: 0; }
   #pvp-compact-probability { color: var(--pvp-compromise); font-size: 11px; text-align: right; }
   #pvp-compact-probability-text { font: inherit; }
   .pvp-probability-row { display: none; }
@@ -67,7 +70,7 @@ main{width:min(100% - 12px,760px);margin:6px auto}
   .pvp-input-row button { min-width: 36px; min-height: 40px; }
   .pvp-slider { margin: 10px 0 12px; }
   .pvp-slider > span { display: flex; }
-  #pvp-minimum { margin: 0 0 10px; font-size: 17px; }
+  #pvp-deadline-label { font-size: 17px; }
 
   .pvp-results { gap: 12px; }
   .pvp-card { gap: 6px; padding: 12px 14px; }
@@ -89,3 +92,6 @@ main{width:min(100% - 12px,760px);margin:6px auto}
   .pvp-panel details { margin-top: 12px; padding-top: 8px; font-size: 14px; }
   .pvp-route-heading label, .pvp-one-day, #pvp-one-day-result, .pvp-route-note { font-size: 14px; }
 }
+.pvp-panel .pvp-deadline { margin: 0 0 4px; padding: 0; border: 0; }
+.pvp-deadline summary { width: fit-content; max-width: 100%; font-weight: 700; }
+.pvp-deadline .pvp-option-fields { margin-top: 4px; }
