@@ -2364,6 +2364,7 @@ const APOSTLE_LIBRARY = [
                 "valueClass": "周期",
                 "effectType": "回復",
                 "conditionType": "編成中",
+                "conditionValue": "ED",
                 "condition": "イード編成時",
                 "effectTarget": "自身と周囲の味方",
                 "fixedValue": 5.0
@@ -2375,6 +2376,7 @@ const APOSTLE_LIBRARY = [
                 "valueClass": "固定値",
                 "effectType": "回復",
                 "conditionType": "編成中",
+                "conditionValue": "ED",
                 "condition": "イード編成時",
                 "effectTarget": "自身と周囲の味方",
                 "fixedValue": 30.0
@@ -5702,6 +5704,581 @@ const APOSTLE_LIBRARY = [
     },
     "aside": {
       "levels": {}
+    },
+    "board": null
+  },
+  {
+    "id": "opal",
+    "name": "オパール",
+    "basic": {
+      "rarity": 3.0,
+      "personality": "純粋",
+      "race": "竜族",
+      "role": "支援",
+      "position": "中列",
+      "attackType": "物理",
+      "initialSp": 175.0,
+      "spRecoveryPerSecond": 25.0,
+      "baseAttackSpeed": 100.0,
+      "combatPowerCorrection": 0.58,
+      "combatPowerLowSkillCoefficient": 0.02,
+      "combatPowerHighSkillCoefficient": 0.02,
+      "combatPowerPassiveCoefficient": 0.02,
+      "combatPowerAsideCoefficient": 0.7
+    },
+    "statTypes": {
+      "hp": 2.0,
+      "atkP": 2.0,
+      "atkM": 0.0,
+      "defP": 2.0,
+      "defM": 2.0,
+      "crit": 3.0,
+      "critDmg": 3.0,
+      "critRes": 3.0,
+      "critDmgRes": 3.0
+    },
+    "skills": [
+      {
+        "effects": [
+          {
+            "effectId": "Opal_basic_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "敵",
+            "fixedValue": 90.0
+          }
+        ],
+        "skillId": "Opal_basic",
+        "skillType": "普通攻撃_基本",
+        "skillName": "基本攻撃",
+        "description": "宝石を弾き飛ばし、敵に物理ダメージを与える。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Opal_enhanced_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "敵",
+            "fixedValue": 150.0
+          },
+          {
+            "effectId": "Opal_enhanced_e02",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "triggerType": "強化攻撃命中時",
+            "triggerSourceId": "Opal_enhanced_e01",
+            "condition": "宝石の破片",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 300.0
+          }
+        ],
+        "skillId": "Opal_enhanced",
+        "skillType": "普通攻撃_強化",
+        "skillName": "基本攻撃",
+        "description": "3回目の攻撃ごとに敵に宝石を投げて、物理ダメージを与える。敵にぶつかって砕けた宝石の破片は、敵に範囲物理ダメージを与える。",
+        "triggerType": "n回ごと",
+        "triggerValue": 3.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Opal_low_e01",
+            "valueKind": "与ダメージ量増加",
+            "valueClass": "倍率",
+            "effectType": "バフ",
+            "effectTarget": "日傘の周囲の味方と自身",
+            "levels": {
+              "1": 11.0,
+              "2": 12.0,
+              "3": 13.0,
+              "4": 14.0,
+              "5": 15.0,
+              "6": 16.0,
+              "7": 17.0,
+              "8": 18.0,
+              "9": 19.0,
+              "10": 20.0,
+              "11": 21.0,
+              "12": 22.0,
+              "13": 23.0,
+              "14": 24.0,
+              "15": 25.0
+            }
+          },
+          {
+            "effectId": "Opal_low_e02",
+            "valueKind": "与ダメージ量増加",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "effectTarget": "日傘の周囲の味方と自身",
+            "fixedValue": 10.0
+          },
+          {
+            "effectId": "Opal_low_e03",
+            "valueKind": "HP回復量",
+            "valueClass": "倍率",
+            "effectType": "ヒール",
+            "effectTarget": "日傘の周囲の味方と自身",
+            "reference": "対象の最大HP",
+            "levels": {
+              "1": 4.0,
+              "2": 4.4,
+              "3": 4.8,
+              "4": 5.2,
+              "5": 5.6,
+              "6": 6.0,
+              "7": 6.4,
+              "8": 6.8,
+              "9": 7.2,
+              "10": 7.6,
+              "11": 8.0,
+              "12": 8.4,
+              "13": 8.8,
+              "14": 9.2,
+              "15": 9.6
+            }
+          },
+          {
+            "effectId": "Opal_low_e04",
+            "valueKind": "HP回復量",
+            "valueClass": "持続時間",
+            "effectType": "ヒール",
+            "effectTarget": "日傘の周囲の味方と自身",
+            "fixedValue": 10.0
+          },
+          {
+            "effectId": "Opal_low_e05",
+            "valueKind": "HP回復周期",
+            "valueClass": "周期",
+            "effectType": "回復",
+            "effectTarget": "日傘の周囲の味方と自身",
+            "fixedValue": 1.0
+          }
+        ],
+        "skillId": "Opal_low",
+        "skillType": "低学年",
+        "skillName": "噂好きのドラゴン",
+        "description": "攻撃力が最も高い味方に日傘を差しかける。日傘の周囲にいる味方と自身のダメージ量を増加させ、1秒ごとにHPを回復させる。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Opal_high_e01",
+            "valueKind": "シールド付与",
+            "valueClass": "倍率",
+            "effectType": "バフ",
+            "effectTarget": "自身と味方",
+            "reference": "最大HP",
+            "levels": {
+              "1": 26.0,
+              "2": 28.0,
+              "3": 29.0,
+              "4": 30.0,
+              "5": 32.0,
+              "6": 33.0,
+              "7": 35.0,
+              "8": 36.0,
+              "9": 37.0,
+              "10": 39.0,
+              "11": 40.0,
+              "12": 42.0,
+              "13": 43.0,
+              "14": 44.0,
+              "15": 46.0
+            }
+          },
+          {
+            "effectId": "Opal_high_e02",
+            "valueKind": "シールド付与",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "effectTarget": "自身と味方",
+            "fixedValue": 6.0
+          },
+          {
+            "effectId": "Opal_high_e03",
+            "valueKind": "SP回復中断",
+            "valueClass": "状態付与",
+            "effectType": "デバフ",
+            "effectTarget": "敵"
+          },
+          {
+            "effectId": "Opal_high_e04",
+            "valueKind": "SP回復中断",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "effectTarget": "敵",
+            "fixedValue": 6.0
+          },
+          {
+            "effectId": "Opal_high_e05",
+            "valueKind": "沈黙",
+            "valueClass": "状態付与",
+            "effectType": "デバフ",
+            "effectTarget": "敵"
+          },
+          {
+            "effectId": "Opal_high_e06",
+            "valueKind": "沈黙",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "effectTarget": "敵",
+            "fixedValue": 6.0
+          }
+        ],
+        "skillId": "Opal_high",
+        "skillType": "高学年",
+        "skillName": "オパールパウダー",
+        "description": "きらめく宝石の粉を前方へ2回振りまく。\n1回目の粉は自身と味方にシールドを付与する。\n2回目の粉は一定時間敵のSP回復を中断させ、沈黙を付与する。\n沈黙：全てのスキルが使用できなくなる。",
+        "cooldownSeconds": 30.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Opal_passive_e01",
+            "valueKind": "被スキルダメージ量増加",
+            "valueClass": "倍率",
+            "effectType": "デバフ",
+            "attackCategory": "スキル",
+            "triggerType": "強化攻撃命中時",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "敵",
+            "levels": {
+              "1": 10.0,
+              "2": 11.0,
+              "3": 12.0,
+              "4": 13.0,
+              "5": 14.0,
+              "6": 15.0,
+              "7": 16.0,
+              "8": 17.0,
+              "9": 18.0,
+              "10": 19.0,
+              "11": 20.0,
+              "12": 21.0,
+              "13": 22.0,
+              "14": 23.0,
+              "15": 24.0
+            }
+          },
+          {
+            "effectId": "Opal_passive_e02",
+            "valueKind": "被スキルダメージ量増加",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "triggerType": "強化攻撃命中時",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "敵",
+            "fixedValue": 6.0
+          }
+        ],
+        "skillId": "Opal_passive",
+        "skillType": "パッシブ",
+        "skillName": "パッシブスキル",
+        "description": "強化攻撃命中時、敵の被スキルダメージ量を増加させる。"
+      }
+    ],
+    "favoriteCard": {
+      "name": "オパールのキラキラの日傘",
+      "kind": "遺物",
+      "levels": {
+        "1": [
+          {
+            "effects": [
+              {
+                "effectId": "Opal_favorite_1_e01",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "与ダメージ量増加",
+                "valueClass": "倍率",
+                "effectType": "バフ",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "levels": {
+                  "1": 22.0,
+                  "2": 24.0,
+                  "3": 26.0,
+                  "4": 28.0,
+                  "5": 30.0,
+                  "6": 32.0,
+                  "7": 34.0,
+                  "8": 36.0,
+                  "9": 38.0,
+                  "10": 40.0,
+                  "11": 42.0,
+                  "12": 44.0,
+                  "13": 46.0,
+                  "14": 48.0,
+                  "15": 50.0
+                }
+              },
+              {
+                "effectId": "Opal_favorite_1_e02",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "与ダメージ量増加",
+                "valueClass": "持続時間",
+                "effectType": "バフ",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "fixedValue": 10.0
+              },
+              {
+                "effectId": "Opal_favorite_1_e03",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "HP回復量",
+                "valueClass": "倍率",
+                "effectType": "ヒール",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "reference": "対象の最大HP",
+                "levels": {
+                  "1": 4.0,
+                  "2": 5.0,
+                  "3": 6.0,
+                  "4": 7.0,
+                  "5": 8.0,
+                  "6": 9.0,
+                  "7": 10.0,
+                  "8": 11.0,
+                  "9": 12.0,
+                  "10": 13.0,
+                  "11": 14.0,
+                  "12": 15.0,
+                  "13": 16.0,
+                  "14": 17.0,
+                  "15": 18.0
+                }
+              },
+              {
+                "effectId": "Opal_favorite_1_e04",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "HP回復量",
+                "valueClass": "持続時間",
+                "effectType": "ヒール",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "fixedValue": 10.0
+              },
+              {
+                "effectId": "Opal_favorite_1_e05",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "HP回復周期",
+                "valueClass": "周期",
+                "effectType": "回復",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "fixedValue": 1.0
+              },
+              {
+                "effectId": "Opal_favorite_1_e06",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "SP回復量",
+                "valueClass": "倍率",
+                "effectType": "ヒール",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "reference": "対象の最大SP",
+                "levels": {
+                  "1": 1.0,
+                  "2": 1.1,
+                  "3": 1.2,
+                  "4": 1.3,
+                  "5": 1.4,
+                  "6": 1.5,
+                  "7": 1.6,
+                  "8": 1.7,
+                  "9": 1.8,
+                  "10": 1.9,
+                  "11": 2.0,
+                  "12": 2.1,
+                  "13": 2.2,
+                  "14": 2.3,
+                  "15": 2.4
+                }
+              },
+              {
+                "effectId": "Opal_favorite_1_e07",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "SP回復量",
+                "valueClass": "持続時間",
+                "effectType": "ヒール",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "fixedValue": 10.0
+              },
+              {
+                "effectId": "Opal_favorite_1_e08",
+                "targetSkill": "低学年",
+                "targetSkillName": "超噂好きのドラゴン",
+                "valueKind": "SP回復周期",
+                "valueClass": "周期",
+                "effectType": "回復",
+                "effectTarget": "日傘の周囲の味方と自身",
+                "fixedValue": 1.0
+              }
+            ],
+            "skillId": "Opal_favorite_1",
+            "skillName": "愛用Lv1",
+            "description": "愛用遺物低学年スキル：超噂好きドラゴン\n攻撃力が最も高い味方に巨大な日傘を差しかける。巨大な日傘の周囲にいる味方と自身のダメージ量を増加させ、1秒ごとにHPとSPを回復させる。"
+          }
+        ],
+        "3": [
+          {
+            "effects": [
+              {
+                "effectId": "Opal_favorite_3_e01",
+                "valueKind": "毎秒SP回復量増加",
+                "valueClass": "固定値",
+                "effectType": "バフ",
+                "effectTarget": "自身",
+                "fixedValue": 10.0
+              }
+            ],
+            "skillId": "Opal_favorite_3",
+            "skillName": "愛用Lv3",
+            "description": "オパールの秒ごとのSP回復量が10増加する。"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "name": "今月の竜族",
+      "levels": {
+        "1": {
+          "name": "今月の優秀竜族",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Opal_aside_1",
+              "effectId": "Opal_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Opal_aside_1",
+              "effectId": "Opal_aside_1_e02",
+              "valueKind": "物理防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Opal_aside_1",
+              "effectId": "Opal_aside_1_e03",
+              "valueKind": "魔法防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Opal_aside_1",
+              "effectId": "Opal_aside_1_e04",
+              "valueKind": "会心抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Opal_aside_1",
+              "effectId": "Opal_aside_1_e05",
+              "valueKind": "会心ダメージ抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "戦闘時ステータス増加"
+        },
+        "2": {
+          "name": "オパールを称えます！",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Opal_aside_2",
+              "effectId": "Opal_aside_2_e01",
+              "valueKind": "変異",
+              "valueClass": "状態免疫",
+              "effectType": "バフ",
+              "effectTarget": "味方使徒全員"
+            },
+            {
+              "skillId": "Opal_aside_2",
+              "effectId": "Opal_aside_2_e02",
+              "valueKind": "高学年スキルの初期クールタイム",
+              "valueClass": "クールタイム",
+              "effectType": "スキル制御",
+              "triggerType": "ウェーブ開始時",
+              "effectTarget": "自身",
+              "fixedValue": 0.0
+            },
+            {
+              "skillId": "Opal_aside_2",
+              "effectId": "Opal_aside_2_e03",
+              "valueKind": "強化攻撃の発動間隔",
+              "valueClass": "回数",
+              "effectType": "スキル制御",
+              "effectTarget": "自身",
+              "targetSkill": "普通攻撃_強化",
+              "fixedValue": 2.0
+            }
+          ],
+          "description": "味方使徒全員が変異に免疫を持つ。\nウェーブ開始時、高学年スキルのクールタイムが0秒になる。\n強化攻撃が2回目の攻撃ごとに発動するようになる。\n変異：物体に変化し、行動不能になる。"
+        },
+        "3": {
+          "name": "キラキラ輝く全てのもの",
+          "stats": [
+            {
+              "skillId": "Opal_aside_3_global",
+              "effectId": "Opal_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "会心抵抗",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Opal_aside_3_global",
+              "effectId": "Opal_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "会心ダメージ抵抗",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Opal_aside_3_battle",
+              "effectId": "Opal_aside_3_battle_e01",
+              "valueKind": "スキルダメージ量増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "attackCategory": "スキル",
+              "effectTarget": "味方全員",
+              "targetSkill": "スキル",
+              "fixedValue": 17.9
+            },
+            {
+              "skillId": "Opal_aside_3_battle",
+              "effectId": "Opal_aside_3_battle_e02",
+              "valueKind": "被スキルダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "attackCategory": "スキル",
+              "effectTarget": "味方全員",
+              "targetSkill": "スキル",
+              "fixedValue": 7.7
+            }
+          ],
+          "description": "味方全員の敵へのスキルダメージ量を増加させ、味方全員の被スキルダメージ量を減少させる。"
+        }
+      }
     },
     "board": null
   },
@@ -15483,6 +16060,578 @@ const APOSTLE_LIBRARY = [
     "favoriteCard": {},
     "aside": {
       "levels": {}
+    },
+    "board": null
+  },
+  {
+    "id": "speakimaid",
+    "name": "スピッキー(メイド)",
+    "basic": {
+      "rarity": 3.0,
+      "personality": "活発",
+      "race": "幽霊",
+      "role": "攻撃",
+      "position": "後列",
+      "attackType": "魔法",
+      "initialSp": 220.0,
+      "spRecoveryPerSecond": 40.0,
+      "baseAttackSpeed": 135.0,
+      "combatPowerCorrection": 0.4,
+      "combatPowerLowSkillCoefficient": 0.02,
+      "combatPowerHighSkillCoefficient": 0.02,
+      "combatPowerPassiveCoefficient": 0.02,
+      "combatPowerAsideCoefficient": 0.7
+    },
+    "statTypes": {
+      "hp": 3.0,
+      "atkP": 0.0,
+      "atkM": 4.0,
+      "defP": 3.0,
+      "defM": 3.0,
+      "crit": 4.0,
+      "critDmg": 4.0,
+      "critRes": 2.0,
+      "critDmgRes": 2.0
+    },
+    "skills": [
+      {
+        "effects": [
+          {
+            "effectId": "SpeakiMaid_basic_e01",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "敵",
+            "fixedValue": 125.0
+          }
+        ],
+        "skillId": "SpeakiMaid_basic",
+        "skillType": "普通攻撃_基本",
+        "skillName": "基本攻撃",
+        "description": "壊れた掃除機でガラクタを飛ばして敵に魔法ダメージを与える。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "SpeakiMaid_enhanced_e01",
+            "valueKind": "総魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "前方の敵",
+            "fixedValue": 250.0
+          }
+        ],
+        "skillId": "SpeakiMaid_enhanced",
+        "skillType": "普通攻撃_強化",
+        "skillName": "基本攻撃",
+        "description": "一定の確率で掃除機を作動させ、前方の敵に範囲魔法ダメージを3回与える。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "SpeakiMaid_low_e01",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "condition": "チラシ",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 180.0,
+              "2": 200.0,
+              "3": 220.0,
+              "4": 240.0,
+              "5": 260.0,
+              "6": 280.0,
+              "7": 300.0,
+              "8": 320.0,
+              "9": 340.0,
+              "10": 360.0,
+              "11": 380.0,
+              "12": 400.0,
+              "13": 420.0,
+              "14": 440.0,
+              "15": 460.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e02",
+            "valueKind": "SP減少",
+            "valueClass": "固定値",
+            "effectType": "デバフ",
+            "condition": "チラシ",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 50.0,
+              "2": 50.0,
+              "3": 50.0,
+              "4": 50.0,
+              "5": 50.0,
+              "6": 50.0,
+              "7": 50.0,
+              "8": 50.0,
+              "9": 50.0,
+              "10": 50.0,
+              "11": 50.0,
+              "12": 50.0,
+              "13": 50.0,
+              "14": 50.0,
+              "15": 50.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e03",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "condition": "キャンディ",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 180.0,
+              "2": 200.0,
+              "3": 220.0,
+              "4": 240.0,
+              "5": 260.0,
+              "6": 280.0,
+              "7": 300.0,
+              "8": 320.0,
+              "9": 340.0,
+              "10": 360.0,
+              "11": 380.0,
+              "12": 400.0,
+              "13": 420.0,
+              "14": 440.0,
+              "15": 460.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e04",
+            "valueKind": "被ダメージ量増加",
+            "valueClass": "倍率",
+            "effectType": "デバフ",
+            "condition": "キャンディ",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 15.0,
+              "2": 15.0,
+              "3": 15.0,
+              "4": 15.0,
+              "5": 15.0,
+              "6": 15.0,
+              "7": 15.0,
+              "8": 15.0,
+              "9": 15.0,
+              "10": 15.0,
+              "11": 15.0,
+              "12": 15.0,
+              "13": 15.0,
+              "14": 15.0,
+              "15": 15.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e05",
+            "valueKind": "被ダメージ量増加",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "condition": "キャンディ",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 6.0,
+              "2": 6.0,
+              "3": 6.0,
+              "4": 6.0,
+              "5": 6.0,
+              "6": 6.0,
+              "7": 6.0,
+              "8": 6.0,
+              "9": 6.0,
+              "10": 6.0,
+              "11": 6.0,
+              "12": 6.0,
+              "13": 6.0,
+              "14": 6.0,
+              "15": 6.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e06",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "condition": "かぼちゃ落下",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 180.0,
+              "2": 200.0,
+              "3": 220.0,
+              "4": 240.0,
+              "5": 260.0,
+              "6": 280.0,
+              "7": 300.0,
+              "8": 320.0,
+              "9": 340.0,
+              "10": 360.0,
+              "11": 380.0,
+              "12": 400.0,
+              "13": 420.0,
+              "14": 440.0,
+              "15": 460.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e07",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "condition": "かぼちゃ爆発",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 360.0,
+              "2": 380.0,
+              "3": 400.0,
+              "4": 420.0,
+              "5": 440.0,
+              "6": 460.0,
+              "7": 480.0,
+              "8": 500.0,
+              "9": 520.0,
+              "10": 540.0,
+              "11": 560.0,
+              "12": 580.0,
+              "13": 600.0,
+              "14": 620.0,
+              "15": 640.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_low_e08",
+            "valueKind": "気絶",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "condition": "かぼちゃ爆発",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 3.0,
+              "2": 3.0,
+              "3": 3.0,
+              "4": 3.0,
+              "5": 3.0,
+              "6": 3.0,
+              "7": 3.0,
+              "8": 3.0,
+              "9": 3.0,
+              "10": 3.0,
+              "11": 3.0,
+              "12": 3.0,
+              "13": 3.0,
+              "14": 3.0,
+              "15": 3.0
+            }
+          }
+        ],
+        "skillId": "SpeakiMaid_low",
+        "skillType": "低学年",
+        "skillName": "綺麗になったら、やることがないよ！",
+        "description": "壊れた掃除機で3種類のガラクタのうち1つを前方の敵に飛ばす。ガラクタは発動するたびに決められた順番で変わり、それぞれ異なる効果を発動する。\n1つ目：チラシを飛ばして範囲魔法ダメージを与え、SPを減少させる。\n2つ目：キャンディを飛ばして範囲魔法ダメージを与え、被ダメージ量を増加させる。\n3つ目：かぼちゃを空中に打ち上げて前方に落とし、範囲魔法ダメージを与える。落下したかぼちゃは爆発してより大きなダメージを与え、気絶を付与する。\n気絶：行動不能状態になる。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "SpeakiMaid_high_e01",
+            "valueKind": "総魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "ランダムな敵",
+            "levels": {
+              "1": 1200.0,
+              "2": 1400.0,
+              "3": 1600.0,
+              "4": 1800.0,
+              "5": 2000.0,
+              "6": 2200.0,
+              "7": 2400.0,
+              "8": 2600.0,
+              "9": 2800.0,
+              "10": 3000.0,
+              "11": 3200.0,
+              "12": 3400.0,
+              "13": 3600.0,
+              "14": 3800.0,
+              "15": 4000.0
+            }
+          }
+        ],
+        "skillId": "SpeakiMaid_high",
+        "skillType": "高学年",
+        "skillName": "ターボクリーンモードォォ！",
+        "description": "暴走する掃除機に引きずり回され、ランダムな敵に合計5回の魔法ダメージを与える。スキル発動で敵に進入した後は敵の目標対象にならず、無敵状態になる。\n無敵：全てのダメージ及びデバフの免疫を得る。",
+        "cooldownSeconds": 24.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "SpeakiMaid_passive_e01",
+            "valueKind": "魔法攻撃力増加",
+            "valueClass": "倍率",
+            "effectType": "バフ",
+            "maxStack": 5.0,
+            "condition": "低学年・高学年の命中時",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 10.0,
+              "2": 11.0,
+              "3": 12.0,
+              "4": 13.0,
+              "5": 14.0,
+              "6": 15.0,
+              "7": 16.0,
+              "8": 17.0,
+              "9": 18.0,
+              "10": 19.0,
+              "11": 20.0,
+              "12": 21.0,
+              "13": 22.0,
+              "14": 23.0,
+              "15": 24.0
+            }
+          },
+          {
+            "effectId": "SpeakiMaid_passive_e02",
+            "valueKind": "魔法攻撃力増加",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "condition": "低学年・高学年の命中時",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 8.0,
+              "2": 8.0,
+              "3": 8.0,
+              "4": 8.0,
+              "5": 8.0,
+              "6": 8.0,
+              "7": 8.0,
+              "8": 8.0,
+              "9": 8.0,
+              "10": 8.0,
+              "11": 8.0,
+              "12": 8.0,
+              "13": 8.0,
+              "14": 8.0,
+              "15": 8.0
+            }
+          }
+        ],
+        "skillId": "SpeakiMaid_passive",
+        "skillType": "パッシブ",
+        "skillName": "パッシブスキル",
+        "description": "低学年スキルおよび高学年スキルが敵に命中するたびに、一定時間自身の攻撃力が増加する。攻撃力増加効果は最大5回までスタック可能。"
+      }
+    ],
+    "favoriteCard": {
+      "name": "クレープの壊れた掃除機",
+      "kind": "遺物",
+      "levels": {
+        "1": [
+          {
+            "effects": [
+              {
+                "effectId": "SpeakiMaid_favorite_1_ally_atk_e01",
+                "processGroupId": "SpeakiMaid_favorite_1_ally_atk",
+                "processOrder": 1.0,
+                "targetSkill": "SpeakiMaid_passive",
+                "valueKind": "攻撃力増加",
+                "valueClass": "倍率",
+                "effectType": "バフ",
+                "condition": "低学年・高学年の命中時",
+                "effectTarget": "自身以外の味方使徒全員",
+                "levels": {
+                  "1": 5.0,
+                  "2": 5.5,
+                  "3": 6.0,
+                  "4": 6.5,
+                  "5": 7.0,
+                  "6": 7.5,
+                  "7": 8.0,
+                  "8": 8.5,
+                  "9": 9.0,
+                  "10": 9.5,
+                  "11": 10.0,
+                  "12": 10.5,
+                  "13": 11.0,
+                  "14": 11.5,
+                  "15": 12.0
+                }
+              },
+              {
+                "effectId": "SpeakiMaid_favorite_1_ally_atk_e02",
+                "processGroupId": "SpeakiMaid_favorite_1_ally_atk",
+                "processOrder": 2.0,
+                "targetSkill": "SpeakiMaid_passive",
+                "valueKind": "攻撃力増加",
+                "valueClass": "持続時間",
+                "effectType": "バフ",
+                "condition": "低学年・高学年の命中時",
+                "effectTarget": "自身以外の味方使徒全員",
+                "fixedValue": 8.0
+              }
+            ],
+            "skillId": "SpeakiMaid_favorite_1",
+            "skillName": "愛用Lv1",
+            "description": "愛用遺物スキル：パッシブスキル\n低学年スキルおよび高学年スキルが敵に命中するたびに、一定時間自身の攻撃力が増加し、自身を除く味方使徒全員の攻撃力を一定割合増加させる。\n攻撃力増加効果は最大5回までスタック可能。"
+          }
+        ],
+        "3": [
+          {
+            "effects": [
+              {
+                "effectId": "SpeakiMaid_favorite_3_e01",
+                "valueKind": "魔法攻撃力増加",
+                "valueClass": "倍率",
+                "effectType": "バフ",
+                "effectTarget": "自身",
+                "fixedValue": 9.0
+              },
+              {
+                "effectId": "SpeakiMaid_favorite_3_e02",
+                "valueKind": "会心増加",
+                "valueClass": "倍率",
+                "effectType": "バフ",
+                "effectTarget": "自身",
+                "fixedValue": 9.0
+              },
+              {
+                "effectId": "SpeakiMaid_favorite_3_e03",
+                "valueKind": "会心ダメージ増加",
+                "valueClass": "倍率",
+                "effectType": "バフ",
+                "effectTarget": "自身",
+                "fixedValue": 9.0
+              }
+            ],
+            "skillId": "SpeakiMaid_favorite_3",
+            "skillName": "愛用Lv3",
+            "description": "スピッキー(メイド)の魔法攻撃力、会心、会心ダメージが9%増加する。"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "name": "世界一きれいなかぼちゃ",
+      "levels": {
+        "1": {
+          "name": "世界一清潔なかぼちゃ",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "SpeakiMaid_aside_1",
+              "effectId": "SpeakiMaid_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_1",
+              "effectId": "SpeakiMaid_aside_1_e02",
+              "valueKind": "魔法攻撃力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_1",
+              "effectId": "SpeakiMaid_aside_1_e03",
+              "valueKind": "会心増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_1",
+              "effectId": "SpeakiMaid_aside_1_e04",
+              "valueKind": "会心ダメージ増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "戦闘時ステータス増加"
+        },
+        "2": {
+          "name": "自動掃除モードですよぉ！",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "SpeakiMaid_aside_2",
+              "effectId": "SpeakiMaid_aside_2_e01",
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "condition": "低学年スキル命中時",
+              "effectTarget": "自身・低学年スキルが命中した味方",
+              "fixedValue": 24.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_2",
+              "effectId": "SpeakiMaid_aside_2_e02",
+              "valueKind": "与ダメージ量増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "damageModifierCategory": "与ダメージ量",
+              "attackCategory": "高学年スキル",
+              "effectTarget": "自身",
+              "fixedValue": 25.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_2",
+              "effectId": "SpeakiMaid_aside_2_e03",
+              "valueKind": "高学年クールタイム短縮",
+              "valueClass": "固定値",
+              "effectType": "バフ",
+              "condition": "高学年スキルで敵を倒した時",
+              "effectTarget": "自身",
+              "fixedValue": 4.0
+            }
+          ],
+          "description": "低学年スキル使用時、命中した味方使徒と自身の被ダメージ量が一定時間減少する。\n高学年スキルダメージ量が増加し、高学年スキルで敵を倒すたびに、現在の高学年スキルのクールタイムが即時減少する。"
+        },
+        "3": {
+          "name": "大掃除の日",
+          "stats": [
+            {
+              "skillId": "SpeakiMaid_aside_3_global",
+              "effectId": "SpeakiMaid_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "会心",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "SpeakiMaid_aside_3_global",
+              "effectId": "SpeakiMaid_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "会心ダメージ",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "SpeakiMaid_aside_3_battle",
+              "effectId": "SpeakiMaid_aside_3_battle_e01",
+              "valueKind": "与ダメージ量増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "damageModifierCategory": "与ダメージ量",
+              "effectTarget": "味方全員",
+              "fixedValue": 15.0
+            }
+          ],
+          "description": "味方全員の敵への与ダメージ量を増加させる。"
+        }
+      }
     },
     "board": null
   },
@@ -28642,6 +29791,746 @@ const APOSTLE_LIBRARY = [
     "board": null
   },
   {
+    "id": "lion",
+    "name": "リオン",
+    "basic": {
+      "rarity": 3.0,
+      "personality": "憂鬱",
+      "race": "獣人",
+      "role": "守備",
+      "position": "前列",
+      "attackType": "物理",
+      "initialSp": 210.0,
+      "spRecoveryPerSecond": 30.0,
+      "baseAttackSpeed": 100.0,
+      "combatPowerCorrection": 0.25,
+      "combatPowerLowSkillCoefficient": 0.02,
+      "combatPowerHighSkillCoefficient": 0.02,
+      "combatPowerPassiveCoefficient": 0.02,
+      "combatPowerAsideCoefficient": 0.7
+    },
+    "statTypes": {
+      "hp": 5.0,
+      "atkP": 2.0,
+      "atkM": 0.0,
+      "defP": 5.0,
+      "defM": 5.0,
+      "crit": 3.0,
+      "critDmg": 3.0,
+      "critRes": 4.0,
+      "critDmgRes": 4.0
+    },
+    "skills": [
+      {
+        "effects": [
+          {
+            "effectId": "Lion_basic_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "敵",
+            "fixedValue": 80.0
+          },
+          {
+            "effectId": "Lion_basic_e02",
+            "valueKind": "ハンコの物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "conditionType": "対象状態スタック",
+            "conditionValue": "Lion_judgement>=3",
+            "condition": "対象の審判が3スタック",
+            "effectTarget": "敵",
+            "fixedValue": 160.0
+          }
+        ],
+        "skillId": "Lion_basic",
+        "skillType": "普通攻撃_基本",
+        "skillName": "基本攻撃",
+        "description": "裁きの槌を振り回し、敵に物理ダメージを与える。審判を3スタック所持している敵を攻撃すると、ハンコを落として物理ダメージを与える。\n審判：対象がリオンに与えるダメージ量が減少する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_enhanced_e01",
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 120.0
+          },
+          {
+            "effectId": "Lion_enhanced_e02",
+            "processGroupId": "Lion_enhanced_judgement",
+            "processOrder": 1.0,
+            "valueKind": "審判",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "effectStack": true,
+            "maxStack": 3.0,
+            "triggerType": "強化攻撃命中時",
+            "triggerSourceId": "Lion_enhanced_e01",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "命中した敵",
+            "reference": "Lion_judgement",
+            "fixedValue": 1.0
+          },
+          {
+            "effectId": "Lion_enhanced_e03",
+            "processGroupId": "Lion_enhanced_judgement",
+            "processOrder": 2.0,
+            "valueKind": "審判",
+            "valueClass": "持続時間",
+            "effectType": "固有状態",
+            "triggerType": "強化攻撃命中時",
+            "triggerSourceId": "Lion_enhanced_e01",
+            "condition": "強化攻撃命中時",
+            "effectTarget": "命中した敵",
+            "fixedValue": 15.0
+          }
+        ],
+        "skillId": "Lion_enhanced",
+        "skillType": "普通攻撃_強化",
+        "skillName": "基本攻撃",
+        "description": "3回目の攻撃ごとに裁きの槌を大きく振り下ろす。裁きの槌が命中した敵に範囲物理ダメージを与え、審判を付与する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。",
+        "triggerType": "n回ごと",
+        "triggerValue": 3.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_low_e01",
+            "processGroupId": "Lion_low_judgement",
+            "processOrder": 1.0,
+            "valueKind": "審判",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "effectStack": true,
+            "maxStack": 3.0,
+            "triggerType": "低学年スキル発動時",
+            "condition": "最大3スタック",
+            "effectTarget": "命中した敵",
+            "reference": "Lion_judgement",
+            "fixedValue": 1.0
+          },
+          {
+            "effectId": "Lion_low_e02",
+            "processGroupId": "Lion_low_judgement",
+            "processOrder": 2.0,
+            "valueKind": "審判",
+            "valueClass": "持続時間",
+            "effectType": "固有状態",
+            "triggerType": "低学年スキル発動時",
+            "condition": "最大3スタック",
+            "effectTarget": "命中した敵",
+            "fixedValue": 15.0
+          },
+          {
+            "effectId": "Lion_low_e03",
+            "processGroupId": "Lion_low_taunt",
+            "processOrder": 2.0,
+            "valueKind": "挑発",
+            "valueClass": "持続時間",
+            "effectType": "デバフ",
+            "triggerType": "低学年スキル発動時",
+            "effectTarget": "前方の敵",
+            "levels": {
+              "1": 4.0,
+              "2": 4.1,
+              "3": 4.2,
+              "4": 4.3,
+              "5": 4.4,
+              "6": 4.5,
+              "7": 4.6,
+              "8": 4.7,
+              "9": 4.8,
+              "10": 4.9,
+              "11": 5.0,
+              "12": 5.1,
+              "13": 5.2,
+              "14": 5.3,
+              "15": 5.4
+            }
+          },
+          {
+            "effectId": "Lion_low_e04",
+            "processGroupId": "Lion_low_taunt",
+            "processOrder": 1.0,
+            "valueKind": "挑発",
+            "valueClass": "状態付与",
+            "effectType": "デバフ",
+            "triggerType": "低学年スキル発動時",
+            "effectTarget": "前方の敵"
+          }
+        ],
+        "skillId": "Lion_low",
+        "skillType": "低学年",
+        "skillName": "有罪宣言",
+        "description": "前方の敵を叱りつけ、審判を付与して挑発する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_high_e01",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 1.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 200.0,
+              "2": 220.0,
+              "3": 240.0,
+              "4": 260.0,
+              "5": 280.0,
+              "6": 300.0,
+              "7": 320.0,
+              "8": 340.0,
+              "9": 360.0,
+              "10": 380.0,
+              "11": 400.0,
+              "12": 420.0,
+              "13": 440.0,
+              "14": 460.0,
+              "15": 480.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e02",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 2.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 200.0,
+              "2": 220.0,
+              "3": 240.0,
+              "4": 260.0,
+              "5": 280.0,
+              "6": 300.0,
+              "7": 320.0,
+              "8": 340.0,
+              "9": 360.0,
+              "10": 380.0,
+              "11": 400.0,
+              "12": 420.0,
+              "13": 440.0,
+              "14": 460.0,
+              "15": 480.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e03",
+            "processGroupId": "Lion_high_hits",
+            "processOrder": 3.0,
+            "valueKind": "物理ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 300.0,
+              "2": 330.0,
+              "3": 360.0,
+              "4": 390.0,
+              "5": 420.0,
+              "6": 450.0,
+              "7": 480.0,
+              "8": 510.0,
+              "9": 540.0,
+              "10": 570.0,
+              "11": 600.0,
+              "12": 630.0,
+              "13": 660.0,
+              "14": 690.0,
+              "15": 720.0
+            }
+          },
+          {
+            "effectId": "Lion_high_e04",
+            "valueKind": "シールド解除",
+            "valueClass": "解除",
+            "effectType": "デバフ",
+            "triggerType": "高学年スキル命中時",
+            "triggerSourceId": "Lion_high_e03",
+            "condition": "最後の一撃が命中した時",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 1.0
+          }
+        ],
+        "skillId": "Lion_high",
+        "skillType": "高学年",
+        "skillName": "即決審判",
+        "description": "裁きの槌を振り回し、敵に範囲物理ダメージを3回与える。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。",
+        "cooldownSeconds": 26.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Lion_passive_e01",
+            "processGroupId": "Lion_passive_invincibility",
+            "processOrder": 2.0,
+            "valueKind": "無敵",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "triggerType": "ウェーブ開始時",
+            "condition": "ウェーブ開始時",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 3.0,
+              "2": 3.3,
+              "3": 3.6,
+              "4": 3.9,
+              "5": 4.2,
+              "6": 4.5,
+              "7": 4.8,
+              "8": 5.1,
+              "9": 5.4,
+              "10": 5.7,
+              "11": 6.0,
+              "12": 6.3,
+              "13": 6.6,
+              "14": 6.9,
+              "15": 7.2
+            }
+          },
+          {
+            "effectId": "Lion_passive_e02",
+            "processGroupId": "Lion_passive_invincibility",
+            "processOrder": 1.0,
+            "valueKind": "無敵",
+            "valueClass": "状態付与",
+            "effectType": "バフ",
+            "triggerType": "ウェーブ開始時",
+            "effectTarget": "自身"
+          }
+        ],
+        "skillId": "Lion_passive",
+        "skillType": "パッシブ",
+        "skillName": "パッシブスキル",
+        "description": "ウェーブ開始時、一定時間自身に無敵を付与する。"
+      }
+    ],
+    "uniqueStates": [
+      {
+        "stateId": "Lion_judgement",
+        "name": "審判",
+        "category": "固有状態",
+        "valueType": "整数",
+        "scope": "対象単位",
+        "initialValue": 0.0,
+        "minValue": 0.0,
+        "maxValue": 3.0,
+        "step": 1.0,
+        "capBehavior": "上限で打ち止め",
+        "retention": "15秒",
+        "changeEventBasis": "対象への審判付与時",
+        "calculationSupportLevel": "未対応",
+        "notes": "1スタックにつき、対象がリオンに与えるダメージ量が15%減少する。強化攻撃・低学年・A2・愛用高学年で同じ対象のスタックを共有する。",
+        "ownerId": "lion"
+      }
+    ],
+    "favoriteCard": {
+      "name": "リオンのスフィンクスハンマー",
+      "kind": "遺物",
+      "levels": {
+        "1": [
+          {
+            "effects": [
+              {
+                "effectId": "Lion_favorite_1_e01",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 400.0,
+                  "2": 440.0,
+                  "3": 480.0,
+                  "4": 520.0,
+                  "5": 560.0,
+                  "6": 600.0,
+                  "7": 640.0,
+                  "8": 680.0,
+                  "9": 720.0,
+                  "10": 760.0,
+                  "11": 800.0,
+                  "12": 840.0,
+                  "13": 880.0,
+                  "14": 920.0,
+                  "15": 960.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e02",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 400.0,
+                  "2": 440.0,
+                  "3": 480.0,
+                  "4": 520.0,
+                  "5": 560.0,
+                  "6": 600.0,
+                  "7": 640.0,
+                  "8": 680.0,
+                  "9": 720.0,
+                  "10": 760.0,
+                  "11": 800.0,
+                  "12": 840.0,
+                  "13": 880.0,
+                  "14": 920.0,
+                  "15": 960.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e03",
+                "processGroupId": "Lion_favorite_1_hits",
+                "processOrder": 3.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "effectTarget": "範囲内の敵",
+                "levels": {
+                  "1": 500.0,
+                  "2": 550.0,
+                  "3": 600.0,
+                  "4": 650.0,
+                  "5": 700.0,
+                  "6": 750.0,
+                  "7": 800.0,
+                  "8": 850.0,
+                  "9": 900.0,
+                  "10": 950.0,
+                  "11": 1000.0,
+                  "12": 1050.0,
+                  "13": 1100.0,
+                  "14": 1150.0,
+                  "15": 1200.0
+                }
+              },
+              {
+                "effectId": "Lion_favorite_1_e04",
+                "processGroupId": "Lion_favorite_1_judgement",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "審判",
+                "valueClass": "状態付与",
+                "effectType": "固有状態",
+                "effectStack": true,
+                "maxStack": 3.0,
+                "triggerType": "高学年スキル命中時",
+                "condition": "各攻撃命中時",
+                "effectTarget": "命中した敵",
+                "reference": "Lion_judgement",
+                "fixedValue": 1.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e05",
+                "processGroupId": "Lion_favorite_1_judgement",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "審判",
+                "valueClass": "持続時間",
+                "effectType": "固有状態",
+                "triggerType": "高学年スキル命中時",
+                "condition": "各攻撃命中時",
+                "effectTarget": "命中した敵",
+                "fixedValue": 15.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e06",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 1.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "ミニハンコの物理ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 1500.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e07",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 2.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "被ダメージ量増加",
+                "valueClass": "倍率",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 50.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e08",
+                "processGroupId": "Lion_favorite_1_stamp",
+                "processOrder": 3.0,
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "被ダメージ量増加",
+                "valueClass": "持続時間",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "conditionType": "対象状態スタック",
+                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
+                "condition": "最後の一撃の審判を含めて対象が3スタック",
+                "effectTarget": "命中した敵",
+                "fixedValue": 6.0
+              },
+              {
+                "effectId": "Lion_favorite_1_e09",
+                "targetSkill": "高学年",
+                "targetSkillName": "即決審カン",
+                "valueKind": "シールド解除",
+                "valueClass": "解除",
+                "effectType": "デバフ",
+                "triggerType": "高学年スキル命中時",
+                "triggerSourceId": "Lion_favorite_1_e03",
+                "condition": "最後の一撃が命中した時",
+                "effectTarget": "範囲内の敵",
+                "fixedValue": 1.0
+              }
+            ],
+            "skillId": "Lion_favorite_1",
+            "skillName": "愛用Lv1",
+            "description": "愛用遺物高学年スキル：即決審カン\n裁きの槌を振り回し、敵に範囲物理ダメージを3回与え、命中するたびに審判を付与する。\n審判は最大3つまでスタックする。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。最後の一撃が命中した敵が、その攻撃で付与された審判を含めて3スタック所持している場合、ミニハンコを落として物理ダメージを与え、被ダメージ量を増加させる。\n審判：対象がリオンに与えるダメージ量が減少する。"
+          }
+        ],
+        "3": [
+          {
+            "effects": [
+              {
+                "effectId": "Lion_favorite_3_e01",
+                "targetSkill": "高学年",
+                "valueKind": "クールタイム減少",
+                "valueClass": "クールタイム",
+                "effectType": "クールタイム",
+                "effectTarget": "自身",
+                "fixedValue": 5.0
+              }
+            ],
+            "skillId": "Lion_favorite_3",
+            "skillName": "愛用Lv3",
+            "description": "リオンの高学年スキルのクールタイムが5秒減少する。"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "name": "ライオンシグナル",
+      "levels": {
+        "1": {
+          "name": "審判の時間",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e02",
+              "valueKind": "物理防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e03",
+              "valueKind": "魔法防御力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e04",
+              "valueKind": "会心抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Lion_aside_1",
+              "effectId": "Lion_aside_1_e05",
+              "valueKind": "会心ダメージ抵抗増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "戦闘時ステータス増加"
+        },
+        "2": {
+          "name": "ヒーローの正義ステッキ",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e01",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 1.0,
+              "valueKind": "HP回復",
+              "valueClass": "倍率",
+              "effectType": "回復",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "自身",
+              "reference": "自身の最大HP",
+              "fixedValue": 30.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e02",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 2.0,
+              "valueKind": "審判のハンマーの物理ダメージ",
+              "valueClass": "倍率",
+              "effectType": "攻撃",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "シールドが付与された敵",
+              "fixedValue": 666.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e03",
+              "processGroupId": "Lion_aside_2_counter",
+              "processOrder": 3.0,
+              "valueKind": "シールド解除",
+              "valueClass": "解除",
+              "effectType": "デバフ",
+              "triggerType": "敵がシールドを付与した時",
+              "condition": "敵がシールドを付与した時",
+              "effectTarget": "シールドが付与された敵",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e04",
+              "processGroupId": "Lion_aside_2_judgement",
+              "processOrder": 1.0,
+              "valueKind": "審判",
+              "valueClass": "状態付与",
+              "effectType": "固有状態",
+              "effectStack": true,
+              "maxStack": 3.0,
+              "triggerType": "直接攻撃命中時",
+              "triggerSourceId": "Lion_aside_2_e02",
+              "condition": "審判のハンマー命中時",
+              "effectTarget": "命中した敵",
+              "reference": "Lion_judgement",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e05",
+              "processGroupId": "Lion_aside_2_judgement",
+              "processOrder": 2.0,
+              "valueKind": "審判",
+              "valueClass": "持続時間",
+              "effectType": "固有状態",
+              "triggerType": "直接攻撃命中時",
+              "triggerSourceId": "Lion_aside_2_e02",
+              "condition": "審判のハンマー命中時",
+              "effectTarget": "命中した敵",
+              "fixedValue": 15.0
+            },
+            {
+              "skillId": "Lion_aside_2",
+              "effectId": "Lion_aside_2_e06",
+              "valueKind": "審判のハンマー",
+              "valueClass": "クールタイム",
+              "effectType": "クールタイム",
+              "triggerType": "敵がシールドを付与した時",
+              "effectTarget": "自身",
+              "fixedValue": 10.0
+            }
+          ],
+          "description": "敵がシールドを付与すると自身のHPを回復し、シールドが付与された敵に審判のハンマーを振り下ろしてシールドを1個解除する。審判のハンマーは敵に物理ダメージを与え、審判を付与する。\n審判：対象がリオンに与えるダメージ量が減少する。"
+        },
+        "3": {
+          "name": "ヒーローのホープ",
+          "stats": [
+            {
+              "skillId": "Lion_aside_3_global",
+              "effectId": "Lion_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "HP",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Lion_aside_3_global",
+              "effectId": "Lion_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "物理防御力",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Lion_aside_3_battle",
+              "effectId": "Lion_aside_3_battle_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 7.2
+            },
+            {
+              "skillId": "Lion_aside_3_battle",
+              "effectId": "Lion_aside_3_battle_e02",
+              "valueKind": "被ダメージ量減少",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 4.5
+            }
+          ],
+          "description": "味方全員の最大HPを増加させ、味方全員の敵からの被ダメージ量を減少させる。"
+        }
+      }
+    },
+    "board": null
+  },
+  {
     "id": "risty",
     "name": "リスティ",
     "basic": {
@@ -32670,7 +34559,7 @@ const APOSTLE_LIBRARY = [
               "fixedValue": 6.0
             }
           ],
-          "description": "着用者の最大HP、物理防御力、魔法防御力、会心抵抗、会心ダメージ抵抗が増加する。"
+          "description": "戦闘時ステータス増加"
         },
         "2": {
           "name": "神々しいトンカツ",
@@ -33343,1318 +35232,6 @@ const APOSTLE_LIBRARY = [
             }
           ],
           "description": "後列の味方の敵への与ダメージ量を増加させ、後列の味方の敵からの被ダメージ量を減少させる。"
-        }
-      }
-    },
-    "board": null
-  },
-  {
-    "id": "speakimaid",
-    "name": "スピッキー(メイド)",
-    "basic": {
-      "rarity": 3.0,
-      "personality": "活発",
-      "race": "幽霊",
-      "role": "攻撃",
-      "position": "後列",
-      "attackType": "魔法",
-      "initialSp": 220.0,
-      "spRecoveryPerSecond": 40.0,
-      "baseAttackSpeed": 135.0,
-      "combatPowerCorrection": 0.4,
-      "combatPowerLowSkillCoefficient": 0.02,
-      "combatPowerHighSkillCoefficient": 0.02,
-      "combatPowerPassiveCoefficient": 0.02,
-      "combatPowerAsideCoefficient": 0.7
-    },
-    "statTypes": {
-      "hp": 3.0,
-      "atkP": 0.0,
-      "atkM": 4.0,
-      "defP": 3.0,
-      "defM": 3.0,
-      "crit": 4.0,
-      "critDmg": 4.0,
-      "critRes": 2.0,
-      "critDmgRes": 2.0
-    },
-    "skills": [
-      {
-        "effects": [
-          {
-            "effectId": "SpeakiMaid_basic_e01",
-            "valueKind": "魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "敵",
-            "fixedValue": 125.0
-          }
-        ],
-        "skillId": "SpeakiMaid_basic",
-        "skillType": "普通攻撃_基本",
-        "skillName": "基本攻撃",
-        "description": "壊れた掃除機でガラクタを飛ばして敵に魔法ダメージを与える。"
-      },
-      {
-        "effects": [
-          {
-            "effectId": "SpeakiMaid_enhanced_e01",
-            "valueKind": "総魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "前方の敵",
-            "fixedValue": 250.0
-          }
-        ],
-        "skillId": "SpeakiMaid_enhanced",
-        "skillType": "普通攻撃_強化",
-        "skillName": "基本攻撃",
-        "description": "一定の確率で掃除機を作動させ、前方の敵に範囲魔法ダメージを3回与える。"
-      },
-      {
-        "effects": [
-          {
-            "effectId": "SpeakiMaid_low_e01",
-            "valueKind": "魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "condition": "チラシ",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 180.0,
-              "2": 200.0,
-              "3": 220.0,
-              "4": 240.0,
-              "5": 260.0,
-              "6": 280.0,
-              "7": 300.0,
-              "8": 320.0,
-              "9": 340.0,
-              "10": 360.0,
-              "11": 380.0,
-              "12": 400.0,
-              "13": 420.0,
-              "14": 440.0,
-              "15": 460.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e02",
-            "valueKind": "SP減少",
-            "valueClass": "固定値",
-            "effectType": "デバフ",
-            "condition": "チラシ",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 50.0,
-              "2": 50.0,
-              "3": 50.0,
-              "4": 50.0,
-              "5": 50.0,
-              "6": 50.0,
-              "7": 50.0,
-              "8": 50.0,
-              "9": 50.0,
-              "10": 50.0,
-              "11": 50.0,
-              "12": 50.0,
-              "13": 50.0,
-              "14": 50.0,
-              "15": 50.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e03",
-            "valueKind": "魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "condition": "キャンディ",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 180.0,
-              "2": 200.0,
-              "3": 220.0,
-              "4": 240.0,
-              "5": 260.0,
-              "6": 280.0,
-              "7": 300.0,
-              "8": 320.0,
-              "9": 340.0,
-              "10": 360.0,
-              "11": 380.0,
-              "12": 400.0,
-              "13": 420.0,
-              "14": 440.0,
-              "15": 460.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e04",
-            "valueKind": "被ダメージ量増加",
-            "valueClass": "倍率",
-            "effectType": "デバフ",
-            "condition": "キャンディ",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 15.0,
-              "2": 15.0,
-              "3": 15.0,
-              "4": 15.0,
-              "5": 15.0,
-              "6": 15.0,
-              "7": 15.0,
-              "8": 15.0,
-              "9": 15.0,
-              "10": 15.0,
-              "11": 15.0,
-              "12": 15.0,
-              "13": 15.0,
-              "14": 15.0,
-              "15": 15.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e05",
-            "valueKind": "被ダメージ量増加",
-            "valueClass": "持続時間",
-            "effectType": "デバフ",
-            "condition": "キャンディ",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 6.0,
-              "2": 6.0,
-              "3": 6.0,
-              "4": 6.0,
-              "5": 6.0,
-              "6": 6.0,
-              "7": 6.0,
-              "8": 6.0,
-              "9": 6.0,
-              "10": 6.0,
-              "11": 6.0,
-              "12": 6.0,
-              "13": 6.0,
-              "14": 6.0,
-              "15": 6.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e06",
-            "valueKind": "魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "condition": "かぼちゃ落下",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 180.0,
-              "2": 200.0,
-              "3": 220.0,
-              "4": 240.0,
-              "5": 260.0,
-              "6": 280.0,
-              "7": 300.0,
-              "8": 320.0,
-              "9": 340.0,
-              "10": 360.0,
-              "11": 380.0,
-              "12": 400.0,
-              "13": 420.0,
-              "14": 440.0,
-              "15": 460.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e07",
-            "valueKind": "魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "condition": "かぼちゃ爆発",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 360.0,
-              "2": 380.0,
-              "3": 400.0,
-              "4": 420.0,
-              "5": 440.0,
-              "6": 460.0,
-              "7": 480.0,
-              "8": 500.0,
-              "9": 520.0,
-              "10": 540.0,
-              "11": 560.0,
-              "12": 580.0,
-              "13": 600.0,
-              "14": 620.0,
-              "15": 640.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_low_e08",
-            "valueKind": "気絶",
-            "valueClass": "持続時間",
-            "effectType": "デバフ",
-            "condition": "かぼちゃ爆発",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 3.0,
-              "2": 3.0,
-              "3": 3.0,
-              "4": 3.0,
-              "5": 3.0,
-              "6": 3.0,
-              "7": 3.0,
-              "8": 3.0,
-              "9": 3.0,
-              "10": 3.0,
-              "11": 3.0,
-              "12": 3.0,
-              "13": 3.0,
-              "14": 3.0,
-              "15": 3.0
-            }
-          }
-        ],
-        "skillId": "SpeakiMaid_low",
-        "skillType": "低学年",
-        "skillName": "綺麗になったら、やることがないよ！",
-        "description": "壊れた掃除機で3種類のガラクタのうち1つを前方の敵に飛ばす。ガラクタは発動するたびに決められた順番で変わり、それぞれ異なる効果を発動する。\n1つ目：チラシを飛ばして範囲魔法ダメージを与え、SPを減少させる。\n2つ目：キャンディを飛ばして範囲魔法ダメージを与え、被ダメージ量を増加させる。\n3つ目：かぼちゃを空中に打ち上げて前方に落とし、範囲魔法ダメージを与える。落下したかぼちゃは爆発してより大きなダメージを与え、気絶を付与する。\n気絶：行動不能状態になる。"
-      },
-      {
-        "effects": [
-          {
-            "effectId": "SpeakiMaid_high_e01",
-            "valueKind": "総魔法ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "ランダムな敵",
-            "levels": {
-              "1": 1200.0,
-              "2": 1400.0,
-              "3": 1600.0,
-              "4": 1800.0,
-              "5": 2000.0,
-              "6": 2200.0,
-              "7": 2400.0,
-              "8": 2600.0,
-              "9": 2800.0,
-              "10": 3000.0,
-              "11": 3200.0,
-              "12": 3400.0,
-              "13": 3600.0,
-              "14": 3800.0,
-              "15": 4000.0
-            }
-          }
-        ],
-        "skillId": "SpeakiMaid_high",
-        "skillType": "高学年",
-        "skillName": "ターボクリーンモードォォ！",
-        "description": "暴走する掃除機に引きずり回され、ランダムな敵に合計5回の魔法ダメージを与える。スキル発動で敵に進入した後は敵の目標対象にならず、無敵状態になる。\n無敵：全てのダメージ及びデバフの免疫を得る。",
-        "cooldownSeconds": 24.0
-      },
-      {
-        "effects": [
-          {
-            "effectId": "SpeakiMaid_passive_e01",
-            "valueKind": "魔法攻撃力増加",
-            "valueClass": "倍率",
-            "effectType": "バフ",
-            "maxStack": 5.0,
-            "condition": "低学年・高学年の命中時",
-            "effectTarget": "自身",
-            "levels": {
-              "1": 10.0,
-              "2": 11.0,
-              "3": 12.0,
-              "4": 13.0,
-              "5": 14.0,
-              "6": 15.0,
-              "7": 16.0,
-              "8": 17.0,
-              "9": 18.0,
-              "10": 19.0,
-              "11": 20.0,
-              "12": 21.0,
-              "13": 22.0,
-              "14": 23.0,
-              "15": 24.0
-            }
-          },
-          {
-            "effectId": "SpeakiMaid_passive_e02",
-            "valueKind": "魔法攻撃力増加",
-            "valueClass": "持続時間",
-            "effectType": "バフ",
-            "condition": "低学年・高学年の命中時",
-            "effectTarget": "自身",
-            "levels": {
-              "1": 8.0,
-              "2": 8.0,
-              "3": 8.0,
-              "4": 8.0,
-              "5": 8.0,
-              "6": 8.0,
-              "7": 8.0,
-              "8": 8.0,
-              "9": 8.0,
-              "10": 8.0,
-              "11": 8.0,
-              "12": 8.0,
-              "13": 8.0,
-              "14": 8.0,
-              "15": 8.0
-            }
-          }
-        ],
-        "skillId": "SpeakiMaid_passive",
-        "skillType": "パッシブ",
-        "skillName": "パッシブスキル",
-        "description": "低学年スキルおよび高学年スキルが敵に命中するたびに、一定時間自身の攻撃力が増加する。攻撃力増加効果は最大5回までスタック可能。"
-      }
-    ],
-    "favoriteCard": {
-      "name": "クレープの壊れた掃除機",
-      "kind": "遺物",
-      "levels": {
-        "1": [
-          {
-            "effects": [
-              {
-                "effectId": "SpeakiMaid_favorite_1_ally_atk_e01",
-                "processGroupId": "SpeakiMaid_favorite_1_ally_atk",
-                "processOrder": 1.0,
-                "targetSkill": "SpeakiMaid_passive",
-                "valueKind": "攻撃力増加",
-                "valueClass": "倍率",
-                "effectType": "バフ",
-                "condition": "低学年・高学年の命中時",
-                "effectTarget": "自身以外の味方使徒全員",
-                "levels": {
-                  "1": 5.0,
-                  "2": 5.5,
-                  "3": 6.0,
-                  "4": 6.5,
-                  "5": 7.0,
-                  "6": 7.5,
-                  "7": 8.0,
-                  "8": 8.5,
-                  "9": 9.0,
-                  "10": 9.5,
-                  "11": 10.0,
-                  "12": 10.5,
-                  "13": 11.0,
-                  "14": 11.5,
-                  "15": 12.0
-                }
-              },
-              {
-                "effectId": "SpeakiMaid_favorite_1_ally_atk_e02",
-                "processGroupId": "SpeakiMaid_favorite_1_ally_atk",
-                "processOrder": 2.0,
-                "targetSkill": "SpeakiMaid_passive",
-                "valueKind": "攻撃力増加",
-                "valueClass": "持続時間",
-                "effectType": "バフ",
-                "condition": "低学年・高学年の命中時",
-                "effectTarget": "自身以外の味方使徒全員",
-                "fixedValue": 8.0
-              }
-            ],
-            "skillId": "SpeakiMaid_favorite_1",
-            "skillName": "愛用Lv1",
-            "description": "愛用遺物スキル：パッシブスキル\n低学年スキルおよび高学年スキルが敵に命中するたびに、一定時間自身の攻撃力が増加し、自身を除く味方使徒全員の攻撃力を一定割合増加させる。\n攻撃力増加効果は最大5回までスタック可能。"
-          }
-        ],
-        "3": [
-          {
-            "effects": [
-              {
-                "effectId": "SpeakiMaid_favorite_3_e01",
-                "valueKind": "魔法攻撃力増加",
-                "valueClass": "倍率",
-                "effectType": "バフ",
-                "effectTarget": "自身",
-                "fixedValue": 9.0
-              },
-              {
-                "effectId": "SpeakiMaid_favorite_3_e02",
-                "valueKind": "会心増加",
-                "valueClass": "倍率",
-                "effectType": "バフ",
-                "effectTarget": "自身",
-                "fixedValue": 9.0
-              },
-              {
-                "effectId": "SpeakiMaid_favorite_3_e03",
-                "valueKind": "会心ダメージ増加",
-                "valueClass": "倍率",
-                "effectType": "バフ",
-                "effectTarget": "自身",
-                "fixedValue": 9.0
-              }
-            ],
-            "skillId": "SpeakiMaid_favorite_3",
-            "skillName": "愛用Lv3",
-            "description": "スピッキー(メイド)の魔法攻撃力、会心、会心ダメージが9%増加する。"
-          }
-        ]
-      }
-    },
-    "aside": {
-      "name": "世界一きれいなかぼちゃ",
-      "levels": {
-        "1": {
-          "name": "世界一清潔なかぼちゃ",
-          "stats": [],
-          "effects": [
-            {
-              "skillId": "SpeakiMaid_aside_1",
-              "effectId": "SpeakiMaid_aside_1_e01",
-              "valueKind": "最大HP増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_1",
-              "effectId": "SpeakiMaid_aside_1_e02",
-              "valueKind": "魔法攻撃力増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_1",
-              "effectId": "SpeakiMaid_aside_1_e03",
-              "valueKind": "会心増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_1",
-              "effectId": "SpeakiMaid_aside_1_e04",
-              "valueKind": "会心ダメージ増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            }
-          ],
-          "description": "戦闘時ステータス増加"
-        },
-        "2": {
-          "name": "自動掃除モードですよぉ！",
-          "stats": [],
-          "effects": [
-            {
-              "skillId": "SpeakiMaid_aside_2",
-              "effectId": "SpeakiMaid_aside_2_e01",
-              "valueKind": "被ダメージ量減少",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "condition": "低学年スキル命中時",
-              "effectTarget": "自身・低学年スキルが命中した味方",
-              "fixedValue": 24.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_2",
-              "effectId": "SpeakiMaid_aside_2_e02",
-              "valueKind": "与ダメージ量増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "damageModifierCategory": "与ダメージ量",
-              "attackCategory": "高学年スキル",
-              "effectTarget": "自身",
-              "fixedValue": 25.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_2",
-              "effectId": "SpeakiMaid_aside_2_e03",
-              "valueKind": "高学年クールタイム短縮",
-              "valueClass": "固定値",
-              "effectType": "バフ",
-              "condition": "高学年スキルで敵を倒した時",
-              "effectTarget": "自身",
-              "fixedValue": 4.0
-            }
-          ],
-          "description": "低学年スキル使用時、命中した味方使徒と自身の被ダメージ量が一定時間減少する。\n高学年スキルダメージ量が増加し、高学年スキルで敵を倒すたびに、現在の高学年スキルのクールタイムが即時減少する。"
-        },
-        "3": {
-          "name": "大掃除の日",
-          "stats": [
-            {
-              "skillId": "SpeakiMaid_aside_3_global",
-              "effectId": "SpeakiMaid_aside_3_global_e01",
-              "statApplyTo": "全体",
-              "statName": "会心",
-              "increaseP": 3.0
-            },
-            {
-              "skillId": "SpeakiMaid_aside_3_global",
-              "effectId": "SpeakiMaid_aside_3_global_e02",
-              "statApplyTo": "全体",
-              "statName": "会心ダメージ",
-              "increaseP": 3.0
-            }
-          ],
-          "effects": [
-            {
-              "skillId": "SpeakiMaid_aside_3_battle",
-              "effectId": "SpeakiMaid_aside_3_battle_e01",
-              "valueKind": "与ダメージ量増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "damageModifierCategory": "与ダメージ量",
-              "effectTarget": "味方全員",
-              "fixedValue": 15.0
-            }
-          ],
-          "description": "味方全員の敵への与ダメージ量を増加させる。"
-        }
-      }
-    },
-    "board": null
-  },
-  {
-    "id": "lion",
-    "name": "リオン",
-    "basic": {
-      "rarity": 3.0,
-      "personality": "憂鬱",
-      "race": "獣人",
-      "role": "守備",
-      "position": "前列",
-      "attackType": "物理",
-      "initialSp": 210.0,
-      "spRecoveryPerSecond": 30.0,
-      "baseAttackSpeed": 100.0,
-      "combatPowerCorrection": 0.25,
-      "combatPowerLowSkillCoefficient": 0.02,
-      "combatPowerHighSkillCoefficient": 0.02,
-      "combatPowerPassiveCoefficient": 0.02,
-      "combatPowerAsideCoefficient": 0.7
-    },
-    "statTypes": {
-      "hp": 5.0,
-      "atkP": 2.0,
-      "atkM": 0.0,
-      "defP": 5.0,
-      "defM": 5.0,
-      "crit": 3.0,
-      "critDmg": 3.0,
-      "critRes": 4.0,
-      "critDmgRes": 4.0
-    },
-    "skills": [
-      {
-        "effects": [
-          {
-            "effectId": "Lion_basic_e01",
-            "valueKind": "物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "敵",
-            "fixedValue": 80.0
-          },
-          {
-            "effectId": "Lion_basic_e02",
-            "valueKind": "ハンコの物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "conditionType": "対象状態スタック",
-            "conditionValue": "Lion_judgement>=3",
-            "condition": "対象の審判が3スタック",
-            "effectTarget": "敵",
-            "fixedValue": 160.0
-          }
-        ],
-        "skillId": "Lion_basic",
-        "skillType": "普通攻撃_基本",
-        "skillName": "基本攻撃",
-        "description": "裁きの槌を振り回し、敵に物理ダメージを与える。審判を3スタック所持している敵を攻撃すると、ハンコを落として物理ダメージを与える。\n審判：対象がリオンに与えるダメージ量が減少する。"
-      },
-      {
-        "effects": [
-          {
-            "effectId": "Lion_enhanced_e01",
-            "valueKind": "物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "範囲内の敵",
-            "fixedValue": 120.0
-          },
-          {
-            "effectId": "Lion_enhanced_e02",
-            "processGroupId": "Lion_enhanced_judgement",
-            "processOrder": 1.0,
-            "valueKind": "審判",
-            "valueClass": "状態付与",
-            "effectType": "固有状態",
-            "effectStack": true,
-            "maxStack": 3.0,
-            "triggerType": "強化攻撃命中時",
-            "triggerSourceId": "Lion_enhanced_e01",
-            "condition": "強化攻撃命中時",
-            "effectTarget": "命中した敵",
-            "reference": "Lion_judgement",
-            "fixedValue": 1.0
-          },
-          {
-            "effectId": "Lion_enhanced_e03",
-            "processGroupId": "Lion_enhanced_judgement",
-            "processOrder": 2.0,
-            "valueKind": "審判",
-            "valueClass": "持続時間",
-            "effectType": "固有状態",
-            "triggerType": "強化攻撃命中時",
-            "triggerSourceId": "Lion_enhanced_e01",
-            "condition": "強化攻撃命中時",
-            "effectTarget": "命中した敵",
-            "fixedValue": 15.0
-          }
-        ],
-        "skillId": "Lion_enhanced",
-        "skillType": "普通攻撃_強化",
-        "skillName": "基本攻撃",
-        "description": "3回目の攻撃ごとに裁きの槌を大きく振り下ろす。裁きの槌が命中した敵に範囲物理ダメージを与え、審判を付与する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。",
-        "triggerType": "n回ごと",
-        "triggerValue": 3.0
-      },
-      {
-        "effects": [
-          {
-            "effectId": "Lion_low_e01",
-            "processGroupId": "Lion_low_judgement",
-            "processOrder": 1.0,
-            "valueKind": "審判",
-            "valueClass": "状態付与",
-            "effectType": "固有状態",
-            "effectStack": true,
-            "maxStack": 3.0,
-            "triggerType": "低学年スキル発動時",
-            "condition": "最大3スタック",
-            "effectTarget": "命中した敵",
-            "reference": "Lion_judgement",
-            "fixedValue": 1.0
-          },
-          {
-            "effectId": "Lion_low_e02",
-            "processGroupId": "Lion_low_judgement",
-            "processOrder": 2.0,
-            "valueKind": "審判",
-            "valueClass": "持続時間",
-            "effectType": "固有状態",
-            "triggerType": "低学年スキル発動時",
-            "condition": "最大3スタック",
-            "effectTarget": "命中した敵",
-            "fixedValue": 15.0
-          },
-          {
-            "effectId": "Lion_low_e03",
-            "processGroupId": "Lion_low_taunt",
-            "processOrder": 2.0,
-            "valueKind": "挑発",
-            "valueClass": "持続時間",
-            "effectType": "デバフ",
-            "triggerType": "低学年スキル発動時",
-            "effectTarget": "前方の敵",
-            "levels": {
-              "1": 4.0,
-              "2": 4.1,
-              "3": 4.2,
-              "4": 4.3,
-              "5": 4.4,
-              "6": 4.5,
-              "7": 4.6,
-              "8": 4.7,
-              "9": 4.8,
-              "10": 4.9,
-              "11": 5.0,
-              "12": 5.1,
-              "13": 5.2,
-              "14": 5.3,
-              "15": 5.4
-            }
-          },
-          {
-            "effectId": "Lion_low_e04",
-            "processGroupId": "Lion_low_taunt",
-            "processOrder": 1.0,
-            "valueKind": "挑発",
-            "valueClass": "状態付与",
-            "effectType": "デバフ",
-            "triggerType": "低学年スキル発動時",
-            "effectTarget": "前方の敵"
-          }
-        ],
-        "skillId": "Lion_low",
-        "skillType": "低学年",
-        "skillName": "有罪宣言",
-        "description": "前方の敵を叱りつけ、審判を付与して挑発する。\n審判は最大3つまでスタックする。\n審判：対象がリオンに与えるダメージ量が減少する。\n挑発：挑発した対象を基本攻撃で攻撃する。"
-      },
-      {
-        "effects": [
-          {
-            "effectId": "Lion_high_e01",
-            "processGroupId": "Lion_high_hits",
-            "processOrder": 1.0,
-            "valueKind": "物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 200.0,
-              "2": 220.0,
-              "3": 240.0,
-              "4": 260.0,
-              "5": 280.0,
-              "6": 300.0,
-              "7": 320.0,
-              "8": 340.0,
-              "9": 360.0,
-              "10": 380.0,
-              "11": 400.0,
-              "12": 420.0,
-              "13": 440.0,
-              "14": 460.0,
-              "15": 480.0
-            }
-          },
-          {
-            "effectId": "Lion_high_e02",
-            "processGroupId": "Lion_high_hits",
-            "processOrder": 2.0,
-            "valueKind": "物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 200.0,
-              "2": 220.0,
-              "3": 240.0,
-              "4": 260.0,
-              "5": 280.0,
-              "6": 300.0,
-              "7": 320.0,
-              "8": 340.0,
-              "9": 360.0,
-              "10": 380.0,
-              "11": 400.0,
-              "12": 420.0,
-              "13": 440.0,
-              "14": 460.0,
-              "15": 480.0
-            }
-          },
-          {
-            "effectId": "Lion_high_e03",
-            "processGroupId": "Lion_high_hits",
-            "processOrder": 3.0,
-            "valueKind": "物理ダメージ",
-            "valueClass": "倍率",
-            "effectType": "攻撃",
-            "effectTarget": "範囲内の敵",
-            "levels": {
-              "1": 300.0,
-              "2": 330.0,
-              "3": 360.0,
-              "4": 390.0,
-              "5": 420.0,
-              "6": 450.0,
-              "7": 480.0,
-              "8": 510.0,
-              "9": 540.0,
-              "10": 570.0,
-              "11": 600.0,
-              "12": 630.0,
-              "13": 660.0,
-              "14": 690.0,
-              "15": 720.0
-            }
-          },
-          {
-            "effectId": "Lion_high_e04",
-            "valueKind": "シールド解除",
-            "valueClass": "解除",
-            "effectType": "デバフ",
-            "triggerType": "高学年スキル命中時",
-            "triggerSourceId": "Lion_high_e03",
-            "condition": "最後の一撃が命中した時",
-            "effectTarget": "範囲内の敵",
-            "fixedValue": 1.0
-          }
-        ],
-        "skillId": "Lion_high",
-        "skillType": "高学年",
-        "skillName": "即決審判",
-        "description": "裁きの槌を振り回し、敵に範囲物理ダメージを3回与える。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。",
-        "cooldownSeconds": 26.0
-      },
-      {
-        "effects": [
-          {
-            "effectId": "Lion_passive_e01",
-            "processGroupId": "Lion_passive_invincibility",
-            "processOrder": 2.0,
-            "valueKind": "無敵",
-            "valueClass": "持続時間",
-            "effectType": "バフ",
-            "triggerType": "ウェーブ開始時",
-            "condition": "ウェーブ開始時",
-            "effectTarget": "自身",
-            "levels": {
-              "1": 3.0,
-              "2": 3.3,
-              "3": 3.6,
-              "4": 3.9,
-              "5": 4.2,
-              "6": 4.5,
-              "7": 4.8,
-              "8": 5.1,
-              "9": 5.4,
-              "10": 5.7,
-              "11": 6.0,
-              "12": 6.3,
-              "13": 6.6,
-              "14": 6.9,
-              "15": 7.2
-            }
-          },
-          {
-            "effectId": "Lion_passive_e02",
-            "processGroupId": "Lion_passive_invincibility",
-            "processOrder": 1.0,
-            "valueKind": "無敵",
-            "valueClass": "状態付与",
-            "effectType": "バフ",
-            "triggerType": "ウェーブ開始時",
-            "effectTarget": "自身"
-          }
-        ],
-        "skillId": "Lion_passive",
-        "skillType": "パッシブ",
-        "skillName": "パッシブスキル",
-        "description": "ウェーブ開始時、一定時間自身に無敵を付与する。\n無敵：全てのダメージ及びデバフの免疫を得る。"
-      }
-    ],
-    "uniqueStates": [
-      {
-        "stateId": "Lion_judgement",
-        "name": "審判",
-        "category": "固有状態",
-        "valueType": "整数",
-        "scope": "対象単位",
-        "initialValue": 0.0,
-        "minValue": 0.0,
-        "maxValue": 3.0,
-        "step": 1.0,
-        "capBehavior": "上限で打ち止め",
-        "retention": "15秒",
-        "changeEventBasis": "対象への審判付与時",
-        "calculationSupportLevel": "未対応",
-        "notes": "1スタックにつき、対象がリオンに与えるダメージ量が15%減少する。強化攻撃・低学年・A2・愛用高学年で同じ対象のスタックを共有する。",
-        "ownerId": "lion"
-      }
-    ],
-    "favoriteCard": {
-      "name": "リオンのスフィンクスハンマー",
-      "kind": "遺物",
-      "levels": {
-        "1": [
-          {
-            "effects": [
-              {
-                "effectId": "Lion_favorite_1_e01",
-                "processGroupId": "Lion_favorite_1_hits",
-                "processOrder": 1.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "物理ダメージ",
-                "valueClass": "倍率",
-                "effectType": "攻撃",
-                "effectTarget": "範囲内の敵",
-                "levels": {
-                  "1": 400.0,
-                  "2": 440.0,
-                  "3": 480.0,
-                  "4": 520.0,
-                  "5": 560.0,
-                  "6": 600.0,
-                  "7": 640.0,
-                  "8": 680.0,
-                  "9": 720.0,
-                  "10": 760.0,
-                  "11": 800.0,
-                  "12": 840.0,
-                  "13": 880.0,
-                  "14": 920.0,
-                  "15": 960.0
-                }
-              },
-              {
-                "effectId": "Lion_favorite_1_e02",
-                "processGroupId": "Lion_favorite_1_hits",
-                "processOrder": 2.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "物理ダメージ",
-                "valueClass": "倍率",
-                "effectType": "攻撃",
-                "effectTarget": "範囲内の敵",
-                "levels": {
-                  "1": 400.0,
-                  "2": 440.0,
-                  "3": 480.0,
-                  "4": 520.0,
-                  "5": 560.0,
-                  "6": 600.0,
-                  "7": 640.0,
-                  "8": 680.0,
-                  "9": 720.0,
-                  "10": 760.0,
-                  "11": 800.0,
-                  "12": 840.0,
-                  "13": 880.0,
-                  "14": 920.0,
-                  "15": 960.0
-                }
-              },
-              {
-                "effectId": "Lion_favorite_1_e03",
-                "processGroupId": "Lion_favorite_1_hits",
-                "processOrder": 3.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "物理ダメージ",
-                "valueClass": "倍率",
-                "effectType": "攻撃",
-                "effectTarget": "範囲内の敵",
-                "levels": {
-                  "1": 500.0,
-                  "2": 550.0,
-                  "3": 600.0,
-                  "4": 650.0,
-                  "5": 700.0,
-                  "6": 750.0,
-                  "7": 800.0,
-                  "8": 850.0,
-                  "9": 900.0,
-                  "10": 950.0,
-                  "11": 1000.0,
-                  "12": 1050.0,
-                  "13": 1100.0,
-                  "14": 1150.0,
-                  "15": 1200.0
-                }
-              },
-              {
-                "effectId": "Lion_favorite_1_e04",
-                "processGroupId": "Lion_favorite_1_judgement",
-                "processOrder": 1.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "審判",
-                "valueClass": "状態付与",
-                "effectType": "固有状態",
-                "effectStack": true,
-                "maxStack": 3.0,
-                "triggerType": "高学年スキル命中時",
-                "condition": "各攻撃命中時",
-                "effectTarget": "命中した敵",
-                "reference": "Lion_judgement",
-                "fixedValue": 1.0
-              },
-              {
-                "effectId": "Lion_favorite_1_e05",
-                "processGroupId": "Lion_favorite_1_judgement",
-                "processOrder": 2.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "審判",
-                "valueClass": "持続時間",
-                "effectType": "固有状態",
-                "triggerType": "高学年スキル命中時",
-                "condition": "各攻撃命中時",
-                "effectTarget": "命中した敵",
-                "fixedValue": 15.0
-              },
-              {
-                "effectId": "Lion_favorite_1_e06",
-                "processGroupId": "Lion_favorite_1_stamp",
-                "processOrder": 1.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "ミニハンコの物理ダメージ",
-                "valueClass": "倍率",
-                "effectType": "攻撃",
-                "triggerType": "高学年スキル命中時",
-                "triggerSourceId": "Lion_favorite_1_e03",
-                "conditionType": "対象状態スタック",
-                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
-                "condition": "最後の一撃の審判を含めて対象が3スタック",
-                "effectTarget": "命中した敵",
-                "fixedValue": 1500.0
-              },
-              {
-                "effectId": "Lion_favorite_1_e07",
-                "processGroupId": "Lion_favorite_1_stamp",
-                "processOrder": 2.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "被ダメージ量増加",
-                "valueClass": "倍率",
-                "effectType": "デバフ",
-                "triggerType": "高学年スキル命中時",
-                "triggerSourceId": "Lion_favorite_1_e03",
-                "conditionType": "対象状態スタック",
-                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
-                "condition": "最後の一撃の審判を含めて対象が3スタック",
-                "effectTarget": "命中した敵",
-                "fixedValue": 50.0
-              },
-              {
-                "effectId": "Lion_favorite_1_e08",
-                "processGroupId": "Lion_favorite_1_stamp",
-                "processOrder": 3.0,
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "被ダメージ量増加",
-                "valueClass": "持続時間",
-                "effectType": "デバフ",
-                "triggerType": "高学年スキル命中時",
-                "triggerSourceId": "Lion_favorite_1_e03",
-                "conditionType": "対象状態スタック",
-                "conditionValue": "Lion_judgement>=3（最後の一撃で付与した審判を含む）",
-                "condition": "最後の一撃の審判を含めて対象が3スタック",
-                "effectTarget": "命中した敵",
-                "fixedValue": 6.0
-              },
-              {
-                "effectId": "Lion_favorite_1_e09",
-                "targetSkill": "高学年",
-                "targetSkillName": "即決審カン",
-                "valueKind": "シールド解除",
-                "valueClass": "解除",
-                "effectType": "デバフ",
-                "triggerType": "高学年スキル命中時",
-                "triggerSourceId": "Lion_favorite_1_e03",
-                "condition": "最後の一撃が命中した時",
-                "effectTarget": "範囲内の敵",
-                "fixedValue": 1.0
-              }
-            ],
-            "skillId": "Lion_favorite_1",
-            "skillName": "愛用Lv1",
-            "description": "愛用遺物高学年スキル：即決審カン\n裁きの槌を振り回し、敵に範囲物理ダメージを3回与え、命中するたびに審判を付与する。\n審判は最大3つまでスタックする。\n最後の一撃は敵のシールドを1個解除し、より大きなダメージを与える。最後の一撃が命中した敵が、その攻撃で付与された審判を含めて3スタック所持している場合、ミニハンコを落として物理ダメージを与え、被ダメージ量を増加させる。\n審判：対象がリオンに与えるダメージ量が減少する。"
-          }
-        ],
-        "3": [
-          {
-            "effects": [
-              {
-                "effectId": "Lion_favorite_3_e01",
-                "targetSkill": "高学年",
-                "valueKind": "クールタイム減少",
-                "valueClass": "クールタイム",
-                "effectType": "クールタイム",
-                "effectTarget": "自身",
-                "fixedValue": 5.0
-              }
-            ],
-            "skillId": "Lion_favorite_3",
-            "skillName": "愛用Lv3",
-            "description": "リオンの高学年スキルのクールタイムが5秒減少する。"
-          }
-        ]
-      }
-    },
-    "aside": {
-      "name": "ライオンシグナル",
-      "levels": {
-        "1": {
-          "name": "審判の時間",
-          "stats": [],
-          "effects": [
-            {
-              "skillId": "Lion_aside_1",
-              "effectId": "Lion_aside_1_e01",
-              "valueKind": "最大HP増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "Lion_aside_1",
-              "effectId": "Lion_aside_1_e02",
-              "valueKind": "物理防御力増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "Lion_aside_1",
-              "effectId": "Lion_aside_1_e03",
-              "valueKind": "魔法防御力増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "Lion_aside_1",
-              "effectId": "Lion_aside_1_e04",
-              "valueKind": "会心抵抗増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            },
-            {
-              "skillId": "Lion_aside_1",
-              "effectId": "Lion_aside_1_e05",
-              "valueKind": "会心ダメージ抵抗増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "自身",
-              "fixedValue": 6.0
-            }
-          ],
-          "description": "戦闘時ステータス増加"
-        },
-        "2": {
-          "name": "ヒーローの正義ステッキ",
-          "stats": [],
-          "effects": [
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e01",
-              "processGroupId": "Lion_aside_2_counter",
-              "processOrder": 1.0,
-              "valueKind": "HP回復",
-              "valueClass": "倍率",
-              "effectType": "回復",
-              "triggerType": "敵がシールドを付与した時",
-              "condition": "敵がシールドを付与した時",
-              "effectTarget": "自身",
-              "reference": "自身の最大HP",
-              "fixedValue": 30.0
-            },
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e02",
-              "processGroupId": "Lion_aside_2_counter",
-              "processOrder": 2.0,
-              "valueKind": "審判のハンマーの物理ダメージ",
-              "valueClass": "倍率",
-              "effectType": "攻撃",
-              "triggerType": "敵がシールドを付与した時",
-              "condition": "敵がシールドを付与した時",
-              "effectTarget": "シールドが付与された敵",
-              "fixedValue": 666.0
-            },
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e03",
-              "processGroupId": "Lion_aside_2_counter",
-              "processOrder": 3.0,
-              "valueKind": "シールド解除",
-              "valueClass": "解除",
-              "effectType": "デバフ",
-              "triggerType": "敵がシールドを付与した時",
-              "condition": "敵がシールドを付与した時",
-              "effectTarget": "シールドが付与された敵",
-              "fixedValue": 1.0
-            },
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e04",
-              "processGroupId": "Lion_aside_2_judgement",
-              "processOrder": 1.0,
-              "valueKind": "審判",
-              "valueClass": "状態付与",
-              "effectType": "固有状態",
-              "effectStack": true,
-              "maxStack": 3.0,
-              "triggerType": "直接攻撃命中時",
-              "triggerSourceId": "Lion_aside_2_e02",
-              "condition": "審判のハンマー命中時",
-              "effectTarget": "命中した敵",
-              "reference": "Lion_judgement",
-              "fixedValue": 1.0
-            },
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e05",
-              "processGroupId": "Lion_aside_2_judgement",
-              "processOrder": 2.0,
-              "valueKind": "審判",
-              "valueClass": "持続時間",
-              "effectType": "固有状態",
-              "triggerType": "直接攻撃命中時",
-              "triggerSourceId": "Lion_aside_2_e02",
-              "condition": "審判のハンマー命中時",
-              "effectTarget": "命中した敵",
-              "fixedValue": 15.0
-            },
-            {
-              "skillId": "Lion_aside_2",
-              "effectId": "Lion_aside_2_e06",
-              "valueKind": "審判のハンマー",
-              "valueClass": "クールタイム",
-              "effectType": "クールタイム",
-              "triggerType": "敵がシールドを付与した時",
-              "effectTarget": "自身",
-              "fixedValue": 10.0
-            }
-          ],
-          "description": "敵がシールドを付与すると自身のHPを回復し、シールドが付与された敵に審判のハンマーを振り下ろしてシールドを1個解除する。審判のハンマーは敵に物理ダメージを与え、審判を付与する。\n審判：対象がリオンに与えるダメージ量が減少する。"
-        },
-        "3": {
-          "name": "ヒーローのホープ",
-          "stats": [
-            {
-              "skillId": "Lion_aside_3_global",
-              "effectId": "Lion_aside_3_global_e01",
-              "statApplyTo": "全体",
-              "statName": "HP",
-              "increaseP": 3.0
-            },
-            {
-              "skillId": "Lion_aside_3_global",
-              "effectId": "Lion_aside_3_global_e02",
-              "statApplyTo": "全体",
-              "statName": "物理防御力",
-              "increaseP": 3.0
-            }
-          ],
-          "effects": [
-            {
-              "skillId": "Lion_aside_3_battle",
-              "effectId": "Lion_aside_3_battle_e01",
-              "valueKind": "最大HP増加",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "味方全員",
-              "fixedValue": 7.2
-            },
-            {
-              "skillId": "Lion_aside_3_battle",
-              "effectId": "Lion_aside_3_battle_e02",
-              "valueKind": "被ダメージ量減少",
-              "valueClass": "倍率",
-              "effectType": "バフ",
-              "effectTarget": "味方全員",
-              "fixedValue": 4.5
-            }
-          ],
-          "description": "味方全員の最大HPを増加させ、味方全員の敵からの被ダメージ量を減少させる。"
         }
       }
     },

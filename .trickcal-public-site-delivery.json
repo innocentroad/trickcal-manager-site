@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "purpose": "P5b local public-site delivery ownership ledger",
-  "candidateId": "ec7a0fdbeaf761d8",
-  "sourceCommit": "e22a06580b421b86725f39b1eb76153a6c713054",
+  "candidateId": "bd6e99154ae04b19",
+  "sourceCommit": "60cf1a9daab3dbabbfd70b64d026810b2bbc6892",
   "profile": "new",
-  "contentDigest": "3ff96c48b0b1dc04c54f2b7f08119b7724f47f83940e621f25d0f5424566296e",
-  "outputDigest": "471e26199846b3bf",
+  "contentDigest": "b48bfde188d2cac26aca422c660efbc4526396705e4a0755b68c26f492c2100f",
+  "outputDigest": "c91c4289fd6cb6de",
   "identityPath": "public-site-deployment.json",
   "ownedFiles": [
     {
       "path": "announcement-history-data.js",
-      "sha256": "4f16541ac3bc81e1b347af0abef1d0a5fd06bce317fe02ba4d1cf74970c6091c"
+      "sha256": "6d0cd9c45e08146d65d9446005b581754624b3ce19cb0c3e730be94c546b5f8a"
     },
     {
       "path": "announcements-data.js",
-      "sha256": "20c934e98de1d2b6832aee93f398a93a905ea61e98e53b0ff75c678ed61809aa"
+      "sha256": "2cebb72098bde372c76de9494f832dfe79000869088ad5f4512deb6c69cc89cc"
     },
     {
       "path": "announcements-release-config.js",
@@ -34,11 +34,11 @@
     },
     {
       "path": "apostle-skill-image-data.js",
-      "sha256": "3a4fe33a71dbf7d46a4b60344b2a45cc61b38378df0441991a92176cd8903960"
+      "sha256": "dc28789d3b6dbe457824d55477d60162d480a21b7d2b3b7156d8b8fa977fb3f7"
     },
     {
       "path": "apostles.js",
-      "sha256": "348fa9115d8bfa3c55c476b39cb384d852814390848e6c117ace90a326891024"
+      "sha256": "31c79647daa166dc1a862a36b81c3e96eb58104b991317da145ce3c2b236bf7b"
     },
     {
       "path": "app-cache.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "calc/dps/index.html",
-      "sha256": "5d2e7e842373788d90f55eda792e187b0ab436c8d05da2aad752e9278e206fbd"
+      "sha256": "23c37b00b52515f9cf76f915a166537bb58c392e8f2db8ea4e57bafe3710db20"
     },
     {
       "path": "calc/index.html",
-      "sha256": "88e41196b902a6b6b6dcbe7017d164d24848dc90b0c4a903f5835c1798657671"
+      "sha256": "72abce9862f9947ac31715c83c5e4956c5bddab52ce5604eaa92e61f5fc2592e"
     },
     {
       "path": "cards.js",
-      "sha256": "63e62fabb9de4b3a67a3222b6fe13d1b496d535e032bd7f66535a367e95957df"
+      "sha256": "0677473238d7f4e961f7159286b2c215117c3e372d06fd4487e589d57ac16412"
     },
     {
       "path": "combat-scenario.js",
@@ -62,23 +62,23 @@
     },
     {
       "path": "data/apostles/index.html",
-      "sha256": "7f447dacfc5343a8e1fc5993824846183a632d5eb8bde9f41f5bcf61ca1e2e47"
+      "sha256": "349afa2c88a928b25b5b08dae1d2631a6d3f39b9a10af368cd8d68fc9917b66f"
     },
     {
       "path": "data/boards/index.html",
-      "sha256": "6d9a9d92a0db971d963adb012d3098fb5904f9ecd612c60bab7377985e809033"
+      "sha256": "23472cf6c621c5bb7c1e16f8c142b78f02aca70373dcafb9544b08970e28b2d7"
     },
     {
       "path": "data/enemies/index.html",
-      "sha256": "c8e812a5de4ba5f174769904041aa680b959a18bd65c43b7b2efa95553ef4926"
+      "sha256": "22131439210887cd7026de774f40eaa50ebb546ebad712a9f153021b18f51608"
     },
     {
       "path": "data/index.html",
-      "sha256": "320e800ab3d68a90642034aacd145f7551274188d092dcb00265801dd95de2bc"
+      "sha256": "491083fa1de65681cb09bca07283d55fb02dd91c32fd2d3f0c1a06bbb8c9372d"
     },
     {
       "path": "data/life-jobs/index.html",
-      "sha256": "a4fc3a987291aedf5e27468ee4daf53dd2409cbd4df807214a1d586004ccbc18"
+      "sha256": "45edd415101165c905b59989c23d5597fadef80349706b378efbb9a77970c217"
     },
     {
       "path": "dps-simulator-worker.js",
@@ -150,7 +150,7 @@
     },
     {
       "path": "formation-share-catalog.js",
-      "sha256": "83f5d899b4cc00a3e65f3f57e49ee2cac5b8874c2b85661a403ce74db748259c"
+      "sha256": "10c9a7b31fe694224b4a0f296528eb9d331b1f3c85bc4f1ecd48b7afc5bbcd35"
     },
     {
       "path": "formation-share-codec.js",
@@ -158,11 +158,11 @@
     },
     {
       "path": "formation-share-create.js",
-      "sha256": "711f81cd0396e7f0584f1b70a6d8fab05d900adab8e2e303efd9032c08c5b1ea"
+      "sha256": "3bc23c304e85d707f5c689ef731f334fec8b741c6b427ecdf8e35e36591015bc"
     },
     {
       "path": "formation-share-display-data.js",
-      "sha256": "0f73e38d640b11b3a515711fb7a8a1b5d2ae0c8b09b6f8a6ce62a248a1e7335a"
+      "sha256": "992db0c4abc82d85fc1d235c8eb73e6e6972d9a5cea96a90a6cfcdef8bc35c9a"
     },
     {
       "path": "formation-share-image.js",
@@ -403,6 +403,10 @@
     {
       "path": "img/Card/Artifact/エレナの強化ドローン.webp",
       "sha256": "4d271ad6cd51a7b4977fe6a76a920978418074b4b7727fb15826b0e004725f36"
+    },
+    {
+      "path": "img/Card/Artifact/オパールのキラキラの日傘.webp",
+      "sha256": "3f59df329c1fceffaf348bc376725a9a091b988ddf2c55a80c19ad78f9c7c04d"
     },
     {
       "path": "img/Card/Artifact/キャロットのサトウキビ.webp",
@@ -1145,6 +1149,18 @@
       "sha256": "d03c640b51a37353c5bd595c8c914bb1a6ba1c7fef3692acd258a044f5a83715"
     },
     {
+      "path": "img/Chara/Aside/Aside_Skill_Opal_1.webp",
+      "sha256": "fee2c8ec03ba6c476154fa87a81d221d9613ea5e7e15a1651f0fc16bb2aecf1e"
+    },
+    {
+      "path": "img/Chara/Aside/Aside_Skill_Opal_2.webp",
+      "sha256": "a6d5297a0f4b9cc6a60b817464692376bd65d71043ac284123acdaa366c443e7"
+    },
+    {
+      "path": "img/Chara/Aside/Aside_Skill_Opal_3.webp",
+      "sha256": "1925edccaf013e13229ce04f75eb799a01b11a30c22f38dd030e7ad61a029778"
+    },
+    {
       "path": "img/Chara/Aside/Aside_Skill_Picora_1.webp",
       "sha256": "0d6d51566d5829eb0dbae190f06fb36bcd23a64766ffc123786e07720978f2b6"
     },
@@ -1537,6 +1553,10 @@
       "sha256": "f1448aa942eb539b369a817ce42243e110d78b1fa89674794ba4dd8742043f92"
     },
     {
+      "path": "img/Chara/Aside/AsideIcon_Opal.webp",
+      "sha256": "a45116547e62b7a494c2de94fed5f3b65f96757d57b7f751da743de7731bde98"
+    },
+    {
       "path": "img/Chara/Aside/AsideIcon_Picora.webp",
       "sha256": "ea8f811213fd1510eaa5623eca1b6ea7f32b5db0fcda182aee9423590c91d02a"
     },
@@ -1837,6 +1857,10 @@
       "sha256": "2df97129c0706fc3c7eaebe869adfc5d12e9ead0aa5a3b2ca6e5c760ee2ee5d8"
     },
     {
+      "path": "img/Chara/Opal.webp",
+      "sha256": "bc8ca4f8ea1a724f64498346151733ae073c0d8bc3994052e4ea16b1651db497"
+    },
+    {
       "path": "img/Chara/Patula.webp",
       "sha256": "ecf76b452e88bd5d4fc47c8cf02c27082adfca6464c4597220aa60767a7ee87a"
     },
@@ -2135,6 +2159,10 @@
     {
       "path": "img/Chara/Skill/Skill_F_Ner.webp",
       "sha256": "9ed194860e1a4cd7c89a856deffd3dab221f0177b4b647590782f997863aae55"
+    },
+    {
+      "path": "img/Chara/Skill/Skill_F_Opal.webp",
+      "sha256": "1d2c4e99812ec64e046ba132fc6a9beed44e187d9ae5522852864241ff20c2f1"
     },
     {
       "path": "img/Chara/Skill/Skill_F_Patula.webp",
@@ -2481,6 +2509,10 @@
       "sha256": "4a4383d704495ceb0f8160a1f623d9b1d8a9674a8f2c112375ec6393c697b979"
     },
     {
+      "path": "img/Chara/Skill/Skill_P_Opal.webp",
+      "sha256": "f353001c39a80684efb40ef19722f6dd47aab991c89ce26cf02745ca5dfa6429"
+    },
+    {
       "path": "img/Chara/Skill/Skill_P_Patula.webp",
       "sha256": "bffa4cdcb7836769312d7bb458c7a5a71a334cf3151ae1e5f65225e21b8126a0"
     },
@@ -2823,6 +2855,10 @@
     {
       "path": "img/Chara/Skill/Skill_S_Ner.webp",
       "sha256": "4c63887925860ed7029de278452bae93ff81abe768e714d2f87cb1107f3eafa1"
+    },
+    {
+      "path": "img/Chara/Skill/Skill_S_Opal.webp",
+      "sha256": "b52b2da433583fec1a6bc4f4dfe09e4d8a136130855f448708a7542538ebcd8c"
     },
     {
       "path": "img/Chara/Skill/Skill_S_Patula.webp",
@@ -5358,7 +5394,7 @@
     },
     {
       "path": "manager/index.html",
-      "sha256": "b27f810ae85a6c21747dbdcd3e934c3e6f637eead5475fa0e55df21b63c531c4"
+      "sha256": "7dd94b4e9ea09f250d6201ff1f5598f3639a2afaf7d3b37b5fad9b9cc5ad7507"
     },
     {
       "path": "public-release-config.js",
@@ -5366,7 +5402,7 @@
     },
     {
       "path": "public-site-deployment.json",
-      "sha256": "b937914b2c3393634ea09edb50918ce0851f806a980972ede4d4a0df4eedf940"
+      "sha256": "0c4979df7de008c00a2b5d08fbf5799b0120d096dbc426c8379efe1247bc11cd"
     },
     {
       "path": "public-site-runtime.js",
@@ -5458,7 +5494,7 @@
     },
     {
       "path": "recovery/index.html",
-      "sha256": "e8ae8154adf6f7e165d4ebe309814beb6459206b71e6d25d4663e38730ead704"
+      "sha256": "3806607840626ee45b57a5ac79233e1c1a8b6b7dd758c5b25323232c6b04b2ab"
     },
     {
       "path": "research-progress.js",
@@ -5470,11 +5506,11 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "6a31f715172504a66e28a27c580fb61ce71c456bba6b398e92789da99d901377"
+      "sha256": "f2f19553dad9260dd5a297b2af75b86d35b8e722dda9ac55bf051429fc6390b7"
     },
     {
       "path": "share/index.html",
-      "sha256": "ab184690adf3ddfbd8149e1a84582c17e43977e7ed9b29a0c94dfbae0508d6ea"
+      "sha256": "869a75dec15cf3f49a53e9ee9a0875cd50e0e2ee4913ee3a53127fa7754010e3"
     },
     {
       "path": "shared-topbar.css",
@@ -5538,7 +5574,7 @@
     },
     {
       "path": "statData.js",
-      "sha256": "a834f48c992867981aec45c1da5c5d672b3d1cf7f257fdd457efdd90ad9edfb5"
+      "sha256": "bf9a605f852ce53fe9d512070ecec64ce6f2078bd563628c997f3a2e17d8e8cb"
     },
     {
       "path": "storage-backup.js",
@@ -5586,23 +5622,23 @@
     },
     {
       "path": "tool/bingo/index.html",
-      "sha256": "4c3d5caf53512de6ad993202797d65578822adc9af4ba2161dc9144f1375eea6"
+      "sha256": "9bdbf8fd7afefe7a4b42ba86b0274f55205234d4935a963f06a8f3fa7ad2e741"
     },
     {
       "path": "tool/critical/index.html",
-      "sha256": "e0d50a6cb4f44ff3e50a24a1bbbc7c157db9d91adb6f2fa1afb36f0cc0ce087e"
+      "sha256": "00187f0dc35ecbfb474416a17c1ba9c50d4d98a1a998ad961fc92523b68de7ba"
     },
     {
       "path": "tool/growth-cost/index.html",
-      "sha256": "76d0e6f4aca2aa3fdb351870b3cb100a3fa6224c2f39785791265c8c7133251f"
+      "sha256": "a8a440e5c3be680c6d6aad58ba5f63845afa136af9ec754f074bef8e02c60c8c"
     },
     {
       "path": "tool/pvp/index.html",
-      "sha256": "22f9b3cb366a946517cdc090690b2be9c146064bca7d3ba3ac7279d5f4c6e8fb"
+      "sha256": "c5525a72bd4370f0921408cc5063496d82616ec0a39b52c9b5780b9151ecc604"
     },
     {
       "path": "transfer/index.html",
-      "sha256": "729e892afe3ecf964448d9fb54be2d1d787be9589314cfb307d5d0c79cebb620"
+      "sha256": "d583e329a082d4b12b6733369da4dd766a3e635f56b100b56d85d39d37d2137b"
     }
   ]
 }

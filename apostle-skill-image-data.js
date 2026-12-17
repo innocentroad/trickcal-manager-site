@@ -266,6 +266,11 @@
     "low": "img/Chara/Skill/Skill_F_Ner.webp",
     "passive": "img/Chara/Skill/Skill_P_Ner.webp"
   },
+  "Opal": {
+    "high": "img/Chara/Skill/Skill_S_Opal.webp",
+    "low": "img/Chara/Skill/Skill_F_Opal.webp",
+    "passive": "img/Chara/Skill/Skill_P_Opal.webp"
+  },
   "Patula": {
     "high": "img/Chara/Skill/Skill_S_Patula.webp",
     "low": "img/Chara/Skill/Skill_F_Patula.webp",

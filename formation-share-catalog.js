@@ -20,7 +20,8 @@
       'Guin',
       'Polan',
       'SpeakiMaid',
-      'Lion'
+      'Lion',
+      'Opal'
     ],
     artifacts: [
       'artifact_yomi_moonflower', 'artifact_erpin_ice_cream_cake', 'artifact_butter_yellow_card',
@@ -42,7 +43,8 @@
       'artifact_guin_tiny_penguin',
       'artifact_polan_hat',
       'artifact_speaki_maid_cleaner',
-      'artifact_lion_sphinx_hammer'
+      'artifact_lion_sphinx_hammer',
+      'artifact_opal_sparkle_parasol'
     ],
     spells: [
       'spell_alice_fake_magic', 'spell_epica_hero_exaltation', 'spell_luc_ed_dream',

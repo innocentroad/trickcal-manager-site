@@ -1,9 +1,9 @@
 {
-  "candidateId": "ec7a0fdbeaf761d8",
-  "sourceCommit": "e22a06580b421b86725f39b1eb76153a6c713054",
+  "candidateId": "bd6e99154ae04b19",
+  "sourceCommit": "60cf1a9daab3dbabbfd70b64d026810b2bbc6892",
   "profile": "new",
   "digest": {
-    "contentDigest": "3ff96c48b0b1dc04c54f2b7f08119b7724f47f83940e621f25d0f5424566296e",
-    "outputDigest": "471e26199846b3bf"
+    "contentDigest": "b48bfde188d2cac26aca422c660efbc4526396705e4a0755b68c26f492c2100f",
+    "outputDigest": "c91c4289fd6cb6de"
   }
 }

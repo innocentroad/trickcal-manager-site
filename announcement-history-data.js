@@ -12,6 +12,13 @@
     source: 'user-provided-discord-announcements',
     entries: [
       {
+        id: '20261217-game-data-opal',
+        date: '2026-12-17',
+        category: 'game-data',
+        title: 'オパールと愛用遺物を追加',
+        items: ['使徒「オパール」の育成データ・スキル・アサイドと、愛用遺物「オパールのキラキラの日傘」を追加しました。']
+      },
+      {
         id: '20261210-game-data-velvet-aside',
         date: '2026-12-10',
         category: 'game-data',

@@ -2145,6 +2145,147 @@ const CARD_LIBRARY = {
             ]
         },
         {
+            "id": "artifact_speaki_maid_cleaner",
+            "kind": "artifact",
+            "rarity": "伝説",
+            "name": "クレープの壊れた掃除機",
+            "signature": true,
+            "favoriteCharacter": "スピッキー(メイド)",
+            "cost": 27,
+            "bonusesByStar": [
+                {
+                    "atkP": 21.9,
+                    "critRateP": 21.9
+                },
+                {
+                    "atkP": 27.4,
+                    "critRateP": 27.4
+                },
+                {
+                    "atkP": 32.9,
+                    "critRateP": 32.9
+                },
+                {
+                    "atkP": 38.4,
+                    "critRateP": 38.4
+                },
+                {
+                    "atkP": 43.8,
+                    "critRateP": 43.8
+                }
+            ],
+            "conditionalEffects": [
+                {
+                    "id": "artifact_speaki_maid_cleaner_e01",
+                    "type": "toggle",
+                    "label": "低学年スキル使用時 SP回復",
+                    "triggerType": "低学年スキル使用時",
+                    "effectType": "回復",
+                    "effectStack": false,
+                    "condition": "低学年スキル使用時",
+                    "shortLabel": "SP回復",
+                    "valueClass": "固定値",
+                    "nonStackingSameEffect": true,
+                    "description": "自分 / 固定値",
+                    "descriptionByStar": [
+                        "SP回復48 (低学年スキル使用時 / 自分)",
+                        "SP回復60 (低学年スキル使用時 / 自分)",
+                        "SP回復72 (低学年スキル使用時 / 自分)",
+                        "SP回復84 (低学年スキル使用時 / 自分)",
+                        "SP回復96 (低学年スキル使用時 / 自分)"
+                    ],
+                    "bonusesByStar": [
+                        {
+                            "spRecovery": 48
+                        },
+                        {
+                            "spRecovery": 60
+                        },
+                        {
+                            "spRecovery": 72
+                        },
+                        {
+                            "spRecovery": 84
+                        },
+                        {
+                            "spRecovery": 96
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "artifact_lion_sphinx_hammer",
+            "kind": "artifact",
+            "rarity": "伝説",
+            "name": "リオンのスフィンクスハンマー",
+            "signature": true,
+            "favoriteCharacter": "リオン",
+            "cost": 19,
+            "bonusesByStar": [
+                {
+                    "defP": 14.9,
+                    "critResP": 9
+                },
+                {
+                    "defP": 18.7,
+                    "critResP": 11.2
+                },
+                {
+                    "defP": 22.4,
+                    "critResP": 13.4
+                },
+                {
+                    "defP": 26.1,
+                    "critResP": 15.7
+                },
+                {
+                    "defP": 29.8,
+                    "critResP": 17.9
+                }
+            ],
+            "conditionalEffects": [
+                {
+                    "id": "artifact_lion_sphinx_hammer_e01",
+                    "type": "toggle",
+                    "label": "高学年スキル使用時 シールド付与",
+                    "triggerType": "高学年スキル使用時",
+                    "effectType": "バフ",
+                    "effectStack": false,
+                    "condition": "高学年スキル使用時",
+                    "shortLabel": "シールド付与",
+                    "valueClass": "倍率",
+                    "duration": "5",
+                    "nonStackingSameEffect": true,
+                    "description": "自身 / 持続:5 / 参照:自身の最大HP / 倍率",
+                    "descriptionByStar": [
+                        "シールド付与40% (高学年スキル使用時 / 自身)",
+                        "シールド付与48% (高学年スキル使用時 / 自身)",
+                        "シールド付与56% (高学年スキル使用時 / 自身)",
+                        "シールド付与64% (高学年スキル使用時 / 自身)",
+                        "シールド付与72% (高学年スキル使用時 / 自身)"
+                    ],
+                    "bonusesByStar": [
+                        {
+                            "shieldP": 40
+                        },
+                        {
+                            "shieldP": 48
+                        },
+                        {
+                            "shieldP": 56
+                        },
+                        {
+                            "shieldP": 64
+                        },
+                        {
+                            "shieldP": 72
+                        }
+                    ]
+                }
+            ]
+        },
+        {
             "id": "artifact_dragonlight_sword",
             "kind": "artifact",
             "rarity": "伝説",
@@ -3635,141 +3776,71 @@ const CARD_LIBRARY = {
             ]
         },
         {
-            "id": "artifact_speaki_maid_cleaner",
+            "id": "artifact_opal_sparkle_parasol",
             "kind": "artifact",
             "rarity": "伝説",
-            "name": "クレープの壊れた掃除機",
+            "name": "オパールのキラキラの日傘",
             "signature": true,
-            "favoriteCharacter": "スピッキー(メイド)",
-            "cost": 27,
+            "favoriteCharacter": "オパール",
+            "cost": 18,
             "bonusesByStar": [
                 {
-                    "atkP": 21.9,
-                    "critRateP": 21.9
+                    "defP": 14.1,
+                    "healingP": 11.3
                 },
                 {
-                    "atkP": 27.4,
-                    "critRateP": 27.4
+                    "defP": 17.6,
+                    "healingP": 14.1
                 },
                 {
-                    "atkP": 32.9,
-                    "critRateP": 32.9
+                    "defP": 21.1,
+                    "healingP": 16.9
                 },
                 {
-                    "atkP": 38.4,
-                    "critRateP": 38.4
+                    "defP": 24.6,
+                    "healingP": 19.7
                 },
                 {
-                    "atkP": 43.8,
-                    "critRateP": 43.8
+                    "defP": 28.1,
+                    "healingP": 22.5
                 }
             ],
             "conditionalEffects": [
                 {
-                    "id": "artifact_speaki_maid_cleaner_e01",
+                    "id": "artifact_opal_sparkle_parasol_e01",
                     "type": "toggle",
-                    "label": "低学年スキル使用時 SP回復",
-                    "triggerType": "低学年スキル使用時",
-                    "effectType": "回復",
-                    "effectStack": false,
-                    "condition": "低学年スキル使用時",
-                    "shortLabel": "SP回復",
-                    "valueClass": "固定値",
-                    "nonStackingSameEffect": true,
-                    "description": "自分 / 固定値",
-                    "descriptionByStar": [
-                        "SP回復48 (低学年スキル使用時 / 自分)",
-                        "SP回復60 (低学年スキル使用時 / 自分)",
-                        "SP回復72 (低学年スキル使用時 / 自分)",
-                        "SP回復84 (低学年スキル使用時 / 自分)",
-                        "SP回復96 (低学年スキル使用時 / 自分)"
-                    ],
-                    "bonusesByStar": [
-                        {
-                            "spRecovery": 48
-                        },
-                        {
-                            "spRecovery": 60
-                        },
-                        {
-                            "spRecovery": 72
-                        },
-                        {
-                            "spRecovery": 84
-                        },
-                        {
-                            "spRecovery": 96
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "artifact_lion_sphinx_hammer",
-            "kind": "artifact",
-            "rarity": "伝説",
-            "name": "リオンのスフィンクスハンマー",
-            "signature": true,
-            "favoriteCharacter": "リオン",
-            "cost": 19,
-            "bonusesByStar": [
-                {
-                    "defP": 14.9,
-                    "critResP": 9
-                },
-                {
-                    "defP": 18.7,
-                    "critResP": 11.2
-                },
-                {
-                    "defP": 22.4,
-                    "critResP": 13.4
-                },
-                {
-                    "defP": 26.1,
-                    "critResP": 15.7
-                },
-                {
-                    "defP": 29.8,
-                    "critResP": 17.9
-                }
-            ],
-            "conditionalEffects": [
-                {
-                    "id": "artifact_lion_sphinx_hammer_e01",
-                    "type": "toggle",
-                    "label": "高学年スキル使用時 シールド付与",
-                    "triggerType": "高学年スキル使用時",
+                    "label": "味方を回復した時（カード効果による回復を除く） 会心被ダメージ量減少",
+                    "triggerType": "回復時",
                     "effectType": "バフ",
                     "effectStack": false,
-                    "condition": "高学年スキル使用時",
-                    "shortLabel": "シールド付与",
+                    "condition": "味方を回復した時（カード効果による回復を除く）",
+                    "shortLabel": "会心被ダメージ量減少",
                     "valueClass": "倍率",
-                    "duration": "5",
+                    "duration": "6",
                     "nonStackingSameEffect": true,
-                    "description": "自身 / 持続:5 / 参照:自身の最大HP / 倍率",
+                    "description": "回復した味方 / 持続:6 / 倍率",
                     "descriptionByStar": [
-                        "シールド付与40% (高学年スキル使用時 / 自身)",
-                        "シールド付与48% (高学年スキル使用時 / 自身)",
-                        "シールド付与56% (高学年スキル使用時 / 自身)",
-                        "シールド付与64% (高学年スキル使用時 / 自身)",
-                        "シールド付与72% (高学年スキル使用時 / 自身)"
+                        "会心被ダメージ量減少30% (味方を回復した時（カード効果による回復を除く） / 回復した味方)",
+                        "会心被ダメージ量減少33% (味方を回復した時（カード効果による回復を除く） / 回復した味方)",
+                        "会心被ダメージ量減少36% (味方を回復した時（カード効果による回復を除く） / 回復した味方)",
+                        "会心被ダメージ量減少39% (味方を回復した時（カード効果による回復を除く） / 回復した味方)",
+                        "会心被ダメージ量減少42% (味方を回復した時（カード効果による回復を除く） / 回復した味方)"
                     ],
                     "bonusesByStar": [
                         {
-                            "shieldP": 40
+                            "critDmgResP": 30
                         },
                         {
-                            "shieldP": 48
+                            "critDmgResP": 33
                         },
                         {
-                            "shieldP": 56
+                            "critDmgResP": 36
                         },
                         {
-                            "shieldP": 64
+                            "critDmgResP": 39
                         },
                         {
-                            "shieldP": 72
+                            "critDmgResP": 42
                         }
                     ]
                 }
@@ -5947,12 +6018,12 @@ const CARD_SOLDER_DATA = {
     },
     "artifact_sherum_parchment_scroll": {
         "1": {
-            "critDmgP": 2.699999999999999,
+            "critDmgP": 2.6999999999999993,
             "critRateP": 5.100000000000001
         },
         "2": {
             "critDmgP": 5.399999999999999,
-            "critRateP": 10.2
+            "critRateP": 10.200000000000003
         }
     },
     "artifact_guin_tiny_penguin": {
@@ -5971,6 +6042,26 @@ const CARD_SOLDER_DATA = {
         },
         "2": {
             "critDmgResP": 3.3
+        }
+    },
+    "artifact_speaki_maid_cleaner": {
+        "1": {
+            "atkP": 5.5,
+            "critRateP": 5.5
+        },
+        "2": {
+            "atkP": 11,
+            "critRateP": 11
+        }
+    },
+    "artifact_lion_sphinx_hammer": {
+        "1": {
+            "defP": 3.8,
+            "critResP": 2.3
+        },
+        "2": {
+            "defP": 7.5,
+            "critResP": 4.5
         }
     },
     "artifact_dragonlight_sword": {
@@ -6567,24 +6658,14 @@ const CARD_SOLDER_DATA = {
             "hpP": 0.8
         }
     },
-    "artifact_speaki_maid_cleaner": {
+    "artifact_opal_sparkle_parasol": {
         "1": {
-            "atkP": 5.5,
-            "critRateP": 5.5
+            "defP": 3.5,
+            "healingP": 2.8
         },
         "2": {
-            "atkP": 11,
-            "critRateP": 11
-        }
-    },
-    "artifact_lion_sphinx_hammer": {
-        "1": {
-            "defP": 3.8,
-            "critResP": 2.3
-        },
-        "2": {
-            "defP": 7.5,
-            "critResP": 4.5
+            "defP": 7.1,
+            "healingP": 5.7
         }
     }
 };

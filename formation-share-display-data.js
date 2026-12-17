@@ -95,6 +95,13 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "role": "攻撃",
       "imagePath": "img/Chara/Elena.webp?v=0f1e1e0585d6841d"
     },
+    "Opal": {
+      "name": "オパール",
+      "personality": "純粋",
+      "position": "中列",
+      "role": "支援",
+      "imagePath": "img/Chara/Opal.webp?v=bc8ca4f8ea1a724f"
+    },
     "Gabia": {
       "name": "ガヴィア",
       "personality": "純粋",
@@ -259,6 +266,13 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "position": "後列",
       "role": "攻撃",
       "imagePath": "img/Chara/Speaki.webp?v=5d506f39ef0187df"
+    },
+    "SpeakiMaid": {
+      "name": "スピッキー(メイド)",
+      "personality": "活発",
+      "position": "後列",
+      "role": "攻撃",
+      "imagePath": "img/Chara/SpeakiMaid.webp?v=188b41962e3ac72e"
     },
     "Selene": {
       "name": "セリーネ",
@@ -512,6 +526,13 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "role": "支援",
       "imagePath": "img/Chara/Yomi.webp?v=76c00b30588f0483"
     },
+    "Lion": {
+      "name": "リオン",
+      "personality": "憂鬱",
+      "position": "前列",
+      "role": "守備",
+      "imagePath": "img/Chara/Lion.webp?v=7a2fce3d972e83bd"
+    },
     "Risty": {
       "name": "リスティ",
       "personality": "憂鬱",
@@ -588,20 +609,6 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "position": "後列",
       "role": "攻撃",
       "imagePath": "img/Chara/Rollett.webp?v=a86184071864b083"
-    },
-    "SpeakiMaid": {
-      "name": "スピッキー(メイド)",
-      "personality": "活発",
-      "position": "後列",
-      "role": "攻撃",
-      "imagePath": "img/Chara/SpeakiMaid.webp?v=188b41962e3ac72e"
-    },
-    "Lion": {
-      "name": "リオン",
-      "personality": "憂鬱",
-      "position": "前列",
-      "role": "守備",
-      "imagePath": "img/Chara/Lion.webp?v=7a2fce3d972e83bd"
     }
   },
   "artifacts": {
@@ -821,6 +828,24 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "kind": "artifact",
       "imagePath": "img/Card/Artifact/ポランの制服帽子.webp?v=d4706e80ca4f69c9"
     },
+    "artifact_speaki_maid_cleaner": {
+      "name": "クレープの壊れた掃除機",
+      "rarity": "伝説",
+      "cost": 27,
+      "signature": true,
+      "favoriteCharacter": "スピッキー(メイド)",
+      "kind": "artifact",
+      "imagePath": "img/Card/Artifact/クレープの壊れた掃除機.webp?v=3ec39a67c25c3712"
+    },
+    "artifact_lion_sphinx_hammer": {
+      "name": "リオンのスフィンクスハンマー",
+      "rarity": "伝説",
+      "cost": 19,
+      "signature": true,
+      "favoriteCharacter": "リオン",
+      "kind": "artifact",
+      "imagePath": "img/Card/Artifact/リオンのスフィンクスハンマー.webp?v=82f1bb76087c2fcc"
+    },
     "artifact_dragonlight_sword": {
       "name": "竜光剣",
       "rarity": "伝説",
@@ -1031,23 +1056,14 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "kind": "artifact",
       "imagePath": "img/Card/Artifact/錆びついた錐.webp?v=33ec30588c322119"
     },
-    "artifact_speaki_maid_cleaner": {
-      "name": "クレープの壊れた掃除機",
+    "artifact_opal_sparkle_parasol": {
+      "name": "オパールのキラキラの日傘",
       "rarity": "伝説",
-      "cost": 27,
+      "cost": 18,
       "signature": true,
-      "favoriteCharacter": "スピッキー(メイド)",
+      "favoriteCharacter": "オパール",
       "kind": "artifact",
-      "imagePath": "img/Card/Artifact/クレープの壊れた掃除機.webp?v=3ec39a67c25c3712"
-    },
-    "artifact_lion_sphinx_hammer": {
-      "name": "リオンのスフィンクスハンマー",
-      "rarity": "伝説",
-      "cost": 19,
-      "signature": true,
-      "favoriteCharacter": "リオン",
-      "kind": "artifact",
-      "imagePath": "img/Card/Artifact/リオンのスフィンクスハンマー.webp?v=82f1bb76087c2fcc"
+      "imagePath": "img/Card/Artifact/オパールのキラキラの日傘.webp?v=3f59df329c1fceff"
     }
   },
   "spells": {
@@ -1388,8 +1404,8 @@ const FORMATION_SHARE_DISPLAY_DATA = {
     "img/SP回復.webp": "img/SP回復.webp?v=04761ffeb11bd275"
   },
   "sourceCounts": {
-    "apostles": 85,
-    "artifacts": 56,
+    "apostles": 86,
+    "artifacts": 57,
     "spells": 36,
     "masterPowers": 6
   }

@@ -10,6 +10,21 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261217-game-data-opal',
+      date: '2026-12-17',
+      autoUntil: '2026-12-23',
+      title: 'オパールと愛用遺物を追加',
+      barTitle: 'オパールと愛用遺物を追加',
+      summary: '使徒「オパール」と愛用遺物「オパールのキラキラの日傘」を追加しました。',
+      body: Object.freeze([
+        'ステータス管理でオパールの育成状態を設定できます。スキルやアサイドの効果も使徒データで確認できます。'
+      ]),
+      category: 'game-data',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261211-feature-pvp-deadline',
       date: '2026-12-11',
       autoUntil: '2026-12-17',
