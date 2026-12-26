@@ -12,6 +12,13 @@
     source: 'user-provided-discord-announcements',
     entries: [
       {
+        id: '20261226-game-data-butter-aside',
+        date: '2026-12-26',
+        category: 'game-data',
+        title: 'バターのアサイドを追加',
+        items: ['バターのアサイド「初めての友達」に、A1〜A3の効果・育成データ・画像を追加しました。']
+      },
+      {
         id: '20261217-game-data-opal',
         date: '2026-12-17',
         category: 'game-data',

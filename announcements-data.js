@@ -10,6 +10,21 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20261226-game-data-butter-aside',
+      date: '2026-12-26',
+      autoUntil: '2027-01-01',
+      title: 'バターのアサイドを追加',
+      barTitle: 'バターのアサイドを追加',
+      summary: 'バターのアサイド「初めての友達」を追加しました。',
+      body: Object.freeze([
+        'ステータス管理の「アサイド」で、A1〜A3の効果と育成時のステータスを確認できます。'
+      ]),
+      category: 'game-data',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261217-game-data-opal',
       date: '2026-12-17',
       autoUntil: '2026-12-23',

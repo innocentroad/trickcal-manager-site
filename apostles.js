@@ -20106,7 +20106,161 @@ const APOSTLE_LIBRARY = [
       }
     },
     "aside": {
-      "levels": {}
+      "name": "初めての友達",
+      "levels": {
+        "1": {
+          "name": "初フレンドバフ！",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Butter_aside_1",
+              "effectId": "Butter_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Butter_aside_1",
+              "effectId": "Butter_aside_1_e02",
+              "valueKind": "物理攻撃力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Butter_aside_1",
+              "effectId": "Butter_aside_1_e03",
+              "valueKind": "会心増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Butter_aside_1",
+              "effectId": "Butter_aside_1_e04",
+              "valueKind": "会心ダメージ増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "着用者の最大HP、物理攻撃力、会心、会心ダメージが増加する。"
+        },
+        "2": {
+          "name": "パチンコに気絶……",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Butter_aside_2",
+              "effectId": "Butter_aside_2_e01",
+              "valueKind": "自身のSPを回復",
+              "valueClass": "倍率",
+              "effectType": "回復",
+              "triggerType": "ウェーブ開始時",
+              "condition": "ウェーブ開始時",
+              "effectTarget": "自身",
+              "fixedValue": 100.0
+            },
+            {
+              "skillId": "Butter_aside_2",
+              "effectId": "Butter_aside_2_e02",
+              "processGroupId": "Butter_aside_2_proc02",
+              "processOrder": 1.0,
+              "valueKind": "与ダメージ量増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "triggerType": "低学年スキル使用時",
+              "triggerSourceId": "低学年スキル",
+              "condition": "低学年スキル使用時",
+              "effectTarget": "攻撃力が最も高い味方",
+              "targetSkill": "低学年スキル",
+              "fixedValue": 30.0
+            },
+            {
+              "skillId": "Butter_aside_2",
+              "effectId": "Butter_aside_2_e03",
+              "processGroupId": "Butter_aside_2_proc02",
+              "processOrder": 2.0,
+              "valueKind": "与ダメージ量増加",
+              "valueClass": "持続時間",
+              "effectType": "バフ",
+              "triggerType": "低学年スキル使用時",
+              "triggerSourceId": "低学年スキル",
+              "condition": "低学年スキル使用時",
+              "effectTarget": "攻撃力が最も高い味方",
+              "targetSkill": "低学年スキル",
+              "fixedValue": 10.0
+            },
+            {
+              "skillId": "Butter_aside_2",
+              "effectId": "Butter_aside_2_e04",
+              "processGroupId": "Butter_aside_2_proc03",
+              "processOrder": 1.0,
+              "valueKind": "防御力減少",
+              "valueClass": "倍率",
+              "effectType": "デバフ",
+              "triggerType": "低学年スキル命中時",
+              "triggerSourceId": "低学年スキル",
+              "condition": "低学年スキル命中時",
+              "effectTarget": "低学年スキルが命中した敵",
+              "targetSkill": "低学年スキル",
+              "fixedValue": 30.0
+            },
+            {
+              "skillId": "Butter_aside_2",
+              "effectId": "Butter_aside_2_e05",
+              "processGroupId": "Butter_aside_2_proc03",
+              "processOrder": 2.0,
+              "valueKind": "防御力減少",
+              "valueClass": "持続時間",
+              "effectType": "デバフ",
+              "triggerType": "低学年スキル命中時",
+              "triggerSourceId": "低学年スキル",
+              "condition": "低学年スキル命中時",
+              "effectTarget": "低学年スキルが命中した敵",
+              "targetSkill": "低学年スキル",
+              "fixedValue": 7.0
+            }
+          ],
+          "description": "ウェーブ開始時、自身のSPを回復する。\n低学年スキル使用時、攻撃力が最も高い味方使徒のダメージ量を増加させる。\n低学年スキル命中時、攻撃した敵の防御力を減少させる。"
+        },
+        "3": {
+          "name": "わ〜い！よろしくね！",
+          "stats": [
+            {
+              "skillId": "Butter_aside_3_global",
+              "effectId": "Butter_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "会心",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Butter_aside_3_global",
+              "effectId": "Butter_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "会心ダメージ",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Butter_aside_3_battle",
+              "effectId": "Butter_aside_3_battle_e01",
+              "valueKind": "会心ダメージ増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 9.0
+            }
+          ],
+          "description": "味方全員の会心ダメージを増加させる。"
+        }
+      }
     },
     "board": null
   },
