@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "purpose": "P5b local public-site delivery ownership ledger",
-  "candidateId": "aefd9710eb64c3c1",
-  "sourceCommit": "a0cb9226f919f5c7a568dfafa4b2d129dee0aeb6",
+  "candidateId": "279c226fabbe4f10",
+  "sourceCommit": "4132571934792a7c94a6ef382cf1a4f362484e84",
   "profile": "new",
-  "contentDigest": "56212b7d686d6dbb4bdb10ec69e0fe4555713cdf8a64eaccb2fc7ed34f58eb10",
-  "outputDigest": "9cf69ebbf08a8563",
+  "contentDigest": "0b5e245e517aedfff11d69415a33c6c94cf1edaed96cf762eecac56d8488359e",
+  "outputDigest": "7647a545ac813c6a",
   "identityPath": "public-site-deployment.json",
   "ownedFiles": [
     {
       "path": "announcement-history-data.js",
-      "sha256": "52fc47ea44b8b40316e750cbe0fc57943a0d40a2dd11f6182b74c4f7ec248825"
+      "sha256": "895590306dd7ab7fb2b0cbedc4e5d516cec4df1da3dbbf45dc8abd753f38df2d"
     },
     {
       "path": "announcements-data.js",
-      "sha256": "3444286449d4ef92d9d1a5cda2b76ec32ab28edb4109644fd089709298c227b5"
+      "sha256": "67a44c0e9f73fd6ad3577182e03fa18927dcc04871fd54222bde87fbad94dabc"
     },
     {
       "path": "announcements-release-config.js",
@@ -34,11 +34,11 @@
     },
     {
       "path": "apostle-skill-image-data.js",
-      "sha256": "dc28789d3b6dbe457824d55477d60162d480a21b7d2b3b7156d8b8fa977fb3f7"
+      "sha256": "c5a3683ad9d8d1c20e7761f3b4d02992cf0be7d31606b8354e50489f97309e86"
     },
     {
       "path": "apostles.js",
-      "sha256": "99d1d0681246de35091619cb72aa674c822c6cb03f78df535d093fb04ea08955"
+      "sha256": "e2a1e215f529e74f9b2acf98820328e0ecc04703d0df88673bb14c715cd86feb"
     },
     {
       "path": "app-cache.js",
@@ -46,15 +46,15 @@
     },
     {
       "path": "calc/dps/index.html",
-      "sha256": "f49930707cbec8128cfe18e32443ff00963c317fb92c46f95a778e51e95b14d5"
+      "sha256": "65c79833f208c8b08aa99d4cc91a21f8b4331175d71725d5f9284c8095d8d2b3"
     },
     {
       "path": "calc/index.html",
-      "sha256": "0ec617b60d8688e3dbb4a513db4934bcd4ea955cd66229df4acdf309d1614e6a"
+      "sha256": "0375bf0f57682214733b3c7dbe9d53bccbb6d92abd25cc4b70033ecadc3ef292"
     },
     {
       "path": "cards.js",
-      "sha256": "0677473238d7f4e961f7159286b2c215117c3e372d06fd4487e589d57ac16412"
+      "sha256": "1fe7bd9566dac1ed245cefe3f745717ce182693a81f3d0dc4f5f8c0820c50509"
     },
     {
       "path": "combat-scenario.js",
@@ -62,23 +62,23 @@
     },
     {
       "path": "data/apostles/index.html",
-      "sha256": "a6aa6531f920ca00be291ecfba18fb908d54cf19b11bf15a88cdb5e6760cdd30"
+      "sha256": "c38fe2949f48e581be96f60a058223a7c243261540e2ff900874296453b63ac4"
     },
     {
       "path": "data/boards/index.html",
-      "sha256": "e27f046ba2f044a8039217035a77282d776b6baa86dfe39135be8d32205ccc48"
+      "sha256": "3830cfe7e64b7e1baee7aa53d5dfae9768cfaa54fd69e81049d7f4fd5e16dc76"
     },
     {
       "path": "data/enemies/index.html",
-      "sha256": "a2777dc5365c152979356458aea733310f5954c41454b0e1c57066b6d59cd3d5"
+      "sha256": "431c25dd9f74b596b4f3e0c90b29594c479ae1646e4f849d37e35b79ff7af567"
     },
     {
       "path": "data/index.html",
-      "sha256": "3f672eeb4a99f0a957122095ebcf9a10ad4a388351c72331ddeb4a236a5fdc3a"
+      "sha256": "38339d792f064f04cd3d6fda75fdf9c46c43030e8dcdb317fa1c13f337670ece"
     },
     {
       "path": "data/life-jobs/index.html",
-      "sha256": "340c9af6130329b22d8c90e44b2da32f18de4559bc04ac83ac7331903c8b988c"
+      "sha256": "cfcc40741baa3955606949c45eec1e0613b362c9709119b3ee6c23caa3e98260"
     },
     {
       "path": "dps-simulator-worker.js",
@@ -126,7 +126,7 @@
     },
     {
       "path": "formation-damage-calc.js",
-      "sha256": "bf733202e894b273e11cc73590a69f07c2572cedfe90d6997580f410c9eecbe0"
+      "sha256": "5384ee74750da96f78d01cf6d1b5f96611b7407ba6aaf704c946cd07d1e02e58"
     },
     {
       "path": "formation-damage-dps-prototype.css",
@@ -150,7 +150,7 @@
     },
     {
       "path": "formation-share-catalog.js",
-      "sha256": "10c9a7b31fe694224b4a0f296528eb9d331b1f3c85bc4f1ecd48b7afc5bbcd35"
+      "sha256": "98bcf8a34b6f205f82ea13345d9fd5ef55625fb4737c4cff464d64c6d31166d7"
     },
     {
       "path": "formation-share-codec.js",
@@ -158,11 +158,11 @@
     },
     {
       "path": "formation-share-create.js",
-      "sha256": "3bc23c304e85d707f5c689ef731f334fec8b741c6b427ecdf8e35e36591015bc"
+      "sha256": "91c6fec699ea36e51c64c38fb131501cddd6083ce481922dadc823b37b62e97e"
     },
     {
       "path": "formation-share-display-data.js",
-      "sha256": "992db0c4abc82d85fc1d235c8eb73e6e6972d9a5cea96a90a6cfcdef8bc35c9a"
+      "sha256": "a3162558fa2a4da2b861bdf2ae4fe16cf34a56a8feafca6c99465eac24007e5d"
     },
     {
       "path": "formation-share-image.js",
@@ -697,6 +697,10 @@
       "sha256": "23b2f2be1e0f903e6c498cf07473e89d0a09376d23229d7fc87d3c48065b1584"
     },
     {
+      "path": "img/Card/Spell/ランの精巧な剣術.webp",
+      "sha256": "d1b9a543bd3be3dc3033bbd90e53be01bc05e17c48cf9d615eb8f92a381794ab"
+    },
+    {
       "path": "img/Card/Spell/リニュアのタイムパラドックス.webp",
       "sha256": "ea26ff47e4eb07d16084d367231908515ea37b7cf8e5a3633791906b2930ea5a"
     },
@@ -1209,6 +1213,18 @@
       "sha256": "37a8fe27344c45b9465fb933beb75075b14cda1e10cb7a62e1593b7eb9b1ee2d"
     },
     {
+      "path": "img/Chara/Aside/Aside_Skill_Ran_1.webp",
+      "sha256": "284ca12e4b5333cc79bb15e59ed4e6c89aa98ba60b0eaaf5dc503f6651e7921c"
+    },
+    {
+      "path": "img/Chara/Aside/Aside_Skill_Ran_2.webp",
+      "sha256": "c3944fe77ffd5ae17d4a28a84421c718cda1d071edeef8faab2b5f19dc64f3aa"
+    },
+    {
+      "path": "img/Chara/Aside/Aside_Skill_Ran_3.webp",
+      "sha256": "dc05792ee580e7afe7cd4d8e46e67b2595d149ed4fe49f7b67286b239d9ec9c5"
+    },
+    {
       "path": "img/Chara/Aside/Aside_Skill_Renewa_1.webp",
       "sha256": "278c4f9a6940d148ce7f5672c5d664db8364d0d1e7782f85ba0b723e26f8f6bd"
     },
@@ -1589,6 +1605,10 @@
       "sha256": "9de0a853a591d8e7bd16dcd865410ad3c57b7d8ed00c4283978bdd1f320d9867"
     },
     {
+      "path": "img/Chara/Aside/AsideIcon_Ran.webp",
+      "sha256": "f91f8348a260707a5fb6ec35b4ea7db72be761f105cda10087742740553e6651"
+    },
+    {
       "path": "img/Chara/Aside/AsideIcon_Renewa.webp",
       "sha256": "0ff47c1cd77e74d9928bd64b2d955b3ec2efca7b5e9bc5d4878b242f4ae7c4c9"
     },
@@ -1897,6 +1917,10 @@
       "sha256": "077c975ba5c32b52e11ca39db9840e7fbd048fb1feae2bdd12f2de28fdb4b4d6"
     },
     {
+      "path": "img/Chara/Ran.webp",
+      "sha256": "f35961084dece6db48b2c3f323b8eb75729fab7c0aad8db245d46de22a4ad567"
+    },
+    {
       "path": "img/Chara/Renewa.webp",
       "sha256": "19478205d66c48ee06d042947f1aa9c28244c9f8ab0bb41c574d2817725ae799"
     },
@@ -2199,6 +2223,10 @@
     {
       "path": "img/Chara/Skill/Skill_F_Posher.webp",
       "sha256": "acc7c5b55803983eb52c8dea56df87e51d84b50bc49e338f325ad0acd825b1ca"
+    },
+    {
+      "path": "img/Chara/Skill/Skill_F_Ran.webp",
+      "sha256": "4cd5dc3ad0577b510f79ada11f8d6ab5d1bfef88375e74d6b8765d7ede15a5f9"
     },
     {
       "path": "img/Chara/Skill/Skill_F_Renewa.webp",
@@ -2549,6 +2577,10 @@
       "sha256": "6b8ea0bcd2c82b9f5efcf3f3b440e42d68be5cb6b50d4a842be4c4b52ca52f0a"
     },
     {
+      "path": "img/Chara/Skill/Skill_P_Ran.webp",
+      "sha256": "bca9afc6fe48b19f2bf227714ebeb9777aa3e56a52d2f9f9dbd568422889bcfb"
+    },
+    {
       "path": "img/Chara/Skill/Skill_P_Renewa.webp",
       "sha256": "98d78fd6ee55fa180fed477fed6b63855d538fce1160f84f94f7393738b1b26f"
     },
@@ -2895,6 +2927,10 @@
     {
       "path": "img/Chara/Skill/Skill_S_Posher.webp",
       "sha256": "71bdda4b3a3fb402ef29a96efb970efb7d58e691a6befd37740cfdfa4aa48621"
+    },
+    {
+      "path": "img/Chara/Skill/Skill_S_Ran.webp",
+      "sha256": "3a0c66959f2b470863142a6cc004f5498565979e36b8fd735280b498eeb09e99"
     },
     {
       "path": "img/Chara/Skill/Skill_S_Renewa.webp",
@@ -5410,7 +5446,7 @@
     },
     {
       "path": "manager/index.html",
-      "sha256": "4b7e1655ec6c2acd21f936b722104fc398c79f36ac6f607f9098b3be4d888b20"
+      "sha256": "3fbdcb07ad19a0e393b024132802152fd76bc8eb8c5dc742e7e9263218c77b0f"
     },
     {
       "path": "public-release-config.js",
@@ -5418,7 +5454,7 @@
     },
     {
       "path": "public-site-deployment.json",
-      "sha256": "c352af2a476cd33aeeef7b238ad62f250fc7cae23f4509694466bf12047f74af"
+      "sha256": "19ea99213724316206f3d69ebd29b78d96f7a9dd107a861ce5d6e5bc86a75489"
     },
     {
       "path": "public-site-runtime.js",
@@ -5510,7 +5546,7 @@
     },
     {
       "path": "recovery/index.html",
-      "sha256": "b0a1beb72532112e23a3d4f971237e1d91beccd8d1c7dc1053aac85f17bacd16"
+      "sha256": "2536378192fe35223d5677c0ff18ccc19c49708be6c4e0799d390bf50997af64"
     },
     {
       "path": "research-progress.js",
@@ -5522,11 +5558,11 @@
     },
     {
       "path": "service-worker.js",
-      "sha256": "6e4946d343c1ae1a8e8121dcfe4eee13dcac41580465f54043b721e8fe3124fb"
+      "sha256": "de6ccc652fe7896a040afe4d2ce348462bf229b250a7f6fe3b1abbd7517739c9"
     },
     {
       "path": "share/index.html",
-      "sha256": "af57b4e3e85949852e57778aa4bce073b49eab74302b1cc3982ac2ac16f92dcb"
+      "sha256": "d06e97a0c9a6a459eb09c9318a356051e0684e5a75136dbb7080a027aabaf5a1"
     },
     {
       "path": "shared-topbar.css",
@@ -5590,7 +5626,7 @@
     },
     {
       "path": "statData.js",
-      "sha256": "3ad71710cd4f4b0824e39c5de02abc70e621a5f60466438a98dae11a371d52ae"
+      "sha256": "0702848c559fdd49bc54efea832ea60024e90453d0317d00b04d117918f83fb7"
     },
     {
       "path": "storage-backup.js",
@@ -5638,23 +5674,23 @@
     },
     {
       "path": "tool/bingo/index.html",
-      "sha256": "510c2153ee890d5640f0e4e52ea1e44efc551fc96dcd7612998f9397fc120ccc"
+      "sha256": "6c7a18b128f0be553de17d36a712dfed2d5846733fbbb56adf5e068541ec0c42"
     },
     {
       "path": "tool/critical/index.html",
-      "sha256": "9516424bed40bfaa407c8f1719d9c8026c71dee0761494939685cc8a15fab938"
+      "sha256": "f55e4da227ed82b78933865b6f08551622016e20252d3c6886e84df23264bc25"
     },
     {
       "path": "tool/growth-cost/index.html",
-      "sha256": "8e5a2b92a885e63ace2ddbae846dc987293338f1476ccafd8eac94f7e772d1c6"
+      "sha256": "cc411dbe2fd3a16a8d65c2e861872514663a025c5c5d07b86d9141bafb8d89c3"
     },
     {
       "path": "tool/pvp/index.html",
-      "sha256": "bad1a4e64bf4a87dd6c25da96c8930c1c832c5638c98b2398cb30a8b78164ba5"
+      "sha256": "32a55fca3334861bb14357ac8c2703fcb4cef151037202ba1f11298237ec93c4"
     },
     {
       "path": "transfer/index.html",
-      "sha256": "d9b3ae77f6c64299d2e8f5c994548fa3f3f1e9aa35b8f07c9437d0178360fcaf"
+      "sha256": "b030b5028a643de48c8d315511b6e7f818e9af39799d592efdc0f07dfc3ef291"
     }
   ]
 }

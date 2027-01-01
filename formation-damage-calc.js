@@ -15068,6 +15068,54 @@
       ticket === lastTicket ? max : min + ticket * step);
   }
 
+  function applyRanSkillOptions(options, sources, levels) {
+                                    
+                                  
+    const favorite = sources.find(({skill}) => skill.skillId === 'Ran_favorite_1')?.skill;
+    if (favorite) {
+      const low = sources.find(({skill}) => skill.skillId === 'Ran_low')?.skill;
+      const lowValue = id => getFdcEffectLevelInfo(low?.effects?.find(e => e.effectId === id), levels.low)?.value;
+      const duration = lowValue('Ran_low_e03');
+      const reduction = lowValue('Ran_low_e06');
+      for (const [baseId, favoriteId] of [['Ran_low_e04','Ran_favorite_1_e02'], ['Ran_low_e07','Ran_favorite_1_e05']]) {
+        const source = favorite.effects.find(e => e.effectId === favoriteId);
+        const option = options.find(o => o.effectId === baseId);
+        if (!source || !option || getFdcEffectLevelInfo(source, levels.low)) continue;
+        option.shortDetail = ['愛用Lv1共通（暫定）', option.shortDetail].filter(Boolean).join(' / ');
+        option.detailText += '\n開幕の狼の印も低学年Lv' + levels.low + 'と同じ効果として仮計算します。';
+        if (Number.isFinite(duration) && Number.isFinite(reduction)) {
+          option.detailText += '\n持続' + duration + '秒、与ダメージ量減少' + reduction + '%';
+        }
+      }
+    }
+
+    const first = options.find(o => o.effectId === 'Ran_high_e01');
+    const last = options.find(o => o.effectId === 'Ran_high_e02');
+    const high = sources.find(({skill}) => skill.skillId === 'Ran_high')?.skill;
+    const count = getFdcEffectLevelInfo(high?.effects?.find(e => e.effectId === 'Ran_high_e03'), levels.high)?.value;
+    if (!first || !last || count !== 4) return;
+                                    
+    const firstP = Number(first.value);
+    const finalP = Number(last.value);
+    if (!(firstP > 0 && finalP > 0)) return;
+    const total = firstP + finalP;
+    const part = { coefficientP: firstP / 3, effectDamage: 1 };
+    const finish = { coefficientP: finalP, effectDamage: 1 };
+    const detail = `1～3発目は各${formatPlainNumber(part.coefficientP)}%、4発目は${finalP}%。追加使用を含まない1回分です。`;
+    Object.assign(first, {
+      kind: '魔法ダメージ（1～3発目合計）',
+      label: `高学年スキル / 1～3発目合計 (${firstP}%)`, detailText: detail,
+      roundingHitCount: 3, nativeHitAllocation: { ...part, hitCount: 3 }
+    });
+    Object.assign(last, { detailText: detail, roundingHitCount: 1, nativeHitAllocation: { ...finish, hitCount: 1 } });
+    options.push({
+      ...first, key: first.key + ':total', effectId: 'Ran_high_total', order: first.order - 1,
+      label: `高学年スキル / 4発合計 (${total}%)`, kind: '魔法ダメージ（4発合計）',
+      value: String(total), baseValue: String(total), excludeFromDps: true,
+      roundingHitCount: 4, nativeHitAllocation: { hitCount: 4, hits: [part, part, part, finish] }
+    });
+  }
+
   function buildFdcApostleSkillOptions(target, context) {
     const apostle = getApostleSkillData(target);
     if (!apostle) return [];
@@ -15267,6 +15315,9 @@
         });
       });
     });
+    if (apostle.id === 'ran' && !context?.excludeNormalCalculationOnlyEffects) {
+      applyRanSkillOptions(options, skillSources, levels);
+    }
     appendFdcAsideActionRepeatOptions(options, {
       apostle,
       target,

@@ -526,6 +526,13 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "role": "支援",
       "imagePath": "img/Chara/Yomi.webp?v=76c00b30588f0483"
     },
+    "Ran": {
+      "name": "ラン",
+      "personality": "純粋",
+      "position": "後列",
+      "role": "攻撃",
+      "imagePath": "img/Chara/Ran.webp?v=f35961084dece6db"
+    },
     "Lion": {
       "name": "リオン",
       "personality": "憂鬱",
@@ -1344,6 +1351,15 @@ const FORMATION_SHARE_DISPLAY_DATA = {
       "cost": 4,
       "kind": "spell",
       "imagePath": "img/Card/Spell/イチゴ味カプセル.webp?v=ff8cf2d46638c36b"
+    },
+    "spell_ran_refined_swordplay": {
+      "name": "ランの精巧な剣術",
+      "rarity": "伝説",
+      "cost": 34,
+      "signature": true,
+      "favoriteCharacter": "ラン",
+      "kind": "spell",
+      "imagePath": "img/Card/Spell/ランの精巧な剣術.webp?v=d1b9a543bd3be3dc"
     }
   },
   "masterPowers": {
@@ -1404,9 +1420,9 @@ const FORMATION_SHARE_DISPLAY_DATA = {
     "img/SP回復.webp": "img/SP回復.webp?v=04761ffeb11bd275"
   },
   "sourceCounts": {
-    "apostles": 86,
+    "apostles": 87,
     "artifacts": 57,
-    "spells": 36,
+    "spells": 37,
     "masterPowers": 6
   }
 };

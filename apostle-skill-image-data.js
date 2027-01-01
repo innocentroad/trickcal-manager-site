@@ -296,6 +296,11 @@
     "low": "img/Chara/Skill/Skill_F_Posher.webp",
     "passive": "img/Chara/Skill/Skill_P_Posher.webp"
   },
+  "Ran": {
+    "high": "img/Chara/Skill/Skill_S_Ran.webp",
+    "low": "img/Chara/Skill/Skill_F_Ran.webp",
+    "passive": "img/Chara/Skill/Skill_P_Ran.webp"
+  },
   "Renewa": {
     "high": "img/Chara/Skill/Skill_S_Renewa.webp",
     "low": "img/Chara/Skill/Skill_F_Renewa.webp",

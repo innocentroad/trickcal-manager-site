@@ -5803,6 +5803,75 @@ const CARD_LIBRARY = {
                     ]
                 }
             ]
+        },
+        {
+            "id": "spell_ran_refined_swordplay",
+            "kind": "spell",
+            "rarity": "伝説",
+            "name": "ランの精巧な剣術",
+            "signature": true,
+            "favoriteCharacter": "ラン",
+            "cost": 34,
+            "bonusesByStar": [
+                {
+                    "atkP": 11.8,
+                    "critDmgP": 6.3
+                },
+                {
+                    "atkP": 14.7,
+                    "critDmgP": 7.9
+                },
+                {
+                    "atkP": 17.7,
+                    "critDmgP": 9.4
+                },
+                {
+                    "atkP": 20.6,
+                    "critDmgP": 11
+                },
+                {
+                    "atkP": 23.6,
+                    "critDmgP": 12.6
+                }
+            ],
+            "conditionalEffects": [
+                {
+                    "id": "spell_ran_refined_swordplay_e01",
+                    "type": "toggle",
+                    "label": "状態異常が付与されている敵に対して 与ダメージ増加",
+                    "conditionType": "対象状態",
+                    "conditionValue": "状態異常",
+                    "effectType": "バフ",
+                    "condition": "状態異常が付与されている敵に対して",
+                    "shortLabel": "与ダメージ増加",
+                    "valueClass": "倍率",
+                    "description": "味方使徒全員 / 倍率",
+                    "descriptionByStar": [
+                        "与ダメージ増加35% (状態異常が付与されている敵に対して / 味方使徒全員)",
+                        "与ダメージ増加36.5% (状態異常が付与されている敵に対して / 味方使徒全員)",
+                        "与ダメージ増加38% (状態異常が付与されている敵に対して / 味方使徒全員)",
+                        "与ダメージ増加39.5% (状態異常が付与されている敵に対して / 味方使徒全員)",
+                        "与ダメージ増加41% (状態異常が付与されている敵に対して / 味方使徒全員)"
+                    ],
+                    "bonusesByStar": [
+                        {
+                            "addP": 35
+                        },
+                        {
+                            "addP": 36.5
+                        },
+                        {
+                            "addP": 38
+                        },
+                        {
+                            "addP": 39.5
+                        },
+                        {
+                            "addP": 41
+                        }
+                    ]
+                }
+            ]
         }
     ]
 };
@@ -6666,6 +6735,16 @@ const CARD_SOLDER_DATA = {
         "2": {
             "defP": 7.1,
             "healingP": 5.7
+        }
+    },
+    "spell_ran_refined_swordplay": {
+        "1": {
+            "atkP": 2.9,
+            "critDmgP": 1.5
+        },
+        "2": {
+            "atkP": 5.9,
+            "critDmgP": 3.1
         }
     }
 };

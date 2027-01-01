@@ -12,6 +12,16 @@
     source: 'user-provided-discord-announcements',
     entries: [
       {
+        id: '20270101-game-data-ran',
+        date: '2027-01-01',
+        category: 'game-data',
+        title: 'ランと愛用スペルを追加',
+        items: [
+          '使徒「ラン」の育成データ・スキル・アサイドと、愛用スペル「ランの精巧な剣術」を追加しました。',
+          '高学年スキル「一掃狩り」は4発合計と内訳を確認できます。愛用Lv1の「狼の印」は低学年スキルと同じ効果として暫定対応しています。'
+        ]
+      },
+      {
         id: '20261226-game-data-butter-aside',
         date: '2026-12-26',
         category: 'game-data',

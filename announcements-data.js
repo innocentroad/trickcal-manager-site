@@ -10,6 +10,22 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20270101-game-data-ran',
+      date: '2027-01-01',
+      autoUntil: '2027-01-07',
+      title: 'ランと愛用スペルを追加',
+      barTitle: 'ランと愛用スペルを追加',
+      summary: '使徒「ラン」と愛用スペル「ランの精巧な剣術」を追加しました。',
+      body: Object.freeze([
+        'ダメージ計算では、高学年スキル「一掃狩り」の4発合計と、最初の3発・最後の1発の内訳を確認できます。',
+        '愛用Lv1でウェーブ開始時に付与する「狼の印」は、暫定的に低学年スキルと同じ効果として計算します。'
+      ]),
+      category: 'game-data',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20261226-game-data-butter-aside',
       date: '2026-12-26',
       autoUntil: '2027-01-01',

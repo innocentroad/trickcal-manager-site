@@ -20149,7 +20149,7 @@ const APOSTLE_LIBRARY = [
               "fixedValue": 6.0
             }
           ],
-          "description": "着用者の最大HP、物理攻撃力、会心、会心ダメージが増加する。"
+          "description": "戦闘時ステータス増加"
         },
         "2": {
           "name": "パチンコに気絶……",
@@ -29939,6 +29939,793 @@ const APOSTLE_LIBRARY = [
             }
           ],
           "description": "味方全員の敵からの被ダメージ量を減少させる。"
+        }
+      }
+    },
+    "board": null
+  },
+  {
+    "id": "ran",
+    "name": "ラン",
+    "basic": {
+      "rarity": 3.0,
+      "eldain": "夢幻生",
+      "personality": "純粋",
+      "race": "獣人",
+      "role": "攻撃",
+      "position": "後列",
+      "attackType": "魔法",
+      "initialSp": 200.0,
+      "spRecoveryPerSecond": 20.0,
+      "baseAttackSpeed": 135.0,
+      "combatPowerCorrection": 0.43,
+      "combatPowerLowSkillCoefficient": 0.02,
+      "combatPowerHighSkillCoefficient": 0.02,
+      "combatPowerPassiveCoefficient": 0.02,
+      "combatPowerAsideCoefficient": 0.7
+    },
+    "statTypes": {
+      "hp": 3.0,
+      "atkP": 0.0,
+      "atkM": 5.0,
+      "defP": 3.0,
+      "defM": 3.0,
+      "crit": 4.0,
+      "critDmg": 4.0,
+      "critRes": 3.0,
+      "critDmgRes": 3.0
+    },
+    "skills": [
+      {
+        "effects": [
+          {
+            "effectId": "Ran_basic_e01",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 120.0
+          }
+        ],
+        "skillId": "Ran_basic",
+        "skillType": "普通攻撃_基本",
+        "skillName": "基本攻撃",
+        "description": "敵に120%の範囲魔法ダメージを与える。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Ran_enhanced_e01",
+            "processGroupId": "Ran_enhanced_hit",
+            "processOrder": 1.0,
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "fixedValue": 240.0
+          },
+          {
+            "effectId": "Ran_enhanced_e02",
+            "processGroupId": "Ran_enhanced_hit",
+            "processOrder": 2.0,
+            "valueKind": "確定会心",
+            "valueClass": "条件",
+            "effectType": "攻撃",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印が付いている場合",
+            "effectTarget": "狼の印が付いた敵"
+          }
+        ],
+        "skillId": "Ran_enhanced",
+        "skillType": "普通攻撃_強化",
+        "skillName": "基本攻撃",
+        "description": "4回目の攻撃ごとに敵に240%の範囲魔法ダメージを与える。「狼の印」が付いた敵には必ず会心が発生する。",
+        "triggerType": "n回ごと",
+        "triggerValue": 4.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Ran_low_e01",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内の敵",
+            "levels": {
+              "1": 400.0,
+              "2": 440.0,
+              "3": 480.0,
+              "4": 520.0,
+              "5": 560.0,
+              "6": 600.0,
+              "7": 640.0,
+              "8": 680.0,
+              "9": 720.0,
+              "10": 760.0,
+              "11": 800.0,
+              "12": 840.0,
+              "13": 880.0,
+              "14": 920.0,
+              "15": 960.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e02",
+            "processGroupId": "Ran_low_mark",
+            "processOrder": 1.0,
+            "valueKind": "狼の印",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "triggerType": "低学年スキル命中時",
+            "triggerSourceId": "Ran_low_e01",
+            "effectTarget": "命中した敵"
+          },
+          {
+            "effectId": "Ran_low_e03",
+            "processGroupId": "Ran_low_mark",
+            "processOrder": 2.0,
+            "valueKind": "狼の印",
+            "valueClass": "持続時間",
+            "effectType": "固有状態",
+            "triggerType": "低学年スキル命中時",
+            "triggerSourceId": "Ran_low_e01",
+            "effectTarget": "命中した敵",
+            "levels": {
+              "1": 10.0,
+              "2": 10.0,
+              "3": 10.0,
+              "4": 10.0,
+              "5": 10.0,
+              "6": 10.0,
+              "7": 10.0,
+              "8": 10.0,
+              "9": 10.0,
+              "10": 10.0,
+              "11": 10.0,
+              "12": 10.0,
+              "13": 10.0,
+              "14": 10.0,
+              "15": 10.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e04",
+            "processGroupId": "Ran_low_dot",
+            "processOrder": 1.0,
+            "valueKind": "魔法持続ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印の持続中、1秒ごと",
+            "effectTarget": "狼の印が付いた敵",
+            "levels": {
+              "1": 36.0,
+              "2": 36.0,
+              "3": 36.0,
+              "4": 36.0,
+              "5": 36.0,
+              "6": 36.0,
+              "7": 36.0,
+              "8": 36.0,
+              "9": 36.0,
+              "10": 36.0,
+              "11": 36.0,
+              "12": 36.0,
+              "13": 36.0,
+              "14": 36.0,
+              "15": 36.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e05",
+            "processGroupId": "Ran_low_dot",
+            "processOrder": 2.0,
+            "valueKind": "ダメージ間隔",
+            "valueClass": "周期",
+            "effectType": "攻撃",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印の持続中",
+            "effectTarget": "狼の印が付いた敵",
+            "levels": {
+              "1": 1.0,
+              "2": 1.0,
+              "3": 1.0,
+              "4": 1.0,
+              "5": 1.0,
+              "6": 1.0,
+              "7": 1.0,
+              "8": 1.0,
+              "9": 1.0,
+              "10": 1.0,
+              "11": 1.0,
+              "12": 1.0,
+              "13": 1.0,
+              "14": 1.0,
+              "15": 1.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e06",
+            "valueKind": "与ダメージ量減少",
+            "valueClass": "倍率",
+            "effectType": "デバフ",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印の持続中",
+            "effectTarget": "狼の印が付いた敵",
+            "levels": {
+              "1": 20.0,
+              "2": 20.0,
+              "3": 20.0,
+              "4": 20.0,
+              "5": 20.0,
+              "6": 20.0,
+              "7": 20.0,
+              "8": 20.0,
+              "9": 20.0,
+              "10": 20.0,
+              "11": 20.0,
+              "12": 20.0,
+              "13": 20.0,
+              "14": 20.0,
+              "15": 20.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e07",
+            "processGroupId": "Ran_low_remark",
+            "processOrder": 1.0,
+            "valueKind": "狼の印の魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "conditionType": "対象HP割合未満",
+            "conditionValue": 75.0,
+            "condition": "ランの低学年・高学年スキル命中時、または狼の印の解除・持続時間終了時に、対象の残りHPが75%未満の場合",
+            "effectTarget": "狼の印の対象",
+            "levels": {
+              "1": 280.0,
+              "2": 308.0,
+              "3": 336.0,
+              "4": 364.0,
+              "5": 392.0,
+              "6": 420.0,
+              "7": 448.0,
+              "8": 476.0,
+              "9": 504.0,
+              "10": 532.0,
+              "11": 560.0,
+              "12": 588.0,
+              "13": 616.0,
+              "14": 644.0,
+              "15": 672.0
+            }
+          },
+          {
+            "effectId": "Ran_low_e08",
+            "processGroupId": "Ran_low_remark",
+            "processOrder": 2.0,
+            "valueKind": "狼の印",
+            "valueClass": "状態付与",
+            "effectType": "固有状態",
+            "conditionType": "対象HP割合未満",
+            "conditionValue": 75.0,
+            "condition": "ランの低学年・高学年スキル命中時、または狼の印の解除・持続時間終了時に、対象の残りHPが75%未満の場合に再付与",
+            "effectTarget": "狼の印の対象"
+          }
+        ],
+        "skillId": "Ran_low",
+        "skillType": "低学年",
+        "skillName": "餓狼の余裕",
+        "description": "Lv1　範囲魔法ダメージ400%を与え、敵に10秒間「狼の印」を付与する。\n印は毎秒36%の魔法持続ダメージを与え、対象のダメージ量を20%減少させる。\nランの低学年・高学年スキルが命中した時、または印の解除・持続時間終了時に対象の残りHPが75%未満の場合、魔法ダメージ280%を与えて印を再付与する。"
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Ran_high_e01",
+            "valueKind": "魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内で残りHP割合が最も低い敵（狼の印を優先）",
+            "levels": {
+              "1": 864.0,
+              "2": 912.0,
+              "3": 960.0,
+              "4": 1008.0,
+              "5": 1056.0,
+              "6": 1104.0,
+              "7": 1152.0,
+              "8": 1200.0,
+              "9": 1248.0,
+              "10": 1296.0,
+              "11": 1344.0,
+              "12": 1392.0,
+              "13": 1440.0,
+              "14": 1488.0,
+              "15": 1536.0
+            }
+          },
+          {
+            "effectId": "Ran_high_e02",
+            "valueKind": "最後の一撃の魔法ダメージ",
+            "valueClass": "倍率",
+            "effectType": "攻撃",
+            "condition": "最後の一撃",
+            "effectTarget": "範囲内で残りHP割合が最も低い敵（狼の印を優先）",
+            "levels": {
+              "1": 524.0,
+              "2": 540.0,
+              "3": 556.0,
+              "4": 572.0,
+              "5": 588.0,
+              "6": 604.0,
+              "7": 620.0,
+              "8": 636.0,
+              "9": 652.0,
+              "10": 668.0,
+              "11": 684.0,
+              "12": 700.0,
+              "13": 716.0,
+              "14": 732.0,
+              "15": 748.0
+            }
+          },
+          {
+            "effectId": "Ran_high_e03",
+            "valueKind": "連撃回数",
+            "valueClass": "回数",
+            "effectType": "攻撃",
+            "effectTarget": "範囲内で残りHP割合が最も低い敵（狼の印を優先）",
+            "levels": {
+              "1": 4.0,
+              "2": 4.0,
+              "3": 4.0,
+              "4": 4.0,
+              "5": 4.0,
+              "6": 4.0,
+              "7": 4.0,
+              "8": 4.0,
+              "9": 4.0,
+              "10": 4.0,
+              "11": 4.0,
+              "12": 4.0,
+              "13": 4.0,
+              "14": 4.0,
+              "15": 4.0
+            }
+          },
+          {
+            "effectId": "Ran_high_e04",
+            "valueKind": "追加使用回数",
+            "valueClass": "回数",
+            "effectType": "スキル制御",
+            "condition": "発動中に敵を倒すか、対象に狼の印が付いている場合。直前に攻撃していない敵を優先",
+            "effectTarget": "自身",
+            "targetSkill": "高学年スキル",
+            "levels": {
+              "1": 3.0,
+              "2": 3.0,
+              "3": 3.0,
+              "4": 3.0,
+              "5": 3.0,
+              "6": 3.0,
+              "7": 3.0,
+              "8": 3.0,
+              "9": 3.0,
+              "10": 3.0,
+              "11": 3.0,
+              "12": 3.0,
+              "13": 3.0,
+              "14": 3.0,
+              "15": 3.0
+            }
+          }
+        ],
+        "skillId": "Ran_high",
+        "skillType": "高学年",
+        "skillName": "一掃狩り",
+        "description": "Lv1　範囲内で残りHPの割合が最も低い敵を4回攻撃する。「狼の印」が付いた敵を優先する。\n魔法ダメージ864%、最後の一撃の魔法ダメージ524%。\n発動中に敵を倒すか、対象に印が付いている場合は追加で使用する。追加使用回数は3回。直前に攻撃していない敵を優先する。",
+        "cooldownSeconds": 40.0
+      },
+      {
+        "effects": [
+          {
+            "effectId": "Ran_passive_e01",
+            "processGroupId": "Ran_passive_attack",
+            "processOrder": 1.0,
+            "valueKind": "攻撃力増加",
+            "valueClass": "倍率",
+            "effectType": "バフ",
+            "triggerType": "直接攻撃命中時",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印が付いた敵に直接ダメージが命中した時（状態異常・反射ダメージを除く）",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 30.0,
+              "2": 33.0,
+              "3": 36.0,
+              "4": 39.0,
+              "5": 42.0,
+              "6": 45.0,
+              "7": 48.0,
+              "8": 51.0,
+              "9": 54.0,
+              "10": 57.0,
+              "11": 60.0,
+              "12": 63.0,
+              "13": 66.0,
+              "14": 69.0,
+              "15": 72.0
+            }
+          },
+          {
+            "effectId": "Ran_passive_e02",
+            "processGroupId": "Ran_passive_attack",
+            "processOrder": 2.0,
+            "valueKind": "攻撃力増加",
+            "valueClass": "持続時間",
+            "effectType": "バフ",
+            "triggerType": "直接攻撃命中時",
+            "conditionType": "対象状態",
+            "conditionValue": "狼の印",
+            "condition": "狼の印が付いた敵に直接ダメージが命中した時（状態異常・反射ダメージを除く）",
+            "effectTarget": "自身",
+            "levels": {
+              "1": 5.0,
+              "2": 5.0,
+              "3": 5.0,
+              "4": 5.0,
+              "5": 5.0,
+              "6": 5.0,
+              "7": 5.0,
+              "8": 5.0,
+              "9": 5.0,
+              "10": 5.0,
+              "11": 5.0,
+              "12": 5.0,
+              "13": 5.0,
+              "14": 5.0,
+              "15": 5.0
+            }
+          }
+        ],
+        "skillId": "Ran_passive",
+        "skillType": "パッシブ",
+        "skillName": "パッシブスキル",
+        "description": "Lv1　「狼の印」が付いた敵に直接ダメージが命中すると、5秒間、自身の攻撃力が30%増加する。状態異常ダメージと反射ダメージは対象外。"
+      }
+    ],
+    "favoriteCard": {
+      "name": "ランの精巧な剣術",
+      "kind": "スペル",
+      "levels": {
+        "1": [
+          {
+            "effects": [
+              {
+                "effectId": "Ran_favorite_1_e01",
+                "valueKind": "狼の印",
+                "valueClass": "状態付与",
+                "effectType": "固有状態",
+                "triggerType": "ウェーブ開始時",
+                "conditionType": "編成中",
+                "conditionValue": "Ran",
+                "condition": "ラン編成時、ウェーブ開始時",
+                "effectTarget": "敵全員"
+              },
+              {
+                "effectId": "Ran_favorite_1_e02",
+                "processGroupId": "Ran_favorite_1_dot",
+                "processOrder": 1.0,
+                "valueKind": "魔法持続ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "conditionType": "対象状態",
+                "conditionValue": "狼の印",
+                "condition": "狼の印の持続中、1秒ごと",
+                "effectTarget": "狼の印が付いた敵"
+              },
+              {
+                "effectId": "Ran_favorite_1_e03",
+                "processGroupId": "Ran_favorite_1_dot",
+                "processOrder": 2.0,
+                "valueKind": "ダメージ間隔",
+                "valueClass": "周期",
+                "effectType": "攻撃",
+                "conditionType": "対象状態",
+                "conditionValue": "狼の印",
+                "condition": "狼の印の持続中",
+                "effectTarget": "狼の印が付いた敵",
+                "fixedValue": 1.0
+              },
+              {
+                "effectId": "Ran_favorite_1_e04",
+                "valueKind": "与ダメージ量減少",
+                "valueClass": "倍率",
+                "effectType": "デバフ",
+                "conditionType": "対象状態",
+                "conditionValue": "狼の印",
+                "condition": "狼の印の持続中",
+                "effectTarget": "狼の印が付いた敵"
+              },
+              {
+                "effectId": "Ran_favorite_1_e05",
+                "processGroupId": "Ran_favorite_1_remark",
+                "processOrder": 1.0,
+                "valueKind": "狼の印の魔法ダメージ",
+                "valueClass": "倍率",
+                "effectType": "攻撃",
+                "conditionType": "対象HP割合未満",
+                "conditionValue": 75.0,
+                "condition": "ランの低学年・高学年スキル命中時、または狼の印の解除・持続時間終了時に、対象の残りHPが75%未満の場合",
+                "effectTarget": "狼の印の対象"
+              },
+              {
+                "effectId": "Ran_favorite_1_e06",
+                "processGroupId": "Ran_favorite_1_remark",
+                "processOrder": 2.0,
+                "valueKind": "狼の印",
+                "valueClass": "状態付与",
+                "effectType": "固有状態",
+                "conditionType": "対象HP割合未満",
+                "conditionValue": 75.0,
+                "condition": "ランの低学年・高学年スキル命中時、または狼の印の解除・持続時間終了時に、対象の残りHPが75%未満の場合に再付与",
+                "effectTarget": "狼の印の対象"
+              }
+            ],
+            "skillId": "Ran_favorite_1",
+            "skillName": "愛用Lv1",
+            "description": "ランを編成すると、ウェーブ開始時に敵全員に「狼の印」を付与する。\n印は1秒ごとに魔法ダメージを与え、対象のダメージ量を減少させる。\nランの低学年・高学年スキルが命中した時、または印の解除・持続時間終了時に対象の残りHPが75%未満の場合、魔法ダメージを与えて印を再付与する。"
+          }
+        ],
+        "3": [
+          {
+            "effects": [
+              {
+                "effectId": "Ran_favorite_3_e01",
+                "targetSkill": "高学年",
+                "targetSkillName": "一掃狩り",
+                "valueKind": "クールタイム減少",
+                "valueClass": "クールタイム",
+                "effectType": "クールタイム",
+                "effectTarget": "自身",
+                "fixedValue": 5.0
+              }
+            ],
+            "skillId": "Ran_favorite_3",
+            "skillName": "愛用Lv3",
+            "description": "ランの高学年スキルのクールタイムが5秒減少する。"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "name": "幸せなオオカミの赤ちゃん",
+      "levels": {
+        "1": {
+          "name": "オオカミの赤ちゃんの記憶",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Ran_aside_1",
+              "effectId": "Ran_aside_1_e01",
+              "valueKind": "最大HP増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Ran_aside_1",
+              "effectId": "Ran_aside_1_e02",
+              "valueKind": "魔法攻撃力増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Ran_aside_1",
+              "effectId": "Ran_aside_1_e03",
+              "valueKind": "会心増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            },
+            {
+              "skillId": "Ran_aside_1",
+              "effectId": "Ran_aside_1_e04",
+              "valueKind": "会心ダメージ増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "effectTarget": "自身",
+              "fixedValue": 6.0
+            }
+          ],
+          "description": "着用者の最大HP、魔法攻撃力、会心、会心ダメージが増加する。"
+        },
+        "2": {
+          "name": "狼獣の爪",
+          "stats": [],
+          "effects": [
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e01",
+              "processGroupId": "Ran_aside_2_proc01",
+              "processOrder": 1.0,
+              "valueKind": "狼の爪クールタイム",
+              "valueClass": "クールタイム",
+              "effectType": "クールタイム",
+              "triggerType": "普通攻撃命中時",
+              "triggerSourceId": "普通攻撃",
+              "condition": "基本攻撃命中時",
+              "effectTarget": "自身",
+              "targetSkill": "普通攻撃",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e02",
+              "processGroupId": "Ran_aside_2_proc01",
+              "processOrder": 2.0,
+              "valueKind": "狼の爪魔法ダメージ",
+              "valueClass": "倍率",
+              "effectType": "攻撃",
+              "triggerType": "普通攻撃命中時",
+              "triggerSourceId": "普通攻撃",
+              "condition": "基本攻撃命中時",
+              "effectTarget": "敵/範囲",
+              "targetSkill": "普通攻撃",
+              "fixedValue": 400.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e03",
+              "processGroupId": "Ran_aside_2_proc01",
+              "processOrder": 3.0,
+              "valueKind": "苦痛",
+              "valueClass": "状態付与",
+              "effectType": "デバフ",
+              "triggerType": "攻撃命中時",
+              "triggerSourceId": "Ran_aside_2_e02",
+              "condition": "狼の爪命中時",
+              "effectTarget": "命中した敵",
+              "targetSkill": "普通攻撃"
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e04",
+              "processGroupId": "Ran_aside_2_proc01",
+              "processOrder": 4.0,
+              "valueKind": "苦痛",
+              "valueClass": "持続時間",
+              "effectType": "デバフ",
+              "triggerType": "攻撃命中時",
+              "triggerSourceId": "Ran_aside_2_e02",
+              "condition": "狼の爪命中時",
+              "effectTarget": "命中した敵",
+              "targetSkill": "普通攻撃",
+              "fixedValue": 3.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e05",
+              "processGroupId": "Ran_aside_2_proc02",
+              "processOrder": 1.0,
+              "valueKind": "鋭い狼の爪クールタイム",
+              "valueClass": "クールタイム",
+              "effectType": "クールタイム",
+              "triggerType": "強化攻撃命中時",
+              "triggerSourceId": "強化攻撃",
+              "condition": "強化攻撃命中時",
+              "effectTarget": "自身",
+              "targetSkill": "強化攻撃",
+              "fixedValue": 1.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e06",
+              "processGroupId": "Ran_aside_2_proc02",
+              "processOrder": 2.0,
+              "valueKind": "鋭い狼の爪魔法ダメージ",
+              "valueClass": "倍率",
+              "effectType": "攻撃",
+              "triggerType": "強化攻撃命中時",
+              "triggerSourceId": "強化攻撃",
+              "condition": "強化攻撃命中時",
+              "effectTarget": "敵/範囲",
+              "targetSkill": "強化攻撃",
+              "fixedValue": 800.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e07",
+              "processGroupId": "Ran_aside_2_proc02",
+              "processOrder": 3.0,
+              "valueKind": "苦痛",
+              "valueClass": "状態付与",
+              "effectType": "デバフ",
+              "triggerType": "攻撃命中時",
+              "triggerSourceId": "Ran_aside_2_e06",
+              "condition": "鋭い狼の爪命中時",
+              "effectTarget": "命中した敵",
+              "targetSkill": "強化攻撃"
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e08",
+              "processGroupId": "Ran_aside_2_proc02",
+              "processOrder": 4.0,
+              "valueKind": "苦痛",
+              "valueClass": "持続時間",
+              "effectType": "デバフ",
+              "triggerType": "攻撃命中時",
+              "triggerSourceId": "Ran_aside_2_e06",
+              "condition": "鋭い狼の爪命中時",
+              "effectTarget": "命中した敵",
+              "targetSkill": "強化攻撃",
+              "fixedValue": 3.0
+            },
+            {
+              "skillId": "Ran_aside_2",
+              "effectId": "Ran_aside_2_e09",
+              "valueKind": "自分現在高学年クールタイム減少",
+              "valueClass": "クールタイム",
+              "effectType": "クールタイム",
+              "triggerType": "直接ダメージ命中回数",
+              "triggerValue": 7.0,
+              "condition": "敵に直接ダメージを7回命中するたび",
+              "effectTarget": "自身",
+              "targetSkill": "高学年スキル",
+              "fixedValue": 1.0
+            }
+          ],
+          "description": "基本攻撃命中時、狼の爪が発動し、敵に範囲魔法ダメージを与えて苦痛を付与する。強化攻撃命中時、鋭い狼の爪が発動し、敵に範囲魔法ダメージを与え、苦痛を付与する。\nランが敵に直接ダメージを7回命中するたびに、現在の高学年スキルのクールタイムが即時減少する。\n苦痛：回復量が減少し、1秒ごとにダメージを受ける。\n直接ダメージ：直接攻撃によるダメージ(状態異常ダメージ、反射ダメージを除く)。"
+        },
+        "3": {
+          "name": "ランと仲間たち",
+          "stats": [
+            {
+              "skillId": "Ran_aside_3_global",
+              "effectId": "Ran_aside_3_global_e01",
+              "statApplyTo": "全体",
+              "statName": "魔法攻撃力",
+              "increaseP": 3.0
+            },
+            {
+              "skillId": "Ran_aside_3_global",
+              "effectId": "Ran_aside_3_global_e02",
+              "statApplyTo": "全体",
+              "statName": "会心",
+              "increaseP": 3.0
+            }
+          ],
+          "effects": [
+            {
+              "skillId": "Ran_aside_3_battle",
+              "effectId": "Ran_aside_3_battle_e01",
+              "valueKind": "与ダメージ量増加",
+              "valueClass": "倍率",
+              "effectType": "バフ",
+              "damageModifierCategory": "与ダメージ量",
+              "effectTarget": "味方全員",
+              "fixedValue": 15.0
+            },
+            {
+              "skillId": "Ran_aside_3_battle",
+              "effectId": "Ran_aside_3_battle_e02",
+              "valueKind": "毎秒SP回復量",
+              "valueClass": "固定値",
+              "effectType": "バフ",
+              "effectTarget": "味方全員",
+              "fixedValue": 3.0
+            }
+          ],
+          "description": "味方全員の敵への与ダメージ量を増加させ、味方全員の1秒ごとのSP回復量を増加させる。"
         }
       }
     },
