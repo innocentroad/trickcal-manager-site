@@ -10,6 +10,23 @@
   const ALLOWED_CTA = new Set(['migration-guide', null]);
   const ARTICLES = Object.freeze([
     Object.freeze({
+      id: '20270101-feature-bingo-search',
+      date: '2027-01-01',
+      autoUntil: '2027-01-07',
+      title: 'ビンゴ探索のおすすめ配置を改善',
+      barTitle: 'ビンゴ探索を改善',
+      summary: '手元の形と保管中の形を両方比較し、少ない消費で目標に届く配置を探しやすくしました。',
+      body: Object.freeze([
+        '先読みで次の形が横に偏っていた問題を修正しました。設定した出現率に応じて、次に出る可能性のあるすべての形を考慮します。',
+        '終盤では、より多くのマスが残っている段階から、目標までの消費を詳しく計算します。',
+        '「評価の詳細」で、目標までの推定追加消費と、抽選によるばらつきの目安を確認できます。'
+      ]),
+      category: 'feature',
+      profiles: Object.freeze(['new']),
+      autoRevision: '1',
+      cta: null
+    }),
+    Object.freeze({
       id: '20270101-game-data-ran',
       date: '2027-01-01',
       autoUntil: '2027-01-07',

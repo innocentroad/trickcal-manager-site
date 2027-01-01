@@ -12,6 +12,16 @@
     source: 'user-provided-discord-announcements',
     entries: [
       {
+        id: '20270101-feature-bingo-search',
+        date: '2027-01-01',
+        category: 'feature',
+        title: 'ビンゴ探索のおすすめ配置を改善',
+        items: [
+          '次に出る形の予測が横に偏っていた問題を修正し、手元と保管中の両方から配置を比較するようにしました。',
+          '終盤の計算範囲を広げ、「評価の詳細」に推定追加消費と抽選によるばらつきの目安をまとめました。'
+        ]
+      },
+      {
         id: '20270101-game-data-ran',
         date: '2027-01-01',
         category: 'game-data',
